@@ -1,13 +1,7 @@
-# Ignore secrets and sensitive keys
-*.key
-**/.acme.sh/
-
-# Ignore server recycle bin & cache
-**/.trash/
-**/.cache/
-
-# Ignore log files
+# Server trash & logs
 *.log
+.trash/
+.cache/
 
-# Ignore node_modules
-site-comparator/node_modules/
+# Node modules
+node_modules/

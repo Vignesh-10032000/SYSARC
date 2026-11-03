@@ -1,6 +1,0 @@
-node_modules/
-backstop_data/
-audit-artifacts/
-*.log
-test-report.json
-test-report.md
