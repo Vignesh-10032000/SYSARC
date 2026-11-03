@@ -1,0 +1,42 @@
+Return-Path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Delivered-To: sysarcinfo@sysarcinfomatix.com
+Received: from sysarcsvrweb.s2h.net
+	by sysarcsvrweb.s2h.net with LMTP
+	id qTE0HXwJp2rk+g8At8IYCQ
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	for <sysarcinfo@sysarcinfomatix.com>; Mon, 14 Sep 2026 02:07:16 +0530
+Return-path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Envelope-to: sysarc-marketing@sysarcinfomatix.com
+Delivery-date: Mon, 14 Sep 2026 02:07:16 +0530
+Received: from sysarcinfo by sysarcsvrweb.s2h.net with local (Exim 4.99.4)
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	id 1x5qwu-00000004ORL-0ylB
+	for sysarc-marketing@sysarcinfomatix.com;
+	Mon, 14 Sep 2026 02:07:16 +0530
+To: sysarc-marketing@sysarcinfomatix.com
+Subject: =?us-ascii?Q?[SysArc_Infomatix:_Digital_lending_platform_off?=
+ =?us-ascii?Q?ering_automation,_digitization,_and_access_to_F?=
+ =?us-ascii?Q?inTech_services]_Some_plugins_were_automaticall?=
+ =?us-ascii?Q?y_updated?=
+Date: Sun, 13 Sep 2026 20:37:16 +0000
+From: WordPress <wordpress@sysarcinfomatix.com>
+Message-ID: <nSKHiG4rYyTtb6xGbPWMGdQq0NPvmvRuenGdD7dmc@sysarcinfomatix.com>
+X-Mailer: PHPMailer 7.0.2 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Howdy! Some plugins have automatically updated to their latest versions on your site at https://sysarcinfomatix.com. No further action is needed on your part.
+
+
+These plugins are now up to date:
+- CookieYes | GDPR Cookie Consent (from version 3.5.5 to 3.5.6) : https://wordpress.org/plugins/cookie-law-info/
+- Duplicator (from version 5.0.0 to 5.0.2) : https://wordpress.org/plugins/duplicator/
+- Limit Login Attempts Reloaded (from version 3.3.7 to 3.3.8) : https://wordpress.org/plugins/limit-login-attempts-reloaded/
+- Popup Maker (from version 1.24.0 to 1.25.0) : https://wordpress.org/plugins/popup-maker/
+
+
+If you experience any issues or need support, the volunteers in the WordPress.org support forums may be able to help.
+https://wordpress.org/support/forums/
+
+The WordPress Team
+

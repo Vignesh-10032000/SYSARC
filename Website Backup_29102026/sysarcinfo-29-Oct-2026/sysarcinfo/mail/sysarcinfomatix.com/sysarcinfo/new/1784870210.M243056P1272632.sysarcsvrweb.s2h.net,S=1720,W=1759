@@ -1,0 +1,39 @@
+Return-Path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Delivered-To: sysarcinfo@sysarcinfomatix.com
+Received: from sysarcsvrweb.s2h.net
+	by sysarcsvrweb.s2h.net with LMTP
+	id fGrDDUL1Ymo4axMAt8IYCQ
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	for <sysarcinfo@sysarcinfomatix.com>; Fri, 24 Jul 2026 10:46:50 +0530
+Return-path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Envelope-to: sysarc-marketing@sysarcinfomatix.com
+Delivery-date: Fri, 24 Jul 2026 10:46:50 +0530
+Received: from sysarcinfo by sysarcsvrweb.s2h.net with local (Exim 4.99.4)
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	id 1wn8HC-00000005L4F-0aWG
+	for sysarc-marketing@sysarcinfomatix.com;
+	Fri, 24 Jul 2026 10:46:50 +0530
+To: sysarc-marketing@sysarcinfomatix.com
+Subject: =?us-ascii?Q?[SysArc_Infomatix:_Digital_lending_platform_off?=
+ =?us-ascii?Q?ering_automation,_digitization,_and_access_to_F?=
+ =?us-ascii?Q?inTech_services]_WordPress_7.0.2_is_available._?=
+ =?us-ascii?Q?Please_update!?=
+Date: Fri, 24 Jul 2026 05:16:50 +0000
+From: WordPress <wordpress@sysarcinfomatix.com>
+Message-ID: <DBwWPnCIuTU28pFODIdkVLMbeqzBcXkiJXvyBclU@sysarcinfomatix.com>
+X-Mailer: PHPMailer 6.9.3 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Please update your site at https://sysarcinfomatix.com to WordPress 7.0.2.
+
+Updating is easy and only takes a few moments:
+https://sysarcinfomatix.com/wp-admin/update-core.php
+
+If you experience any issues or need support, the volunteers in the WordPress.org support forums may be able to help.
+https://wordpress.org/support/forums/
+
+Keeping your site updated is important for security. It also makes the internet a safer place for you and your readers.
+
+The WordPress Team
+

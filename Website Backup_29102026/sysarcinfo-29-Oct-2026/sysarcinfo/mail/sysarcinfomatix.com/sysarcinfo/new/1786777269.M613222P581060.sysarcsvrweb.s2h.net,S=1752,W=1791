@@ -1,0 +1,39 @@
+Return-Path: <vinothkumar.baskar@sysarcinfomatix.com>
+Delivered-To: sysarcinfo@sysarcinfomatix.com
+Received: from sysarcsvrweb.s2h.net
+	by sysarcsvrweb.s2h.net with LMTP
+	id 7KLUI7UOgGrE3QgAt8IYCQ
+	(envelope-from <vinothkumar.baskar@sysarcinfomatix.com>)
+	for <sysarcinfo@sysarcinfomatix.com>; Sat, 15 Aug 2026 12:31:09 +0530
+Return-path: <vinothkumar.baskar@sysarcinfomatix.com>
+Envelope-to: sysarc-marketing@sysarcinfomatix.com
+Delivery-date: Sat, 15 Aug 2026 12:31:09 +0530
+Received: from sysarcinfo by sysarcsvrweb.s2h.net with local (Exim 4.99.4)
+	(envelope-from <vinothkumar.baskar@sysarcinfomatix.com>)
+	id 1wv8OD-00000002R9r-2HI0
+	for sysarc-marketing@sysarcinfomatix.com;
+	Sat, 15 Aug 2026 12:31:09 +0530
+To: sysarc-marketing@sysarcinfomatix.com
+Subject: =?us-ascii?Q?[SysArc_Infomatix:_Digital_lending_platform_off?=
+ =?us-ascii?Q?ering_automation,_digitization,_and_access_to_F?=
+ =?us-ascii?Q?inTech_services]_Some_plugins_were_automaticall?=
+ =?us-ascii?Q?y_updated?=
+Date: Sat, 15 Aug 2026 07:01:09 +0000
+From: Vinothkumar <vinothkumar.baskar@sysarcinfomatix.com>
+Message-ID: <YYsWbT4mdhanKwNo00M0FwbOvLLvz59C1WGywhS5RCM@www.sysarcinfomatix.com>
+X-Mailer: PHPMailer 7.0.2 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Howdy! Some plugins have automatically updated to their latest versions on your site at https://sysarcinfomatix.com. No further action is needed on your part.
+
+
+These plugins are now up to date:
+- Ninja Forms (from version 3.14.11 to 3.15.0) : https://wordpress.org/plugins/ninja-forms/
+
+
+If you experience any issues or need support, the volunteers in the WordPress.org support forums may be able to help.
+https://wordpress.org/support/forums/
+
+The WordPress Team
+

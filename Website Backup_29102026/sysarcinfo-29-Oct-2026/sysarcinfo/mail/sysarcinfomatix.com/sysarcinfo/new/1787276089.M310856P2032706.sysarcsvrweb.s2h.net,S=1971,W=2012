@@ -1,0 +1,41 @@
+Return-Path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Delivered-To: sysarcinfo@sysarcinfomatix.com
+Received: from sysarcsvrweb.s2h.net
+	by sysarcsvrweb.s2h.net with LMTP
+	id JiEcEjmrh2pCBB8At8IYCQ
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	for <sysarcinfo@sysarcinfomatix.com>; Fri, 21 Aug 2026 07:04:49 +0530
+Return-path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Envelope-to: sysarc-marketing@sysarcinfomatix.com
+Delivery-date: Fri, 21 Aug 2026 07:04:49 +0530
+Received: from sysarcinfo by sysarcsvrweb.s2h.net with local (Exim 4.99.4)
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	id 1wxE9h-00000008WnV-138g
+	for sysarc-marketing@sysarcinfomatix.com;
+	Fri, 21 Aug 2026 07:04:49 +0530
+To: sysarc-marketing@sysarcinfomatix.com
+Subject: =?us-ascii?Q?[SysArc_Infomatix:_Digital_lending_platform_off?=
+ =?us-ascii?Q?ering_automation,_digitization,_and_access_to_F?=
+ =?us-ascii?Q?inTech_services]_Some_plugins_were_automaticall?=
+ =?us-ascii?Q?y_updated?=
+Date: Fri, 21 Aug 2026 01:34:49 +0000
+From: WordPress <wordpress@sysarcinfomatix.com>
+Message-ID: <62YbQDhqfKR8kBxyPsJwINsnLCdDqUNL1yy0sEcw@www.sysarcinfomatix.com>
+X-Mailer: PHPMailer 7.0.2 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Howdy! Some plugins have automatically updated to their latest versions on your site at https://sysarcinfomatix.com. No further action is needed on your part.
+
+
+These plugins are now up to date:
+- CookieYes | GDPR Cookie Consent (from version 3.5.4 to 3.5.5) : https://wordpress.org/plugins/cookie-law-info/
+- Google Analytics Dashboard for WP (GADWP) (from version 10.1.2 to 10.1.3) : https://wordpress.org/plugins/google-analytics-dashboard-for-wp/
+- Responsive Menu (from version 4.7.2 to 4.7.3) : https://wordpress.org/plugins/responsive-menu/
+
+
+If you experience any issues or need support, the volunteers in the WordPress.org support forums may be able to help.
+https://wordpress.org/support/forums/
+
+The WordPress Team
+

@@ -1,0 +1,46 @@
+@keyframes dance {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-8px) rotate(-1deg); }
+    50% { transform: translateX(8px) rotate(1deg); }
+    75% { transform: translateX(-4px) rotate(-0.5deg); }
+    100% { transform: translateX(0); }
+}
+
+.dance-btn:hover {
+    animation: dance 1s ease-in-out infinite;
+}
+
+/** iconBounce Start **/
+ @keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.sol-card:hover .sol-icon{
+    animation: iconBounce 1.5s ease-in-out infinite;
+}
+/** iconBounce End **/
+
+
+
+/** company_card_icon_rotate Start **/
+.company_card:hover .company_card_icon{
+    animation: company_card_icon_rotate 1s ease-in-out infinite;
+}
+@keyframes company_card_icon_rotate {
+    0% {
+        transform: rotate(0deg) translateZ(0)
+    }
+    25% {
+        transform: rotate(6deg) translateZ(0)
+    }
+    50% {
+        transform: rotate(-4deg) translateZ(0)
+    }
+    75% {
+        transform: rotate(1deg) translateZ(0)
+    }
+    100% {
+        transform: rotate(0deg) translateZ(0)
+    }
+}
+/** company_card_icon_rotate End **/

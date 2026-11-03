@@ -1,0 +1,55 @@
+Return-Path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Delivered-To: sysarcinfo@sysarcinfomatix.com
+Received: from sysarcsvrweb.s2h.net
+	by sysarcsvrweb.s2h.net with LMTP
+	id b3dII0/0h2qEzB8At8IYCQ
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	for <sysarcinfo@sysarcinfomatix.com>; Fri, 21 Aug 2026 12:16:39 +0530
+Return-path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Envelope-to: vinothkumar.baskar@sysarcinfomatix.com
+Delivery-date: Fri, 21 Aug 2026 12:16:39 +0530
+Received: from sysarcinfo by sysarcsvrweb.s2h.net with local (Exim 4.99.4)
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	id 1wxJ1T-00000008k8L-26v5
+	for vinothkumar.baskar@sysarcinfomatix.com;
+	Fri, 21 Aug 2026 12:16:39 +0530
+To: vinothkumar.baskar@sysarcinfomatix.com
+Subject: Message from Contact us page - Arjun
+Date: Fri, 21 Aug 2026 06:46:39 +0000
+From: "SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services" <sysarc-marketing@sysarcinfomatix.com>
+Reply-To: "thekumanan@gmail.com" <thekumanan@gmail.com>
+Message-ID: <RUdnjODjIAejSq2XScjcqt4P5KiRYLfApNDQi94@sysarcinfomatix.com>
+X-Mailer: PHPMailer 7.0.2 (https://github.com/PHPMailer/PHPMailer)
+X-Ninja-Forms: ninja-forms
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<p>test</p>
+<p>-Arjun ( thekumanan@gmail.com )</p>
+<table>
+<tr>
+<td valign="top">First Name:</td>
+<td>Arjun</td>
+</tr>
+<tr>
+<td valign="top">Last Name:</td>
+<td>S</td>
+</tr>
+<tr>
+<td valign="top">Email Address:</td>
+<td>thekumanan@gmail.com</td>
+</tr>
+<tr>
+<td valign="top">Phone no.:</td>
+<td>09940616848</td>
+</tr>
+<tr>
+<td valign="top">Company Name:</td>
+<td>sysarc</td>
+</tr>
+<tr>
+<td valign="top">Message:</td>
+<td>test</td>
+</tr>
+</table>
+

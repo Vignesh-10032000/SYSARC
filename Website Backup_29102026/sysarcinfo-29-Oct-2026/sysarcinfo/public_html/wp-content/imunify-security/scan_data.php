@@ -1,0 +1,5 @@
+<?php
+if ( ! defined( 'WPINC' ) ) {
+	exit;
+}
+return json_decode( '{"lastScanTimestamp": 1782163855, "nextScanTimestamp": 1782163800.0, "username": "uat.sysarcinfomatix._bc5ud6aa8vr", "malware": [], "config": {"MALWARE_SCANNING": {"enable_scan_cpanel": true, "default_action": "cleanup"}, "PROACTIVE_DEFENCE": {"blamer": null}}, "license": {"status": true, "expiration": null, "user_limit": -1, "id": "IMUNIFYAV", "user_count": 1, "message": "", "license_type": "imunifyAV", "upgrade_url": "https://go.plesk.com/buy-plesk-ext/imunify360?kn=PLSK.12147698.0011&ux=CFFE.9E61.7CDC.11F0.9676.FA16.3E35.1BB5..", "upgrade_url_360": "https://go.plesk.com/buy-plesk-ext/imunify360?kn=PLSK.12147698.0011&ux=CFFE.9E61.7CDC.11F0.9676.FA16.3E35.1BB5..", "ip_license": false, "eligible_for_imunify_patch": true}, "versions": {"imunify360-firewall": null, "imunify-ui": "8.11.3-1", "imunify-antivirus": "8.8.3-6", "imunify-core": "8.9.6-3"}}', true );

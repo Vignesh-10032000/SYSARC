@@ -1,0 +1,55 @@
+Return-Path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Delivered-To: sysarcinfo@sysarcinfomatix.com
+Received: from sysarcsvrweb.s2h.net
+	by sysarcsvrweb.s2h.net with LMTP
+	id t7VxA7YAa2pBCAkAt8IYCQ
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	for <sysarcinfo@sysarcinfomatix.com>; Thu, 30 Jul 2026 13:13:50 +0530
+Return-path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Envelope-to: sales@sysarcinfomatix.com
+Delivery-date: Thu, 30 Jul 2026 13:13:50 +0530
+Received: from sysarcinfo by sysarcsvrweb.s2h.net with local (Exim 4.99.4)
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	id 1wpLQj-00000002TzG-49m2
+	for sales@sysarcinfomatix.com;
+	Thu, 30 Jul 2026 13:13:49 +0530
+To: sales@sysarcinfomatix.com
+Subject: Message from Contact us page - SUdhir
+Date: Thu, 30 Jul 2026 07:43:49 +0000
+From: "SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services" <sysarc-marketing@sysarcinfomatix.com>
+Reply-To: "sudhir@codefire.in" <sudhir@codefire.in>
+Message-ID: <vIYPZLlI2KXTpC8ozaJ88RbHgBx0gvV16MqcFGE902I@sysarcinfomatix.com>
+X-Mailer: PHPMailer 7.0.2 (https://github.com/PHPMailer/PHPMailer)
+X-Ninja-Forms: ninja-forms
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<p>Testing</p>
+<p>-SUdhir ( sudhir@codefire.in )</p>
+<table>
+<tr>
+<td valign="top">First Name:</td>
+<td>SUdhir</td>
+</tr>
+<tr>
+<td valign="top">Last Name:</td>
+<td>yadav</td>
+</tr>
+<tr>
+<td valign="top">Email Address:</td>
+<td>sudhir@codefire.in</td>
+</tr>
+<tr>
+<td valign="top">Phone no.:</td>
+<td>9911254778</td>
+</tr>
+<tr>
+<td valign="top">Company Name:</td>
+<td>CIG</td>
+</tr>
+<tr>
+<td valign="top">Message:</td>
+<td>Testing</td>
+</tr>
+</table>
+

@@ -1,0 +1,60 @@
+Return-Path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Delivered-To: sysarcinfo@sysarcinfomatix.com
+Received: from sysarcsvrweb.s2h.net
+	by sysarcsvrweb.s2h.net with LMTP
+	id +K3iNWx8x2rMnRUAt8IYCQ
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	for <sysarcinfo@sysarcinfomatix.com>; Thu, 08 Oct 2026 16:50:12 +0530
+Return-path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Envelope-to: sales@sysarcinfomatix.com
+Delivery-date: Thu, 08 Oct 2026 16:50:12 +0530
+Received: from sysarcinfo by sysarcsvrweb.s2h.net with local (Exim 4.99.4)
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	id 1xEmAW-00000005wX5-38FL
+	for sales@sysarcinfomatix.com;
+	Thu, 08 Oct 2026 16:50:12 +0530
+To: sales@sysarcinfomatix.com
+Subject: QA Testing
+Date: Thu, 8 Oct 2026 11:20:12 +0000
+From: "SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services" <sysarc-marketing@sysarcinfomatix.com>
+Reply-To: "test@gmail.com" <test@gmail.com>
+Message-ID: <xYihhPQGmyFJwvKGUsLZA5TAMGJBzmXMdTOGCRUb0@sysarcinfomatix.com>
+X-Mailer: PHPMailer 7.0.2 (https://github.com/PHPMailer/PHPMailer)
+X-Ninja-Forms: ninja-forms
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+</p>
+<p>-Test ( test@gmail.com )</p>
+<table>
+<tr>
+<td valign="top">FIRST NAME:</td>
+<td>Test</td>
+</tr>
+<tr>
+<td valign="top">LAST NAME:</td>
+<td>Test</td>
+</tr>
+<tr>
+<td valign="top">EMAIL ADDRESS:</td>
+<td>test@gmail.com</td>
+</tr>
+<tr>
+<td valign="top">PHONE NUMBER:</td>
+<td>87654323456</td>
+</tr>
+<tr>
+<td valign="top">COMPANY NAME:</td>
+<td>Sysarc</td>
+</tr>
+<tr>
+<td valign="top">COMMENT:</td>
+<td>Test mail</td>
+</tr>
+<tr>
+<td valign="top"> Subject:</td>
+<td>QA Testing</td>
+</tr>
+</table>
+<p></p>
+

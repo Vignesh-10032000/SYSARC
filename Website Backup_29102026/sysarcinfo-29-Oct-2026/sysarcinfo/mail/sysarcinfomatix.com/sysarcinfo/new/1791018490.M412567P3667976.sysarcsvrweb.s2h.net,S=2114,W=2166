@@ -1,0 +1,52 @@
+Return-Path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Delivered-To: sysarcinfo@sysarcinfomatix.com
+Received: from sysarcsvrweb.s2h.net
+	by sysarcsvrweb.s2h.net with LMTP
+	id D+n0F/rFwGoI+DcAt8IYCQ
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	for <sysarcinfo@sysarcinfomatix.com>; Sat, 03 Oct 2026 14:38:10 +0530
+Return-path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Envelope-to: sysarc-marketing@sysarcinfomatix.com
+Delivery-date: Sat, 03 Oct 2026 14:38:10 +0530
+Received: from sysarcinfo by sysarcsvrweb.s2h.net with local (Exim 4.99.4)
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	id 1xCvj0-0000000FOCp-1Jxd
+	for sysarc-marketing@sysarcinfomatix.com;
+	Sat, 03 Oct 2026 14:38:10 +0530
+To: sysarc-marketing@sysarcinfomatix.com
+Subject: =?us-ascii?Q?[SysArc_Infomatix:_Digital_lending_platform_off?=
+ =?us-ascii?Q?ering_automation,_digitization,_and_access_to_F?=
+ =?us-ascii?Q?inTech_services]_Some_plugins_have_failed_to_up?=
+ =?us-ascii?Q?date?=
+Date: Sat, 3 Oct 2026 09:08:10 +0000
+From: WordPress <wordpress@sysarcinfomatix.com>
+Message-ID: <oXI2NmmtmqF1Fgzs2KGjUtOoguzONLCjNUeHY1ONR4@sysarcinfomatix.com>
+X-Mailer: PHPMailer 7.0.2 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Howdy! Plugins failed to update on your site at https://sysarcinfomatix.com.
+
+
+Please check your site now. It’s possible that everything is working. If there are updates available, you should update.
+
+
+The following plugins failed to update. If there was a fatal error in the update, the previously installed version has been restored.
+- Responsive Menu (from version 4.7.3 to 4.7.4) : https://wordpress.org/plugins/responsive-menu/
+
+
+
+
+These plugins are now up to date:
+- Duplicator (from version 5.0.4 to 5.0.5) : https://wordpress.org/plugins/duplicator/
+
+
+To manage plugins on your site, visit the Plugins page: https://sysarcinfomatix.com/wp-admin/plugins.php
+
+
+If you experience any issues or need support, the volunteers in the WordPress.org support forums may be able to help.
+https://wordpress.org/support/forums/
+
+The WordPress Team
+

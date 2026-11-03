@@ -1,0 +1,33 @@
+Return-Path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Delivered-To: sysarcinfo@sysarcinfomatix.com
+Received: from sysarcsvrweb.s2h.net
+	by sysarcsvrweb.s2h.net with LMTP
+	id TLl2I3h14Gq/AB4At8IYCQ
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	for <sysarcinfo@sysarcinfomatix.com>; Tue, 27 Oct 2026 15:27:12 +0530
+Return-path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Envelope-to: ayeesha.mabhubbasha@sysarcinfomatix.com
+Delivery-date: Tue, 27 Oct 2026 15:27:12 +0530
+Received: from sysarcinfo by sysarcsvrweb.s2h.net with local (Exim 4.100)
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	id 1xLdvc-00000008FVt-22Sd
+	for ayeesha.mabhubbasha@sysarcinfomatix.com;
+	Tue, 27 Oct 2026 15:27:12 +0530
+To: ayeesha.mabhubbasha@sysarcinfomatix.com
+Subject: Thank you!
+Date: Tue, 27 Oct 2026 09:57:12 +0000
+From: "SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services" <sysarc-marketing@sysarcinfomatix.com>
+Message-ID: <WS7b1BCOo6px4GfySKR7DBU7AyV3aZ2LDdmUdxTlI@sysarcinfomatix.com>
+X-Mailer: PHPMailer 7.0.2 (https://github.com/PHPMailer/PHPMailer)
+X-Ninja-Forms: ninja-forms
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<p>Dear TEST,</p>
+<p></p>
+<p>Thank you for contacting us.</p>
+<p>We will get in touch with you shortly.</p>
+<p></p>
+<p>Regards,</p>
+<p>SysArc Marketing Team.</p>
+

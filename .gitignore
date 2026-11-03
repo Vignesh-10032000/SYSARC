@@ -1,1 +1,13 @@
-Website Backup_29102026/
+# Ignore secrets and sensitive keys
+*.key
+**/.acme.sh/
+
+# Ignore server recycle bin & cache
+**/.trash/
+**/.cache/
+
+# Ignore log files
+*.log
+
+# Ignore node_modules
+site-comparator/node_modules/

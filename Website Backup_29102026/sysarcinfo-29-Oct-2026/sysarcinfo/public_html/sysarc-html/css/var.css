@@ -1,0 +1,48 @@
+:root {
+    --gradient-bg: linear-gradient(90deg, rgb(15, 61, 104) 0%, rgb(91, 38, 76) 100%);
+    --webinarspost_gradient-bg:#fff;
+    --cta-text:#fff;
+    --cta-bg:linear-gradient(90deg, rgb(15, 61, 104) 0%, rgb(91, 38, 76) 100%);
+
+    --primary: #5e1d46;
+    --outline: #0E456E;
+    --secondary:#0E456E;
+    --white: #ffffff;
+    --text:#333;
+    --bodycolor:#3B4A5C;
+
+    --section-label-bg: #fae1f1;
+    --section-label-border: #c47caa;
+    
+    --dark:#3B4A5C;
+    --muted:#666;
+    --bodycolor:#3B4A5C;
+    --Raspberry:#5e1d46;
+    --Raspberry-hv: #8D4471;
+    --clr-border: #e4d6f0;
+
+    --light-bg:#fff;
+
+    --navy    : #0d1b3e;
+  --navy2   : linear-gradient(90deg, rgb(15, 61, 104) 0%, rgb(91, 38, 76) 100%);
+  --red     : #c8102e;
+  --blue    : #3d72b4;
+  --txt     : #1a2540;
+  --muted   : #6b7a99;
+  --sidebar : #eef1f6;
+  --s-hover : #dde3ee;
+  --border  : #d8dde8;
+  --r-hover : #f0f3f9;
+  --font    : 'Poppins', sans-serif;
+      --AzureBlue: #0E456E;
+    --AzureBlue-hv: #125788;
+
+--popuptitle:#5e1d46;
+--card-border:#dadada;
+    
+
+    }
+
+
+
+

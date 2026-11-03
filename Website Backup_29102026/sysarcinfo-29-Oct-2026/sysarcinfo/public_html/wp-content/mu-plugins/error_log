@@ -1,0 +1,8 @@
+[06-Oct-2024 23:14:32 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function add_action() in /home4/sysarrt1/public_html/wp-content/mu-plugins/sso.php:59
+Stack trace:
+#0 {main}
+  thrown in /home4/sysarrt1/public_html/wp-content/mu-plugins/sso.php on line 59
+[04-Nov-2024 20:02:32 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function add_action() in /home4/sysarrt1/public_html/wp-content/mu-plugins/sso.php:59
+Stack trace:
+#0 {main}
+  thrown in /home4/sysarrt1/public_html/wp-content/mu-plugins/sso.php on line 59

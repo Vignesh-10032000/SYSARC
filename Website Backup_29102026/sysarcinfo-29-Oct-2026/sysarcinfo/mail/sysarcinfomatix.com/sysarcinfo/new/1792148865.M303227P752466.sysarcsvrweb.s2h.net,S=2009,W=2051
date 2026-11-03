@@ -1,0 +1,42 @@
+Return-Path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Delivered-To: sysarcinfo@sysarcinfomatix.com
+Received: from sysarcsvrweb.s2h.net
+	by sysarcsvrweb.s2h.net with LMTP
+	id zMjFEIEF0mpSewsAt8IYCQ
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	for <sysarcinfo@sysarcinfomatix.com>; Fri, 16 Oct 2026 16:37:45 +0530
+Return-path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Envelope-to: sysarc-marketing@sysarcinfomatix.com
+Delivery-date: Fri, 16 Oct 2026 16:37:45 +0530
+Received: from sysarcinfo by sysarcsvrweb.s2h.net with local (Exim 4.99.4)
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	id 1xHfmr-000000039kP-0Q8p
+	for sysarc-marketing@sysarcinfomatix.com;
+	Fri, 16 Oct 2026 16:37:45 +0530
+To: sysarc-marketing@sysarcinfomatix.com
+Subject: =?us-ascii?Q?[SysArc_Infomatix:_Digital_lending_platform_off?=
+ =?us-ascii?Q?ering_automation,_digitization,_and_access_to_F?=
+ =?us-ascii?Q?inTech_services]_Some_plugins_were_automaticall?=
+ =?us-ascii?Q?y_updated?=
+Date: Fri, 16 Oct 2026 11:07:45 +0000
+From: WordPress <wordpress@sysarcinfomatix.com>
+Message-ID: <rbpEKoSyW0Romu9CVfoopqwKbrkK2k1dDp8FL8lI9SE@sysarcinfomatix.com>
+X-Mailer: PHPMailer 7.0.2 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Howdy! Some plugins have automatically updated to their latest versions on your site at https://sysarcinfomatix.com. No further action is needed on your part.
+
+
+These plugins are now up to date:
+- Categories Images (from version 3.3.3 to 3.3.4) : https://wordpress.org/plugins/categories-images/
+- CookieYes | GDPR Cookie Consent (from version 3.5.6 to 3.5.7) : https://wordpress.org/plugins/cookie-law-info/
+- Duplicator (from version 5.0.5 to 5.0.6) : https://wordpress.org/plugins/duplicator/
+- Ninja Forms (from version 3.15.5 to 3.15.6) : https://wordpress.org/plugins/ninja-forms/
+
+
+If you experience any issues or need support, the volunteers in the WordPress.org support forums may be able to help.
+https://wordpress.org/support/forums/
+
+The WordPress Team
+

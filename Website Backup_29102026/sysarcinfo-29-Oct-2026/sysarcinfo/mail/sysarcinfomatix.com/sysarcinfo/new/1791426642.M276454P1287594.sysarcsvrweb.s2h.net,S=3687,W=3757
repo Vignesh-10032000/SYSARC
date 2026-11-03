@@ -1,0 +1,70 @@
+Return-Path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Delivered-To: sysarcinfo@sysarcinfomatix.com
+Received: from sysarcsvrweb.s2h.net
+	by sysarcsvrweb.s2h.net with LMTP
+	id sNr6DlIAx2qqpRMAt8IYCQ
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	for <sysarcinfo@sysarcinfomatix.com>; Thu, 08 Oct 2026 08:00:42 +0530
+Return-path: <sysarcinfo@sysarcsvrweb.s2h.net>
+Envelope-to: shobia.m@sysarcinfomatix.com
+Delivery-date: Thu, 08 Oct 2026 08:00:42 +0530
+Received: from sysarcinfo by sysarcsvrweb.s2h.net with local (Exim 4.99.4)
+	(envelope-from <sysarcinfo@sysarcsvrweb.s2h.net>)
+	id 1xEdu6-00000005OxV-0roh
+	for shobia.m@sysarcinfomatix.com;
+	Thu, 08 Oct 2026 08:00:42 +0530
+To: shobia.m@sysarcinfomatix.com
+Subject: =?us-ascii?Q?[Wordfence_Alert]_Problems_found_on_sysarcinfom?=
+ =?us-ascii?Q?atix.com?=
+Date: Thu, 8 Oct 2026 02:30:42 +0000
+From: WordPress <wordpress@sysarcinfomatix.com>
+Message-ID: <iiEZOmRCu0xxdmhQ03bDuMtedFD4CHCljhECC0DdEQ@sysarcinfomatix.com>
+X-Mailer: PHPMailer 7.0.2 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<p>This email was sent from your website &quot;SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services&quot; by the Wordfence plugin.</p>
+
+<p>Wordfence found the following new issues on "SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services" (22 existing issues were also found again).</p>
+
+<p>Alert generated at Thursday 8th of October 2026 at 02:30:42 AM</p>
+
+<br>
+
+<p>See the details of these scan results on your site at: https://sysarcinfomatix.com/wp-admin/admin.php?page=WordfenceScan</p>
+
+
+
+
+<p>Critical Problems:</p>
+<p>* The Plugin &quot;WPForms Lite&quot; needs an upgrade (1.9.5.2 -&gt; 2.0.2.2).</p>
+<p><strong>Update includes security-related fixes.</strong> <br>Vulnerability Severity: 6.5/10.0 (<span style="color:#f9a009">Medium</span>) <a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/0b53e5a4-1a56-41a7-b00c-484b1a93dfe4?source=plugin" target="_blank" rel="nofollow noreferrer noopener">Vulnerability Information</a><br>https://wordpress.org/plugins/wpforms-lite/#developers</p>
+
+<p>Medium Severity Problems:</p>
+<p>* Your WordPress version is out of date</p>
+
+
+<p>* The Plugin &quot;Rank Math SEO&quot; needs an upgrade (1.0.277.1 -&gt; 1.0.280).</p>
+<p>https://wordpress.org/plugins/seo-by-rank-math/#developers</p>
+
+<p>* The Plugin &quot;WP Mail SMTP&quot; needs an upgrade (4.9.0 -&gt; 4.10.1).</p>
+<p>https://wordpress.org/plugins/wp-mail-smtp/#developers</p>
+
+
+<p>22 existing issues were found again and are not shown.</p>
+	<p>NOTE: You are using the free version of Wordfence. Upgrade today:</p>
+	
+	<ul>
+		<li>Receive real-time Firewall and Scan engine rule updates for protection as threats emerge</li>
+		<li>Real-time IP Blocklist blocks the most malicious IPs from accessing your site</li>
+		<li>Country blocking</li>
+		<li>IP reputation monitoring</li>
+		<li>Schedule scans to run more frequently and at optimal times</li>
+		<li>Access to Premium Support</li>
+		<li>Discounts for multi-year and multi-license purchases</li>
+	</ul>
+
+	<p>Click here to upgrade to Wordfence Premium:<br><a href="https://www.wordfence.com/zz2/wordfence-signup/">https://www.wordfence.com/zz2/wordfence-signup/</a></p>
+
+<p>No longer an administrator for this site? <a href="https://sysarcinfomatix.com/?_wfsf=removeAlertEmail&amp;jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNob2JpYS5tQHN5c2FyY2luZm9tYXRpeC5jb20iLCJfZXhwIjoxNzkyMDMxNDQyfQ.WYtVmMCQ0dSkcZ1zxJ6YCEGogEjQTHTqUoYeHmEXeKQ" target="_blank">Click here</a> to stop receiving security alerts.</p>
+
