@@ -3,5 +3,9 @@
 .trash/
 .cache/
 
+# Local sensitive configuration & credentials
+db_config.php
+.env
+
 # Node modules
 node_modules/
