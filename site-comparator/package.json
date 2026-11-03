@@ -1,0 +1,29 @@
+{
+  "name": "ai-site-comparator",
+  "version": "1.0.0",
+  "description": "AI-Driven site comparison toolkit combining Puppeteer MCP, Playwright, BackstopJS, and html-differ/jsdom",
+  "type": "module",
+  "bin": {
+    "site-diff": "./bin/cli.js"
+  },
+  "scripts": {
+    "diff:html": "node ./bin/cli.js html",
+    "diff:visual": "node ./bin/cli.js visual",
+    "diff:crawl": "node ./bin/cli.js crawl",
+    "backstop:test": "backstop test",
+    "backstop:approve": "backstop approve",
+    "backstop:reference": "backstop reference"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server-puppeteer": "^2025.5.12",
+    "backstopjs": "^6.3.25",
+    "commander": "^12.1.0",
+    "diff": "^7.0.0",
+    "html-differ": "^1.4.0",
+    "jsdom": "^25.0.1",
+    "pixelmatch": "^6.0.0",
+    "playwright": "^1.49.1",
+    "pngjs": "^7.0.0",
+    "puppeteer": "^23.11.1"
+  }
+}
