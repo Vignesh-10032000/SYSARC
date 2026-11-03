@@ -5,7 +5,7 @@ const MENU_DATA = {
   brand: { label: '<span>loan</span>perfect', href: '#' },
 
   items: [
-    { id: 'home', label: 'Home', href: 'index.php' },
+    { id: 'home', label: 'Home', href: 'index.html' },
 
     {
       id: 'products',
@@ -15,36 +15,36 @@ const MENU_DATA = {
         {
           id: 'loan', label: 'Loan Origination Solutions',
           links: [
-            { label: 'Retail',      href: 'lendperfect-los-retail.php' },
-            { label: 'Agriculture', href: 'lendperfect-los-agri.php' },
-            { label: 'MSME',        href: 'lendperfect-los-corporate-msme.php' },
-            { label: 'Corporate',   href: 'papl.php' },
+            { label: 'Retail',      href: 'lendperfect-los-retail.html' },
+            { label: 'Agriculture', href: 'lendperfect-los-agri.html' },
+            { label: 'MSME',        href: 'lendperfect-los-corporate-msme.html' },
+            { label: 'Corporate',   href: 'papl.html' },
           ]
         },
         {
           id: 'digital', label: 'Digital Lending Platform',
           links: [
-            { label: 'Online',   href: 'online-solution.php' },
-            { label: 'Mobility', href: 'mobile-and-tab-solutions.php' },
-            { label: 'DLP Online STP and Semi STP', href: 'dlp-online-stp-and-semi-stp.php' },
+            { label: 'Online',   href: 'online-solution.html' },
+            { label: 'Mobility', href: 'mobile-and-tab-solutions.html' },
+            { label: 'DLP Online STP and Semi STP', href: 'dlp-online-stp-and-semi-stp.html' },
           ]
         },
         {
           id: 'monitoring', label: 'Loan Monitoring Solutions',
           links: [
-            { label: 'NPA',               href: 'npa-management-solution.php' },
-            { label: 'EWS',               href: 'early-warning-system-ews.php' },
-            { label: 'Credit Monitoring', href: 'npa-and-credit-monitoring.php' },
+            { label: 'NPA',               href: 'npa-management-solution.html' },
+            { label: 'EWS',               href: 'early-warning-system-ews.html' },
+            { label: 'Credit Monitoring', href: 'npa-and-credit-monitoring.html' },
           ]
         },
-        { id: 'lms',    label: 'Standard LMS',           plain: true, href: 'loan-management-system.php' },
+        { id: 'lms',    label: 'Standard LMS',           plain: true, href: 'loan-management-system.html' },
         {
           id: 'connect', label: 'CONNECTperfect', labelHtml: 'CONNECT<em>perfect</em>',
           links: [{ label: 'API BUS', href: 'https://connectperfect.io/' }]
         },
-        { id: 'dealer', label: 'Dealerperfect',           plain: true, href: 'coming-soon.php', labelHtml: 'Dealer<em>perfect</em>' },
-        { id: 'fund',   label: 'FUNDperfect (MCA) SAFE',  plain: true, href: 'fundperfect.php', labelHtml: 'FUND<em>perfect</em> (MCA) SAFE' },
-        { id: 'safe',   label: 'SAFE',                    plain: true, href: 'safe.php' },
+        { id: 'dealer', label: 'Dealerperfect',           plain: true, href: 'coming-soon.html', labelHtml: 'Dealer<em>perfect</em>' },
+        { id: 'fund',   label: 'FUNDperfect (MCA) SAFE',  plain: true, href: 'fundperfect.html', labelHtml: 'FUND<em>perfect</em> (MCA) SAFE' },
+        { id: 'safe',   label: 'SAFE',                    plain: true, href: 'safe.html' },
       ]
     },
 
@@ -52,11 +52,11 @@ const MENU_DATA = {
       id: 'about',
       label: 'About Us',
       links: [
-        { label: 'Company',         href: 'company.php' },
-        { label: 'Management Team', href: 'management-team.php' },
-        { label: 'Life@SysArc', href: 'life-at-sysarc.php' },
-        { label: 'Customers',       href: 'customers-partners.php' },
-        { label: 'Careers',         href: 'careers.php' },
+        { label: 'Company',         href: 'company.html' },
+        { label: 'Management Team', href: 'management-team.html' },
+        { label: 'Life@SysArc', href: 'life-at-sysarc.html' },
+        { label: 'Customers',       href: 'customers-partners.html' },
+        { label: 'Careers',         href: 'careers.html' },
       ]
     },
 
@@ -66,12 +66,12 @@ const MENU_DATA = {
       links: [
         { label: 'Blog',         href: 'https://sysarcinfomatix.com/blog/' },
         { label: 'Case Studies', href: 'https://sysarcinfomatix.com/case-studies/' },
-        { label: 'Webinars',     href: 'webinars.php' },
+        { label: 'Webinars',     href: 'webinars.html' },
       ]
     },
   ],
 
-  cta: { label: "Let's Connect", href: 'contact-us.php', icon: 'phone' }
+  cta: { label: "Let's Connect", href: 'contact-us.html', icon: 'phone' }
 };
 
 /* ═══════════════════════════════════════════════

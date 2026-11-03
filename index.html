@@ -1,13 +1,5 @@
 
-<?php
-//require_once 'D:/xampp-new/htdocs/sysarcinfomatix_local/wp-load.php';
-  //require_once '/public_html/wp-load.php';
-  if (file_exists(__DIR__ . '/wp-load.php')) {
-    require_once __DIR__ . '/wp-load.php';
-} elseif (file_exists(dirname(__DIR__) . '/wp-load.php')) {
-    require_once dirname(__DIR__) . '/wp-load.php';
-}
-?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,7 +31,7 @@
   <div class="container-xl d-flex align-items-center justify-content-between">
 
     <!-- LOGO -->
-    <a class="navbar-brand header_logo" href="index.php">
+    <a class="navbar-brand header_logo" href="index.html">
       <img src="images/sysarcnewlogo.jpg" alt="sysarcnewlogo">
     </a>
 
@@ -855,31 +847,16 @@
 
     <div class="row g-4">
 
-	<?php
-		$args = array(
-			'post_type'      => 'post',
-			'post_status'    => 'publish',
-			'posts_per_page' => 3
-		);
-
-		$query = new WP_Query($args);
-
-		if ($query->have_posts()) :
-
-		while ($query->have_posts()) :
-		$query->the_post();
-
-		$image = get_the_post_thumbnail_url(get_the_ID(), 'full');
-	?>
+	
 
 		<div class="col-sm-6 col-md-6 col-lg-4 col-xl-4">
 
-			<a href="<?php the_permalink(); ?>">
+			<a href="">
 				<div class="blog-card">
 
-					<?php if ($image) { ?>
-						<img src="<?php echo esc_url($image); ?>" alt="<?php the_title_attribute(); ?>"/>
-					<?php } ?>
+					
+						<img src="" alt=""/>
+					
 
 					<div class="blog-meta">
 
@@ -891,24 +868,24 @@
 									stroke="#6b7280" stroke-width="2"/>
 								</svg>
 
-								<?php echo get_the_author(); ?>
+								
 							</span>
 
 
 							<span class="date">
 								<i class="bi bi-calendar3"></i>
-								<?php echo get_the_date('d M Y'); ?>
+								
 							</span>
 
 						</div>
 
 
 						<h6>
-							<?php the_title(); ?>
+							
 						</h6>
 
 
-						<a href="<?php the_permalink(); ?>">
+						<a href="">
 							Learn More →
 						</a>
 
@@ -921,13 +898,7 @@
 		</div>
 
 
-	<?php
-		endwhile;
-
-		wp_reset_postdata();
-
-		endif;
-	?>
+	
 
     </div>
   </div>
@@ -974,13 +945,13 @@
                 <h6>Company</h6>
                 <ul>
                   <li>
-                    <a href="company.php">About US</a>
+                    <a href="company.html">About US</a>
                   </li>
                   <li>
                     <a href="management.php">Management Team</a>
                   </li>
                   <li>
-                    <a href="careers.php">Career</a>
+                    <a href="careers.html">Career</a>
                   </li>
                   <li>
                     <a href="https://sysarcinfomatix.com/blog/">Blog</a>
@@ -999,22 +970,22 @@
                 <h6>Our Products</h6>
                 <ul>
                   <li>
-                    <a href="lendperfect-suite.php">LEND<em>perfect</em> Suite</a>
+                    <a href="lendperfect-suite.html">LEND<em>perfect</em> Suite</a>
                   </li>
                   <li>
-                    <a href="fundperfect.php">FUND<em>perfect</em></a>
+                    <a href="fundperfect.html">FUND<em>perfect</em></a>
                   </li>
                   <li>
                     <a href="connectperfect.php">CONNECT<em>perfect</em></a>
                   </li>
                   <li>
-                    <a href="isoperfect.php">ISO<em>perfect</em></a>
+                    <a href="isoperfect.html">ISO<em>perfect</em></a>
                   </li>
                   <li>
-                    <a href="safe.php">SAFE</a>
+                    <a href="safe.html">SAFE</a>
                   </li>
                   <li>
-                    <a href="papl.php">PAPL</a>
+                    <a href="papl.html">PAPL</a>
                   </li>
                 </ul>
               </div>
@@ -1024,19 +995,19 @@
                 <h6>Company</h6>
                 <ul>
                   <li>
-                    <a href="lendperfect-loan-origination-software.php">Loan Origination</a>
+                    <a href="lendperfect-loan-origination-software.html">Loan Origination</a>
                   </li>
                   <li>
                     <a href="lendperfect-loan-management.php">Loan Management</a>
                   </li>
                   <li>
-                    <a href="safe.php">Locker Management</a>
+                    <a href="safe.html">Locker Management</a>
                   </li>
                   <li>
-                    <a href="online-solution.php">Online & Mobility Solution</a>
+                    <a href="online-solution.html">Online & Mobility Solution</a>
                   </li>
                   <li>
-                    <a href="fundperfect.php">Merchant Cash Advance</a>
+                    <a href="fundperfect.html">Merchant Cash Advance</a>
                   </li>
                   <li>
                     <a href="https://connectperfect.io">API Bus</a>
@@ -1106,10 +1077,10 @@
           <div class="footer_bottom_right">
             <ul>
               <li>
-                <a href="customers-partners.php">Customers & Partners</a>
+                <a href="customers-partners.html">Customers & Partners</a>
               </li>
               <li>
-                <a href="privacy-policy.php">Privacy Policy</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
               </li>
               <li>
                 <a href="terms-and-conditions.html">Terms of Use</a>

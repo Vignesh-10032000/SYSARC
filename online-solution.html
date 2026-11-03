@@ -1,19 +1,10 @@
 
-<?php
-//require_once 'D:/xampp-new/htdocs/sysarcinfomatix_local/wp-load.php';
- // require_once '/public_html/wp-load.php';
-  if (file_exists(__DIR__ . '/wp-load.php')) {
-    require_once __DIR__ . '/wp-load.php';
-} elseif (file_exists(dirname(__DIR__) . '/wp-load.php')) {
-    require_once dirname(__DIR__) . '/wp-load.php';
-}
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sysarc Infomatix – World-Class Lending Solutions - Agriculture</title>
+  <title>Sysarc Infomatix – World-Class Lending Solutions</title>
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
   
   <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
@@ -30,7 +21,16 @@
 </head>
 <body>
 
-  
+   <!-- Custom Cursor Elements -->
+    <!-- <div class="grid-bg"></div>
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div> -->
+
+<!-- ================================================================
+     NAVBAR — Left Drawer on Mobile | Pure HTML5 + CSS3 (ZERO JavaScript)
+================================================================ -->
+
+
 <div class="main">
 
 <header>
@@ -38,7 +38,7 @@
   <div class="container-xl d-flex align-items-center justify-content-between">
 
     <!-- LOGO -->
-    <a class="navbar-brand header_logo" href="index.php">
+    <a class="navbar-brand header_logo" href="index.html">
       <img src="images/sysarcnewlogo.jpg" alt="sysarcnewlogo">
     </a>
 
@@ -86,13 +86,21 @@
       Sub Page Banner Start
 ================================================================ -->
 
-<section class="subpage_banner_retail subpage_banner_agriculture">
+<!-- <section class="subpage_banner">
+    <div class="banner_content">
+        <h1>We make sure your business grows by leaps and bounds.</h1>
+        <p>We make sure your business grows by leaps and bounds.</p>
+    </div>
+    <div class="subpage_banner_bottom"></div>
+</section> -->
+
+<section class="subpage_banner_retail subpage_banner_online">
   <div class="subpage_banner_retail_inner">
     <div class="container">
       <div class="subpage_banner_content">
-        <h1 class="subpage_banner_content_heading">LENDperfect Agri Pioneers in <br> Agriculture Loan Automation</h1>
+        <h1 class="subpage_banner_content_heading">LENDperfect Online <br> Next generation lending at its finest</h1>
         <p class="subpage_banner_content_para">Streamline, automate, and elevate your lending operations with our end-to-end loan management solution.</p>
-        <a href="contact-us.php" class="btn btn-hero-primary dance-btn">Request a Demo</a>
+          <a href="contact-us.html" class="btn btn-hero-primary dance-btn">Request a Demo</a>
         <!-- <button type="button" class="btn btn-hero-primary dance-btn banner_btn" data-bs-toggle="modal" data-bs-target="#banner_demo1"> Request a Demo</button> -->
       </div>
     </div>
@@ -105,166 +113,71 @@
 
 <section class="retail_section">
     <div class="container">
-        <!-- <div class="">
-            <h2 class="section-title text-center"><span>LEND<em>perfect</em></span> - Retail Loan Origination System</h2>
-        </div> -->
+        <div class="">
+            <h2 class="section-title text-center"><span>LEND<em>perfect</em></span> - Online Banking Solution</h2>
+            <p>Stay ahead of all your competitors with an agile & user-friendly Online Loan Application Solution to provide your customer, a better banking experience. The solution is fully-digitized & well-equipped with a range of innovations to attract new customers and increase business efficiency.</p>
+        </div>
      <div class="row">
-         <div class="col-md-6">
-            <div class="retail_los_right">
-                <h2 class="section-title"><span>LEND<em>perfect</em></span> - Agri Loan Origination System</h2>
-                <p><b>LEND<em>perfect</em></b> Agri is a comprehensive loan origination software enhanced with an agile workflow which has ability to append any new industry rules on the same day!</p>
-                <p>Agriculture loan processing requires a sizeable amount of work with schemes, recurring repayment options and policies covering various aspects in the field. Our <b>LEND<em>perfect</em></b> Agri module is specially designed to automate the diverse needs of financial institutions while processing agriculture loans.</p>
+        <div class="col-md-6">
+            <div class="retail_los_left">
+                <div class="tablet-shell">
+                    <div class="tablet-screen">
+                        <div id="lendCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+                            <div class="carousel-inner">
+                                <!-- SLIDE 1 – Loan Application Form -->
+                                <div class="carousel-item">
+                                    <img src="images/Loan-Product-slider1.png" alt="Loan-Product-slider1">
+                                </div>
+
+                                <!-- SLIDE 2 – Loan List / Table -->
+                                <div class="carousel-item active">
+                                    <img src="images/Loan-Product-slider2.png" alt="Loan-Product-slider2">
+                                </div>
+                            </div><!-- /carousel-inner -->
+
+                            <!-- Controls -->
+                            <button class="carousel-control-prev" type="button" data-bs-target="#lendCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#lendCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                            </button>
+
+                        </div><!-- /carousel -->
+                    </div><!-- /tablet-screen -->
+                </div><!-- /tablet-shell -->
             </div>
         </div>
         <div class="col-md-6">
-            <div class="retail_los_left agri_los_left">
-                <img class="" src="images/agrislider-img.png" alt="agrislider-img.png">
+            <div class="retail_los_right">
+                <!-- <p><b>LEND<em>perfect</em></b> for Retail is a systematic banking software, made specifically for processing retail loans such as personal, housing, educational and vehicle loans in an automated process. The system covers end-to-end process from customer profile creation till the final loan sanction. Our solution understands the needs of every lending institution!</p> -->
+                <div class="retail_los_right_img">
+                    <img src="images/nextgeneration-lending-img.png" alt="nextgeneration-lending-img">
+                </div>
             </div>
         </div>
-       
      </div>
     </div>
 </section>
-
-
-<!-- ═══════════════════════════════════════════════
-     §3  LOAN PRODUCTS
-═══════════════════════════════════════════════ -->
-<section id="loanProducts" class="loanProducts_section">
-  <div class="container">
-    <div class="text-center">
-      <span class="section-label">Our Offerings</span>
-      <h2 class="section-title">Some of <b>our Loan Products</b> include</h2>
-      <p class="sec-sub">We provide a comprehensive range of loan products tailored to diverse borrower needs. From retail to agriculture, each solution is designed to simplify processes and maximise efficiency at every stage of the lending lifecycle.</p>
-    </div>
-
-    <div class="products-wrap fu d2">
-      <div id="loanCarousel2" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3200">
-        <div class="carousel-inner">
-
-          <!-- Slide 1 -->
-          <div class="carousel-item active">
-            <div class="c-row">
-                <div class="c-col">
-                    <div class="product-card">
-                        <div class="prod-icon"><img src="images/Dairy-farming.svg" alt="Dairy-farming"></div>
-                        <div class="prod-name">Dairy farming</div>
-                    </div>
-                </div>
-                <div class="c-col">
-                    <div class="product-card">
-                        <div class="prod-icon"><img src="images/Kisan-CreditCardLoan.svg" alt="Kisan-CreditCardLoan"></div>
-                        <div class="prod-name">Kisan Credit Card Loan</div>
-                    </div>
-                </div>
-                <div class="c-col">
-                    <div class="product-card">
-                        <div class="prod-icon"><img src="images/Farm-Mechanization.svg" alt="Farm-Mechanization"></div>
-                        <div class="prod-name">Farm Mechanization</div>
-                    </div>
-                </div>
-                <div class="c-col">
-                    <div class="product-card">
-                        <div class="prod-icon"><img src="images/Poultry.svg" alt="Poultry"></div>
-                        <div class="prod-name">Poultry</div>
-                    </div>
-                </div>
-                <div class="c-col">
-                    <div class="product-card">
-                        <div class="prod-icon"><img src="images/Crop-Loan.svg" alt="Crop-Loan"></div>
-                        <div class="prod-name">Crop Loan</div>
-                    </div>
-                </div>
-                <div class="c-col">
-                    <div class="product-card">
-                        <div class="prod-icon"><img src="images/Minor-Irrigation.svg" alt="Minor-Irrigation"></div>
-                        <div class="prod-name">Minor Irrigation</div>
-                    </div>
-                </div>
-             
-            </div>
-          </div>
-
-          <!-- Slide 2 -->
-          <div class="carousel-item">
-            <div class="c-row">
-                <div class="c-col">
-                    <div class="product-card">
-                        <div class="prod-icon"><img src="images/Dairy-farming.svg" alt="Dairy-farming"></div>
-                        <div class="prod-name">Dairy farming</div>
-                    </div>
-                </div>
-                <div class="c-col">
-                    <div class="product-card">
-                        <div class="prod-icon"><img src="images/Kisan-CreditCardLoan.svg" alt="Kisan-CreditCardLoan"></div>
-                        <div class="prod-name">Kisan Credit Card Loan</div>
-                    </div>
-                </div>
-                <div class="c-col">
-                    <div class="product-card">
-                        <div class="prod-icon"><img src="images/Farm-Mechanization.svg" alt="Farm-Mechanization"></div>
-                        <div class="prod-name">Farm Mechanization</div>
-                    </div>
-                </div>
-                <div class="c-col">
-                    <div class="product-card">
-                        <div class="prod-icon"><img src="images/Poultry.svg" alt="Poultry"></div>
-                        <div class="prod-name">Poultry</div>
-                    </div>
-                </div>
-                <div class="c-col">
-                    <div class="product-card">
-                        <div class="prod-icon"><img src="images/Crop-Loan.svg" alt="Crop-Loan"></div>
-                        <div class="prod-name">Crop Loan</div>
-                    </div>
-                </div>
-                <div class="c-col">
-                    <div class="product-card">
-                        <div class="prod-icon"><img src="images/Minor-Irrigation.svg" alt="Minor-Irrigation"></div>
-                        <div class="prod-name">Minor Irrigation</div>
-                    </div>
-                </div>
-             
-            </div>
-          </div>
-
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#loanCarousel2" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
-        <button class="carousel-control-next" type="button" data-bs-target="#loanCarousel2" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
-      </div>
-      <div class="text-center mt-4">
-        <a href="#" class="btn btn-hero-primary dance-btn">See All Loan Products</a>
-         <p class="sec-sub">Looking for the right loan? Download our complete list of products to compare options and find what fits your needs.</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════
-     §4  FEATURE HIGHLIGHTS
-═══════════════════════════════════════════════ -->
 
 <section class="highlight-section">
     <div class="container">
         <div class="row g-5">
             <div class="col-12 col-md-6 left-col">
-                <div class="highlight_left">
-                  <span class="section-label">Product Highlight</span>
-                  <h2 class="section-title mb-3">
-                  What Makes<br>
-                  <b>LEND<em>perfect</em> Agri</b><br>
-                  Stand Out
-                  </h2>
+                <span class="section-label">Product Highlight</span>
+                <h2 class="section-title mb-3">
+                What Makes<br>
+                <b>LEND<em>perfect</em> Online Banking Solution</b><br>
+                Stand Out
+                </h2>
 
-                  <p class="section-desc">
-                  LEND<em>perfect</em>Agri combines automation, compliance, and flexibility to simplify loan operations and deliver a seamless lending experience.
-                  </p>
-                  <a href="contact-us.php" class="btn btn-hero-primary dance-btn">Request a Demo</a>
-                  <!-- <button type="button" class="btn btn-hero-primary dance-btn" data-bs-toggle="modal" data-bs-target="#banner_demo1">
-                    Request a Demo
-                  </button> -->
-                </div>
+                <p class="section-desc">
+                LEND<em>perfect</em> Online Banking Solution combines automation, compliance, and flexibility to simplify loan operations and deliver a seamless lending experience.
+                </p>
+                <a href="contact-us.html" class="btn btn-hero-primary dance-btn">Request a Demo</a>
+                    <!-- <button type="button" class="btn btn-hero-primary dance-btn" data-bs-toggle="modal" data-bs-target="#banner_demo1">
+                      Open Popup
+                    </button> -->
             </div>
 
             <div class="col-12 col-md-6 left-col">
@@ -274,13 +187,12 @@
                 <div class="accordion-item">
                     <h2 class="accordion-header" id="headingMobility">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_1" aria-expanded="false" aria-controls="highlight_1">
-                        Mobility
+                        Quick Application
                     </button>
                     </h2>
                     <div id="highlight_1" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
                         <div class="accordion-body">
-                           <p>Mobile/Tablet module for effective lead generation system with third-party interfacing, Geo-fencing &amp; Geo-tagging facility, on-spot document scanning, eligibility check (based on assessment in-principle sanction letter) and on-demand video interviewing features.<br>
-This digital platform offers offline-mode capability for poor network areas.</p>
+                            Enable your customer to apply for a loan with ease and approve within few minutes.
                         </div>
                     </div>
                 </div>
@@ -288,12 +200,12 @@ This digital platform offers offline-mode capability for poor network areas.</p>
                 <div class="accordion-item">
                     <h2 class="accordion-header" id="headingMobility">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_2" aria-expanded="false" aria-controls="highlight_2">
-                        De-dupe and Credit Bureau Checks
+                        Loan Tracking
                     </button>
                     </h2>
                     <div id="highlight_2" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
                         <div class="accordion-body">
-                            <p>be integrated with 80+ API interfaces to retrieve customer details, collect crop insurance details conduct various credit checks to assess an applicant.</p>
+                           Help your customer track their loan status on real-time basis.
                         </div>
                     </div>
                 </div>
@@ -301,119 +213,25 @@ This digital platform offers offline-mode capability for poor network areas.</p>
                 <div class="accordion-item">
                     <h2 class="accordion-header" id="headingMobility">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_3" aria-expanded="false" aria-controls="highlight_3">
-                        Assessment &amp; Underwriting
+                        Chatbot Enabled
                     </button>
                     </h2>
                     <div id="highlight_3" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
                         <div class="accordion-body">
-                            <p>Process a loan application in less than 30 mins through an agile end-to-end loan origination software. Our loan software offers in-built risk engine, supports commodity traders, ensures quality loan disbursements and increases operational efficiency.</p>
+                            Provides 24*7 chat support to your customer to guide them in customer on-boarding process.
                         </div>
                     </div>
                 </div>
 
-                <div class="accordion-item">
+                 <div class="accordion-item">
                     <h2 class="accordion-header" id="headingMobility">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_4" aria-expanded="false" aria-controls="highlight_4">
-                        Subsidy Management
+                        Progressive Web Application
                     </button>
                     </h2>
                     <div id="highlight_4" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
                         <div class="accordion-body">
-                            <p>A sound system where multiple integrations and business rules can be configured to manage subsidy distributions for every agriculture loan type.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMobility">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_5" aria-expanded="false" aria-controls="highlight_5">
-                        Scale of Finance Master
-                    </button>
-                    </h2>
-                    <div id="highlight_5" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
-                        <div class="accordion-body">
-                            <p>Any loan application will undergo the assessment process and based on the scale of finance; eligible loan amount is auto-calculated.<br>
-By default, the scale of finance will be configured with NABARD.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMobility">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_6" aria-expanded="false" aria-controls="highlight_6">
-                        Risk Analysis
-                    </button>
-                    </h2>
-                    <div id="highlight_6" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
-                        <div class="accordion-body">
-                            <p>Equipped with an in-built risk engine and the capability to integrate with multiple credit bureau agencies, our Agriculture Loan Origination Software can conduct a comprehensive risk analysis.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMobility">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_7" aria-expanded="false" aria-controls="highlight_7">
-                        Rule-based Engine
-                    </button>
-                    </h2>
-                    <div id="highlight_7" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
-                        <div class="accordion-body">
-                            <p>Backed with the ability to regulate over 150+ NABARD approved agriculture loan schemes to configure multiple business rules.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMobility">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_8" aria-expanded="false" aria-controls="highlight_8">
-                        Loan Tracking
-                    </button>
-                    </h2>
-                    <div id="highlight_8" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
-                        <div class="accordion-body">
-                            <p>Real-time monitoring of loan process at every stage offering transparency, to ensure complete control and to increase business efficiency.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMobility">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_9" aria-expanded="false" aria-controls="highlight_9">
-                        Dynamic Workflow System
-                    </button>
-                    </h2>
-                    <div id="highlight_9" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
-                        <div class="accordion-body">
-                            <p>Streamline your business operations in our LENDperfect system to achieve optimal operational productivity.<br>
-Each workflow action can be configured for both Product &amp; Limit-wise, based on specifications which expedite the workflow points of the product through various stages within a defined time-frame.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMobility">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_10" aria-expanded="false" aria-controls="highlight_10">
-                        Reports &amp; Analytics
-                    </button>
-                    </h2>
-                    <div id="highlight_10" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
-                        <div class="accordion-body">
-                            <p>Our Agriculture financial software can generate target-specific business intelligence reports throughout your process.<br>
-Over 50+ types of holistic reports can be generated specific to your roles, organization structure and loan types.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMobility">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_11" aria-expanded="false" aria-controls="highlight_11">
-                        Document Management System
-                    </button>
-                    </h2>
-                    <div id="highlight_11" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
-                        <div class="accordion-body">
-                            <p>A fully digitized system to track, manage &amp; store all documents, providing authorized users with complete access from anywhere, anytime.</p>
+                            Our solution is PWA enabled and allows your customers achieve a faster, reliable and platform friendly experience while banking.
                         </div>
                     </div>
                 </div>
@@ -431,7 +249,7 @@ Over 50+ types of holistic reports can be generated specific to your roles, orga
         <div class="container">
             <div class="contentPanel_banner_inner">
                 <h3 class="mt-3">Ready to start your journey to High-value Services?</h3>
-                <a href="contact-us.php" class="btn btn-hero-primary dance-btn">Contact Us</a>
+                <a href="contact-us.html" class="btn btn-hero-primary dance-btn">Contact Us</a>
                 <!-- <button class="btn btn-primary btn-contactus">Contact Us</button> -->
             </div>
         </div>
@@ -706,7 +524,7 @@ The improvement in turnaround time and customer experience has been immediate an
         <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
             <div>
                 <h2 class="section-title mb-1">
-                    Case <span>Study</span>
+                    Case <span>Study Test</span>
                 </h2>
 
                 <p style="font-size:0.85rem;color:var(--muted);margin:0;">
@@ -722,73 +540,20 @@ The improvement in turnaround time and customer experience has been immediate an
 
         <div class="row g-4">
 
-            <?php
-
-            // Category names
-            $category_names = array(
-                
-               'Case Study',
-            //   'Corporate',
-            //   'LendPerfect Suite',
-            //   'Loan Management',
-            //   'Mobile and Tab Solutions',
-            //   'NPA Credit',
-            //   'Online Solutions',
-            //   'Other Products',
-            //   'Retail',
-            //   'SAFE',
-                
-            );
-
-            // Convert category names to category IDs
-            $category_ids = array();
-
-            foreach ($category_names as $category_name) {
-
-                $category = get_category_by_slug(
-                    sanitize_title($category_name)
-                );
-
-                if ($category) {
-                    $category_ids[] = $category->term_id;
-                }
-            }
-
-
-            // Get posts from all selected categories
-            $query = new WP_Query(array(
-                'post_type'      => 'post',
-                'post_status'    => 'publish',
-                'posts_per_page' => 2,
-                'category__in'   => $category_ids,
-                'orderby'        => 'date',
-                'order'          => 'DESC'
-            ));
-
-
-            if ($query->have_posts()) :
-
-                while ($query->have_posts()) :
-                    $query->the_post();
-
-                    $image = get_the_post_thumbnail_url(
-                        get_the_ID(),
-                        'full'
-                    );
-            ?>
+            
 
                     <div class="col-sm-6 col-lg-4 col-md-6">
 
                         <div class="blog-card blog-card-height-auto">
 
-                            <?php if ($image) : ?>
+                            
 
                                 <img
-                                    src="<?php echo esc_url($image); ?>"
-                                    alt="<?php the_title_attribute(); ?>"
+                                    src=""
+                                    alt=""
                                 >
 
-                            <?php endif; ?>
+                            
 
                             <div class="blog-meta">
 
@@ -796,9 +561,9 @@ The improvement in turnaround time and customer experience has been immediate an
 
                                     <a
                                         class="title"
-                                        href="<?php the_permalink(); ?>"
+                                        href=""
                                     >
-                                        <?php the_title(); ?>
+                                        
                                     </a>
 
                                 </h3>
@@ -809,22 +574,20 @@ The improvement in turnaround time and customer experience has been immediate an
 
                     </div>
 
-            <?php
-                endwhile;
-
-                wp_reset_postdata();
-
-            else :
-            ?>
+            
 
                 <p>No posts found.</p>
 
-            <?php endif; ?>
+            
 
         </div>
 
     </div>
 </section>
+
+
+
+
 
 
 <!-- ================================================================
@@ -867,13 +630,13 @@ The improvement in turnaround time and customer experience has been immediate an
                 <h6>Company</h6>
                 <ul>
                   <li>
-                    <a href="company.php">About US</a>
+                    <a href="company.html">About US</a>
                   </li>
                   <li>
                     <a href="management.php">Management Team</a>
                   </li>
                   <li>
-                    <a href="careers.php">Career</a>
+                    <a href="careers.html">Career</a>
                   </li>
                   <li>
                     <a href="https://sysarcinfomatix.com/blog/">Blog</a>
@@ -892,22 +655,22 @@ The improvement in turnaround time and customer experience has been immediate an
                 <h6>Our Products</h6>
                 <ul>
                   <li>
-                    <a href="lendperfect-suite.php">LEND<em>perfect</em> Suite</a>
+                    <a href="lendperfect-suite.html">LEND<em>perfect</em> Suite</a>
                   </li>
                   <li>
-                    <a href="fundperfect.php">FUND<em>perfect</em></a>
+                    <a href="fundperfect.html">FUND<em>perfect</em></a>
                   </li>
                   <li>
                     <a href="connectperfect.php">CONNECT<em>perfect</em></a>
                   </li>
                   <li>
-                    <a href="isoperfect.php">ISO<em>perfect</em></a>
+                    <a href="isoperfect.html">ISO<em>perfect</em></a>
                   </li>
                   <li>
-                    <a href="safe.php">SAFE</a>
+                    <a href="safe.html">SAFE</a>
                   </li>
                   <li>
-                    <a href="papl.php">PAPL</a>
+                    <a href="papl.html">PAPL</a>
                   </li>
                 </ul>
               </div>
@@ -917,19 +680,19 @@ The improvement in turnaround time and customer experience has been immediate an
                 <h6>Company</h6>
                 <ul>
                   <li>
-                    <a href="lendperfect-loan-origination-software.php">Loan Origination</a>
+                    <a href="lendperfect-loan-origination-software.html">Loan Origination</a>
                   </li>
                   <li>
                     <a href="lendperfect-loan-management.php">Loan Management</a>
                   </li>
                   <li>
-                    <a href="safe.php">Locker Management</a>
+                    <a href="safe.html">Locker Management</a>
                   </li>
                   <li>
-                    <a href="online-solution.php">Online & Mobility Solution</a>
+                    <a href="online-solution.html">Online & Mobility Solution</a>
                   </li>
                   <li>
-                    <a href="fundperfect.php">Merchant Cash Advance</a>
+                    <a href="fundperfect.html">Merchant Cash Advance</a>
                   </li>
                   <li>
                     <a href="https://connectperfect.io">API Bus</a>
@@ -999,16 +762,16 @@ The improvement in turnaround time and customer experience has been immediate an
           <div class="footer_bottom_right">
             <ul>
               <li>
-                <a href="customers-partners.php">Customers & Partners</a>
+                <a href="customers-partners.html">Customers & Partners</a>
               </li>
               <li>
-                <a href="privacy-policy.php">Privacy Policy</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
               </li>
               <li>
-                <a href="terms-and-conditions.php">Terms of Use</a>
+                <a href="terms-and-conditions.html">Terms of Use</a>
               </li>
               <li>
-                <a href="responsible-disclosure.php">Responsible disclosure</a>
+                <a href="responsible-disclosure.html">Responsible disclosure</a>
               </li>
             </ul>
           </div>
@@ -1021,7 +784,91 @@ The improvement in turnaround time and customer experience has been immediate an
 </div>
 
 
+<!-- Modal Popup -->
+<div class="modal" id="banner_demo1" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Fields marked with an * are required</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="exampleFormControlInput1" class="form-label">FIRST NAME <sup class="mandatory">*</sup></label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" placeholder="" aria-label="" aria-describedby="">
+                </div>
+              </div>
+            </div>
 
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="exampleFormControlInput1" class="form-label">LAST NAME <sup class="mandatory">*</sup></label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" placeholder="" aria-label="" aria-describedby="">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="exampleFormControlInput1" class="form-label">PHONE NUMBER <sup class="mandatory">*</sup></label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" placeholder="" aria-label="" aria-describedby="">
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="exampleFormControlInput1" class="form-label">EMAIL ADDRESS <sup class="mandatory">*</sup></label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" placeholder="" aria-label="" aria-describedby="">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="exampleFormControlInput1" class="form-label">COMPANY NAME <sup class="mandatory">*</sup></label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" placeholder="" aria-label="" aria-describedby="">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="exampleFormControlInput1" class="form-label">COMMENT <sup class="mandatory">*</sup></label>
+                <div class="input-group mb-3">
+                  <textarea name="" class="form-control" id=""></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-hero-primary" data-bs-dismiss="modal">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
 
