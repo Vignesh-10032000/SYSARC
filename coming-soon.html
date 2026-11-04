@@ -283,7 +283,7 @@
         <h5 class="modal-title" id="quoteModalLabel">Request a Quote / Product Demo</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <form id="quoteModalForm" novalidate>
+      <form id="quoteModalForm" method="POST" action="mailer.php" novalidate>
         <div class="modal-body">
           <p class="text-muted small mb-3">Fields marked with an <span class="text-danger">*</span> are required. Our team will contact you promptly.</p>
           <div class="row">
@@ -329,6 +329,108 @@
               </div>
             </div>
           </div>
+          <!-- Honeypot -->
+          <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
+            <input type="text" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div id="quoteModalStatus" class="form-status mt-2" role="status" aria-live="polite"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-primary btn-hero-primary" id="quoteModalSubmitBtn">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  const form = document.getElementById("quoteModalForm");
+  if (!form) return;
+  const submitBtn = document.getElementById("quoteModalSubmitBtn");
+  const statusBox = document.getElementById("quoteModalStatus");
+  const NAME_RE = /^[a-zA-Z\s'-]{2,50}$/;
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const PHONE_RE = /^[+]?[\d\s\-().]{7,20}$/;
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    if (statusBox) statusBox.innerHTML = "";
+
+    const fn = form.querySelector("#quote_first_name");
+    const ph = form.querySelector("#quote_phone");
+    const em = form.querySelector("#quote_email");
+    const co = form.querySelector("#quote_company");
+    const msg = form.querySelector("#quote_message");
+    const hp = form.querySelector('input[name="website"]');
+
+    if (hp && hp.value.trim() !== "") {
+      if (statusBox) statusBox.innerHTML = '<div class="alert alert-success py-2 px-3 small">Thank you! Your request has been received.</div>';
+      form.reset();
+      return;
+    }
+
+    let valid = true;
+    function checkField(el, isErr) {
+      if (!el) return;
+      el.classList.toggle("is-invalid", isErr);
+      const fb = el.parentElement.querySelector(".invalid-feedback");
+      if (fb) fb.style.display = isErr ? "block" : "none";
+      if (isErr) valid = false;
+    }
+
+    checkField(fn, !fn || fn.value.trim() === "" || !NAME_RE.test(fn.value.trim()));
+    checkField(ph, !ph || ph.value.trim() === "" || !PHONE_RE.test(ph.value.trim()));
+    checkField(em, !em || em.value.trim() === "" || !EMAIL_RE.test(em.value.trim()));
+    checkField(co, !co || co.value.trim().length < 2);
+    checkField(msg, !msg || msg.value.trim().length < 10);
+
+    if (!valid) {
+      if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">Please fill in all required fields correctly.</div>';
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerText = "Submitting...";
+    }
+
+    const formData = new FormData(form);
+
+    fetch("mailer.php", {
+      method: "POST",
+      body: formData,
+      headers: { "X-Requested-With": "XMLHttpRequest" }
+    })
+    .then(r => r.json().catch(() => { throw new Error("Unexpected server response"); }))
+    .then(data => {
+      if (data.success) {
+        if (statusBox) statusBox.innerHTML = '<div class="alert alert-success py-2 px-3 small">' + (data.message || 'Thank you! Your quote request has been sent.') + '</div>';
+        form.reset();
+        setTimeout(function() {
+          const m = document.getElementById("banner_demo1");
+          if (m && typeof bootstrap !== "undefined" && bootstrap.Modal) {
+            const inst = bootstrap.Modal.getInstance(m);
+            if (inst) inst.hide();
+          }
+          if (statusBox) statusBox.innerHTML = "";
+        }, 2500);
+      } else {
+        if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">' + (data.message || 'Error sending request.') + '</div>';
+      }
+    })
+    .catch(err => {
+      if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">Connection error. Please try again.</div>';
+    })
+    .finally(() => {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Submit Request";
+      }
+    });
+  });
+})();
+</script>
           <!-- Honeypot -->
           <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
             <input type="text" name="website" tabindex="-1" autocomplete="off">
