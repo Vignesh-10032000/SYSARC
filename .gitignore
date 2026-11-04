@@ -6,6 +6,7 @@
 # Local sensitive configuration & credentials
 db_config.php
 .env
+~$*.xlsx
 
 # Node modules
 node_modules/
