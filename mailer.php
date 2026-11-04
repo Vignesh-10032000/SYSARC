@@ -98,6 +98,34 @@ $phone     = clean($_POST['phone'] ?? '');
 $company   = clean($_POST['company'] ?? '');
 $message   = clean($_POST['message'] ?? '');
 
+// Collect checkbox selections (from Get Quote modal)
+$lendperfect = isset($_POST['lendperfect']) ? (is_array($_POST['lendperfect']) ? array_map('clean', $_POST['lendperfect']) : [clean($_POST['lendperfect'])]) : [];
+$otherProducts = isset($_POST['other_products']) ? (is_array($_POST['other_products']) ? array_map('clean', $_POST['other_products']) : [clean($_POST['other_products'])]) : [];
+$services = isset($_POST['services']) ? (is_array($_POST['services']) ? array_map('clean', $_POST['services']) : [clean($_POST['services'])]) : [];
+
+$selectedInterests = [];
+if (!empty($lendperfect)) {
+    $selectedInterests[] = "LENDperfect: " . implode(', ', array_filter($lendperfect));
+}
+if (!empty($otherProducts)) {
+    $selectedInterests[] = "Other Products: " . implode(', ', array_filter($otherProducts));
+}
+if (!empty($services)) {
+    $selectedInterests[] = "Services: " . implode(', ', array_filter($services));
+}
+
+$isQuoteRequest = !empty($selectedInterests) || (!empty($_POST['form_type']) && $_POST['form_type'] === 'quote');
+
+if ($message === '') {
+    if (!empty($selectedInterests)) {
+        $message = "Get Quote Request:\n" . implode("\n", $selectedInterests);
+    } else {
+        $message = "Get Quote Request (General Inquiry / Product Demo)";
+    }
+} elseif (!empty($selectedInterests)) {
+    $message = "Selected Products/Services:\n" . implode("\n", $selectedInterests) . "\n\nClient Requirements:\n" . $message;
+}
+
 
 /*
 |--------------------------------------------------------------------------
@@ -111,8 +139,8 @@ if ($firstName === '' || !preg_match("/^[a-zA-Z\s'\-]{2,50}$/", $firstName)) {
     $errors[] = 'A valid first name is required.';
 }
 
-if ($lastName !== '' && !preg_match("/^[a-zA-Z\s'\-]{2,50}$/", $lastName)) {
-    $errors[] = 'Last name looks invalid.';
+if ($lastName === '' || !preg_match("/^[a-zA-Z\s'\-]{1,50}$/", $lastName)) {
+    $errors[] = 'A valid last name is required.';
 }
 
 if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -125,10 +153,6 @@ if ($phone === '' || !preg_match('/^[+]?[\d\s\-().]{7,20}$/', $phone)) {
 
 if ($company === '' || strlen($company) < 2) {
     $errors[] = 'Company name is required.';
-}
-
-if ($message === '' || strlen($message) < 10) {
-    $errors[] = 'Message must be at least 10 characters.';
 }
 
 
@@ -201,9 +225,10 @@ try {
 */
 
 $fullName = trim($firstName . ' ' . $lastName);
-$subject = "New contact form message from {$fullName} - {$siteName}";
+$subjectPrefix = $isQuoteRequest ? "New Quote Request" : "New contact form message";
+$subject = "{$subjectPrefix} from {$fullName} ({$company}) - {$siteName}";
 
-$body  = "You received a new message from your website contact form.\n\n";
+$body  = $isQuoteRequest ? "You received a new GET QUOTE request from your website.\n\n" : "You received a new message from your website contact form.\n\n";
 $body .= "Name:       {$fullName}\n";
 $body .= "Email:      {$email}\n";
 $body .= "Phone:      {$phone}\n";

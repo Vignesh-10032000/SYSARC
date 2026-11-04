@@ -929,73 +929,302 @@
 
 
 <!-- Modal Popup -->
-<div class="modal fade" id="banner_demo1" tabindex="-1" aria-labelledby="quoteModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="quoteModalLabel">Request a Quote / Product Demo</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+<div class="modal fade" id="banner_demo1" tabindex="-1" aria-labelledby="sysarcQuoteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 530px; margin: 1.75rem auto;">
+    <div class="modal-content sysarc-quote-modal-content">
+      <button type="button" class="sysarc-quote-close-btn" data-bs-dismiss="modal" aria-label="Close">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 1L11 11M1 11L11 1" stroke="#455364" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      
+      <div class="sysarc-quote-header">
+        Fields marked with an <span class="sysarc-req">*</span> are required
       </div>
+      
       <form id="quoteModalForm" method="POST" action="mailer.php" novalidate>
-        <div class="modal-body">
-          <p class="text-muted small mb-3">Fields marked with an <span class="text-danger">*</span> are required. Our team will contact you promptly.</p>
-          <div class="row">
-            <div class="col-md-6">
-              <div class="form-group mb-3">
-                <label for="quote_first_name" class="form-label fw-semibold">FIRST NAME <span class="text-danger">*</span></label>
-                <input type="text" id="quote_first_name" name="first_name" class="form-control" placeholder="Enter first name" required>
-                <div class="invalid-feedback" style="display:none; color:#dc2626; font-size:12px; margin-top:4px;">Please enter your first name.</div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="form-group mb-3">
-                <label for="quote_last_name" class="form-label fw-semibold">LAST NAME</label>
-                <input type="text" id="quote_last_name" name="last_name" class="form-control" placeholder="Enter last name">
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="form-group mb-3">
-                <label for="quote_phone" class="form-label fw-semibold">PHONE NUMBER <span class="text-danger">*</span></label>
-                <input type="tel" id="quote_phone" name="phone" class="form-control" placeholder="e.g. +91 98765 43210" required>
-                <div class="invalid-feedback" style="display:none; color:#dc2626; font-size:12px; margin-top:4px;">Please enter a valid phone number.</div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="form-group mb-3">
-                <label for="quote_email" class="form-label fw-semibold">EMAIL ADDRESS <span class="text-danger">*</span></label>
-                <input type="email" id="quote_email" name="email" class="form-control" placeholder="name@company.com" required>
-                <div class="invalid-feedback" style="display:none; color:#dc2626; font-size:12px; margin-top:4px;">Please enter a valid email address.</div>
-              </div>
-            </div>
-            <div class="col-md-12">
-              <div class="form-group mb-3">
-                <label for="quote_company" class="form-label fw-semibold">COMPANY NAME <span class="text-danger">*</span></label>
-                <input type="text" id="quote_company" name="company" class="form-control" placeholder="Bank / NBFC / Organization name" required>
-                <div class="invalid-feedback" style="display:none; color:#dc2626; font-size:12px; margin-top:4px;">Please enter your company name.</div>
-              </div>
-            </div>
-            <div class="col-md-12">
-              <div class="form-group mb-3">
-                <label for="quote_message" class="form-label fw-semibold">REQUIREMENTS / COMMENT <span class="text-danger">*</span></label>
-                <textarea id="quote_message" name="message" class="form-control" rows="4" placeholder="Briefly describe your lending solution requirements (at least 10 characters)" required></textarea>
-                <div class="invalid-feedback" style="display:none; color:#dc2626; font-size:12px; margin-top:4px;">Please enter a message (at least 10 characters).</div>
-              </div>
-            </div>
-          </div>
-          <!-- Honeypot -->
-          <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
-            <input type="text" name="website" tabindex="-1" autocomplete="off">
-          </div>
-          <div id="quoteModalStatus" class="form-status mt-2" role="status" aria-live="polite"></div>
+        <input type="hidden" name="form_type" value="quote">
+        <!-- Anti-Spam Honeypot -->
+        <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
+          <input type="text" name="website" tabindex="-1" autocomplete="off">
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="submit" class="btn btn-primary btn-hero-primary" id="quoteModalSubmitBtn">Submit Request</button>
+
+        <div class="sysarc-quote-grid">
+          <div class="sysarc-quote-field">
+            <label class="sysarc-quote-label" for="quote_first_name">FIRST NAME <span class="sysarc-req">*</span></label>
+            <input type="text" id="quote_first_name" name="first_name" class="sysarc-quote-input" required autocomplete="given-name">
+            <div class="sysarc-invalid-feedback">First name is required.</div>
+          </div>
+          
+          <div class="sysarc-quote-field">
+            <label class="sysarc-quote-label" for="quote_last_name">LAST NAME <span class="sysarc-req">*</span></label>
+            <input type="text" id="quote_last_name" name="last_name" class="sysarc-quote-input" required autocomplete="family-name">
+            <div class="sysarc-invalid-feedback">Last name is required.</div>
+          </div>
+        </div>
+
+        <div class="sysarc-quote-grid">
+          <div class="sysarc-quote-field">
+            <label class="sysarc-quote-label" for="quote_email">EMAIL ADDRESS <span class="sysarc-req">*</span></label>
+            <input type="email" id="quote_email" name="email" class="sysarc-quote-input" required autocomplete="email">
+            <div class="sysarc-invalid-feedback">Valid email address is required.</div>
+          </div>
+          
+          <div class="sysarc-quote-field">
+            <label class="sysarc-quote-label" for="quote_phone">PHONE NUMBER <span class="sysarc-req">*</span></label>
+            <input type="tel" id="quote_phone" name="phone" class="sysarc-quote-input" required autocomplete="tel">
+            <div class="sysarc-invalid-feedback">Valid phone number is required.</div>
+          </div>
+        </div>
+
+        <div class="sysarc-quote-field sysarc-full-width">
+          <label class="sysarc-quote-label" for="quote_company">COMPANY NAME <span class="sysarc-req">*</span></label>
+          <input type="text" id="quote_company" name="company" class="sysarc-quote-input" required autocomplete="organization">
+          <div class="sysarc-invalid-feedback">Company name is required.</div>
+        </div>
+
+        <!-- 3-Column Product & Service Checkboxes -->
+        <div class="sysarc-quote-checkbox-cols">
+          <div class="sysarc-check-col">
+            <div class="sysarc-col-heading">LENDperfect</div>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="lendperfect[]" value="LOS">
+              <span>LOS</span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="lendperfect[]" value="LMS">
+              <span>LMS</span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="lendperfect[]" value="NPA & Monitoring">
+              <span>NPA &amp; Monitoring</span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="lendperfect[]" value="Online & Tab">
+              <span>Online &amp; Tab</span>
+            </label>
+          </div>
+
+          <div class="sysarc-check-col">
+            <div class="sysarc-col-heading">Other Products</div>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="other_products[]" value="FUNDperfect">
+              <span><strong>FUND</strong><i>perfect</i></span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="other_products[]" value="CONNECTperfect">
+              <span><strong>CONNECT</strong><i>perfect</i></span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="other_products[]" value="SAFE">
+              <span>SAFE</span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="other_products[]" value="CCPS">
+              <span>CCPS</span>
+            </label>
+          </div>
+
+          <div class="sysarc-check-col">
+            <div class="sysarc-col-heading">Services</div>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="services[]" value="QA & Testing">
+              <span>QA &amp;amp; Testing</span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="services[]" value="Channel Sales">
+              <span>Channel Sales</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="quoteModalStatus" class="sysarc-quote-status" role="status" aria-live="polite"></div>
+
+        <div class="sysarc-quote-btn-wrap">
+          <button type="submit" id="quoteModalSubmitBtn" class="sysarc-quote-submit-btn">Get Quote</button>
         </div>
       </form>
     </div>
   </div>
 </div>
+
+<style>
+.sysarc-quote-modal-content {
+  background-color: #ffffff !important;
+  border-radius: 16px !important;
+  border: none !important;
+  padding: 24px 28px 22px !important;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.18) !important;
+  position: relative !important;
+  font-family: inherit;
+}
+.sysarc-quote-close-btn {
+  position: absolute !important;
+  top: 16px !important;
+  right: 18px !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  border: 1px solid #455364 !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  transition: all 0.2s ease !important;
+  z-index: 10 !important;
+}
+.sysarc-quote-close-btn:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #1e293b !important;
+}
+.sysarc-quote-header {
+  color: #5e1d46 !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  margin-bottom: 16px !important;
+  padding-right: 32px !important;
+  line-height: 1.3 !important;
+}
+.sysarc-req {
+  color: #d32f2f !important;
+  font-weight: 700 !important;
+}
+.sysarc-quote-grid {
+  display: flex !important;
+  gap: 14px !important;
+  margin-bottom: 8px !important;
+}
+.sysarc-quote-field {
+  flex: 1 1 50% !important;
+  margin-bottom: 8px !important;
+}
+.sysarc-full-width {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+}
+.sysarc-quote-label {
+  display: block !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #3b4a5c !important;
+  margin-bottom: 5px !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+}
+.sysarc-quote-input {
+  width: 100% !important;
+  height: 38px !important;
+  background-color: #f7f7f7 !important;
+  border: 1px solid #c4c4c4 !important;
+  border-radius: 4px !important;
+  padding: 6px 12px !important;
+  font-size: 14px !important;
+  color: #212529 !important;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+  box-sizing: border-box !important;
+}
+.sysarc-quote-input:focus {
+  border-color: #5e1d46 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(94, 29, 70, 0.15) !important;
+  outline: none !important;
+}
+.sysarc-quote-input.is-invalid {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2 !important;
+}
+.sysarc-invalid-feedback {
+  display: none;
+  color: #dc2626 !important;
+  font-size: 11px !important;
+  margin-top: 3px !important;
+  font-weight: 500 !important;
+}
+.sysarc-quote-checkbox-cols {
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin-top: 12px !important;
+  margin-bottom: 14px !important;
+}
+.sysarc-check-col {
+  flex: 1 1 33.33% !important;
+}
+.sysarc-col-heading {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #3b4a5c !important;
+  margin-bottom: 8px !important;
+}
+.sysarc-check-option {
+  display: flex !important;
+  align-items: center !important;
+  margin-bottom: 7px !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+  color: #3b4a5c !important;
+  line-height: 1.3 !important;
+}
+.sysarc-check-option input[type="checkbox"] {
+  width: 16px !important;
+  height: 16px !important;
+  margin-right: 8px !important;
+  accent-color: #5e1d46 !important;
+  cursor: pointer !important;
+  border-radius: 3px !important;
+  flex-shrink: 0 !important;
+}
+.sysarc-check-option span {
+  user-select: none !important;
+}
+.sysarc-quote-btn-wrap {
+  text-align: center !important;
+  margin-top: 6px !important;
+}
+.sysarc-quote-submit-btn {
+  background-color: #5e1d46 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 100px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  padding: 10px 42px !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px rgba(94, 29, 70, 0.25) !important;
+  transition: all 0.2s ease !important;
+  display: inline-block !important;
+}
+.sysarc-quote-submit-btn:hover {
+  background-color: #491536 !important;
+  box-shadow: 0 6px 16px rgba(94, 29, 70, 0.35) !important;
+  transform: translateY(-1px) !important;
+}
+.sysarc-quote-submit-btn:disabled {
+  opacity: 0.7 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+.sysarc-quote-status .alert {
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+  border-radius: 6px !important;
+  margin-bottom: 10px !important;
+}
+@media (max-width: 576px) {
+  .sysarc-quote-grid {
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .sysarc-quote-checkbox-cols {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+}
+</style>
+
 <script>
 (function() {
   const form = document.getElementById("quoteModalForm");
@@ -1011,14 +1240,14 @@
     if (statusBox) statusBox.innerHTML = "";
 
     const fn = form.querySelector("#quote_first_name");
+    const ln = form.querySelector("#quote_last_name");
     const ph = form.querySelector("#quote_phone");
     const em = form.querySelector("#quote_email");
     const co = form.querySelector("#quote_company");
-    const msg = form.querySelector("#quote_message");
     const hp = form.querySelector('input[name="website"]');
 
     if (hp && hp.value.trim() !== "") {
-      if (statusBox) statusBox.innerHTML = '<div class="alert alert-success py-2 px-3 small">Thank you! Your request has been received.</div>';
+      if (statusBox) statusBox.innerHTML = '<div class="alert alert-success py-2 px-3 small">Thank you! Your quote request has been received.</div>';
       form.reset();
       return;
     }
@@ -1027,19 +1256,19 @@
     function checkField(el, isErr) {
       if (!el) return;
       el.classList.toggle("is-invalid", isErr);
-      const fb = el.parentElement.querySelector(".invalid-feedback");
+      const fb = el.parentElement.querySelector(".sysarc-invalid-feedback");
       if (fb) fb.style.display = isErr ? "block" : "none";
       if (isErr) valid = false;
     }
 
     checkField(fn, !fn || fn.value.trim() === "" || !NAME_RE.test(fn.value.trim()));
-    checkField(ph, !ph || ph.value.trim() === "" || !PHONE_RE.test(ph.value.trim()));
+    checkField(ln, !ln || ln.value.trim() === "" || !NAME_RE.test(ln.value.trim()));
     checkField(em, !em || em.value.trim() === "" || !EMAIL_RE.test(em.value.trim()));
+    checkField(ph, !ph || ph.value.trim() === "" || !PHONE_RE.test(ph.value.trim()));
     checkField(co, !co || co.value.trim().length < 2);
-    checkField(msg, !msg || msg.value.trim().length < 10);
 
     if (!valid) {
-      if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">Please fill in all required fields correctly.</div>';
+      if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">Please fill in all required fields marked with an asterisk (*).</div>';
       return;
     }
 
@@ -1078,121 +1307,12 @@
     .finally(() => {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerText = "Submit Request";
+        submitBtn.innerText = "Get Quote";
       }
     });
   });
 })();
 </script>
-          <!-- Honeypot -->
-          <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
-            <input type="text" name="website" tabindex="-1" autocomplete="off">
-          </div>
-          <div id="quoteModalStatus" class="form-status mt-2" role="status" aria-live="polite"></div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="submit" class="btn btn-primary btn-hero-primary" id="quoteModalSubmitBtn">Submit Request</button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
-        </div>
-
-        <div class="col-md-12">
-          <div class="row">
-            <div class="col-md-6">
-              <div class="form-group">
-                <label for="exampleFormControlInput1" class="form-label">PHONE NUMBER <sup class="mandatory">*</sup></label>
-                <div class="input-group mb-3">
-                  <input type="text" class="form-control" placeholder="" aria-label="" aria-describedby="">
-                </div>
-              </div>
-            </div>
-
-            <div class="col-md-6">
-              <div class="form-group">
-                <label for="exampleFormControlInput1" class="form-label">EMAIL ADDRESS <sup class="mandatory">*</sup></label>
-                <div class="input-group mb-3">
-                  <input type="text" class="form-control" placeholder="" aria-label="" aria-describedby="">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-12">
-          <div class="row">
-            <div class="col-md-12">
-              <div class="form-group">
-                <label for="exampleFormControlInput1" class="form-label">COMPANY NAME <sup class="mandatory">*</sup></label>
-                <div class="input-group mb-3">
-                  <input type="text" class="form-control" placeholder="" aria-label="" aria-describedby="">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-12">
-          <div class="row">
-            <div class="col-md-12">
-              <div class="form-group">
-                <label for="exampleFormControlInput1" class="form-label">COMMENT <sup class="mandatory">*</sup></label>
-                <div class="input-group mb-3">
-                  <textarea name="" class="form-control" id=""></textarea>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-primary btn-hero-primary" data-bs-dismiss="modal">Submit</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<!-- ===== VIDEO MODAL Leadership, What We Build, Our People, Life at SysArc popup Start ===== -->
-<div class="modal fade" id="vsVideoModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body p-0">
-        <div class="video-wrapper">
-          <iframe id="vsVideoFrame" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- ===== VIDEO MODAL Leadership, What We Build, Our People, Life at SysArc popup End ===== -->
-
-<!-- ════════════════════════════════════════════════════════════════ -->
-  <!-- VIDEO MODAL Event & Celebration Popup Start -->
-  <!-- ════════════════════════════════════════════════════════════════ -->
-  <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-      <div class="modal-content">
-        <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" 
-                data-bs-dismiss="modal" aria-label="Close"></button>
-        <div class="modal-body">
-          <div class="video-player-container">
-            <iframe id="videoPlayer" src="" allowfullscreen="" allow="autoplay"></iframe>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- VIDEO MODAL Event & Celebration Popup End -->
-
-</body>
-</html>
 
 <!-- Bootstrap 5 JS -->
 
