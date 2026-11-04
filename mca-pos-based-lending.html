@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sysarc Infomatix – MCA - POS Based Lending</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <link rel="stylesheet" type="text/css" href="css/header_menu.css">
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/aos.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/aplicationMenu.js"></script>
+
+  <style>
+    /* ═══════════════════════════════════════════════
+       WEBINAR DETAIL & BANNER STYLES (1:1 SysArc Match)
+       ═══════════════════════════════════════════════ */
+    .webinarDetailBanner {
+      position: relative;
+      background-color: #172b4d;
+      background-image: url('images/Webinar-Banner-scaled.jpg');
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      padding: 110px 0 95px 0;
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .webinarDetailBanner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, rgba(91, 38, 76, 0.88) 0%, rgba(15, 61, 104, 0.88) 100%);
+      z-index: 1;
+    }
+    .webinarDetailBanner .container {
+      position: relative;
+      z-index: 3;
+    }
+    .webinar-hero-badge {
+      display: inline-block;
+      font-size: 0.8125rem;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin-bottom: 1.25rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .webinar-hero-title {
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.5px;
+      font-family: inherit;
+    }
+    .webinar-hero-para {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 600px;
+      margin-bottom: 1.5rem;
+    }
+    .webinar-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .webinar-meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 5px 12px;
+      border-radius: 6px;
+    }
+    .webinar-meta-tag svg {
+      opacity: 0.85;
+    }
+
+    /* Registration Card on Right */
+    .webinar-reg-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2.2rem 2.2rem 2.4rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+      color: #2c3e50;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .webinar-reg-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.3px;
+    }
+    .webinar-reg-card p.sub {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin-bottom: 1.4rem;
+    }
+    .webinar-field-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 0.35rem;
+    }
+    .webinar-field-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #1e293b;
+      background: #ffffff;
+      transition: all 0.2s ease;
+      margin-bottom: 1.1rem;
+    }
+    .webinar-field-input:focus {
+      outline: none;
+      border-color: #0f3d68;
+      box-shadow: 0 0 0 3px rgba(15, 61, 104, 0.15);
+    }
+    .btn-watch-now {
+      background: #0f3d68;
+      color: #ffffff !important;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(15, 61, 104, 0.25);
+      margin-top: 0.25rem;
+    }
+    .btn-watch-now:hover {
+      background: #5b264c;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(91, 38, 76, 0.3);
+    }
+
+    /* Wave Bottom Divider */
+    .webinar-wave-bottom {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: url('images/white-wave-bg.svg') repeat-x bottom center;
+      background-size: 260px auto;
+      z-index: 2;
+    }
+
+    /* Main Body & Key Takeaways */
+    .webinarDetailPage {
+      padding: 60px 0 40px 0;
+      background: #ffffff;
+    }
+    .webinarTopSec {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2.2rem 2.5rem;
+      border: 1px solid rgba(151, 157, 170, 0.2);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      margin-bottom: 3.5rem;
+    }
+    .webinarTopSec p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #334155;
+      margin-bottom: 1.25rem;
+    }
+    .webinarTopSec h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f3d68;
+      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .webinarTopSec ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+    }
+    .webinarTopSec ul li {
+      position: relative;
+      padding-left: 32px;
+      margin-bottom: 0.85rem;
+      font-size: 0.975rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .webinarTopSec ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 3px;
+      width: 20px;
+      height: 20px;
+      background: url('images/tick-icon-blue.svg') no-repeat center;
+      background-size: contain;
+    }
+
+    /* Video Player Container */
+    #webinarVideoPlayerSection {
+      display: none;
+      margin-bottom: 3.5rem;
+    }
+    .webinar-video-card {
+      background: #0f172a;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      border: 1px solid #1e293b;
+    }
+    .webinar-video-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding: 0 0.5rem;
+    }
+    .webinar-video-header h4 {
+      color: #ffffff;
+      font-size: 1.2rem;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    /* Speakers & Moderator Cards (Exact 1:1 match with Sysarc teamSecondarySec) */
+    .teamSecondarySec {
+      display: flex;
+      align-items: flex-start;
+      padding: 1.75rem 2rem;
+      border-radius: 1rem;
+      box-shadow: 10px 10px 25px rgba(0,0,0,0.06);
+      background-color: #ffffff;
+      margin-bottom: 2.25rem;
+      border: 1px solid rgba(151,157,170,0.19);
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .teamSecondarySec:hover {
+      transform: translateY(-3px);
+      box-shadow: 10px 15px 30px rgba(0,0,0,0.09);
+    }
+    .teamSecondarySec .teamPicSec {
+      width: 260px;
+      position: relative;
+      padding: 0 30px 0 0;
+      flex-shrink: 0;
+    }
+    .teamSecondarySec .teamPicSec img {
+      border-radius: 12px;
+      width: 100%;
+      height: auto;
+      display: block;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+    .teamSecondarySec .teamDataSec {
+      width: calc(100% - 260px);
+      background: #fafafb;
+      border-radius: 10px;
+      padding: 1.4rem 2rem 1.6rem 2rem;
+    }
+    .teamSecondarySec .teamDataSec .userDesignation {
+      color: #ffffff;
+      background: linear-gradient(90deg, rgb(15, 61, 104) 0%, rgb(91, 38, 76) 100%);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .teamSecondarySec .teamDataSec h4 {
+      color: #0f3d68;
+      margin-bottom: 8px !important;
+      font-size: 1.45rem !important;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .teamSecondarySec .teamDataSec p {
+      color: #475569;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 0.85rem;
+      text-align: justify;
+    }
+    .teamSecondarySec .teamDataSec p:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+      .webinar-hero-title {
+        font-size: 1.95rem;
+      }
+      .webinarDetailBanner {
+        padding: 90px 0 80px 0;
+      }
+      .teamSecondarySec {
+        flex-direction: column;
+        padding: 1.4rem;
+      }
+      .teamSecondarySec .teamPicSec {
+        width: 100%;
+        max-width: 220px;
+        margin: 0 auto 1.25rem auto;
+        padding: 0;
+      }
+      .teamSecondarySec .teamDataSec {
+        width: 100%;
+        padding: 1.2rem;
+      }
+    }
+    @media (max-width: 576px) {
+      .webinar-hero-title {
+        font-size: 1.65rem;
+      }
+      .webinar-reg-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="main">
+
+<header>
+  <nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container-xl d-flex align-items-center justify-content-between">
+
+    <!-- LOGO -->
+    <a class="navbar-brand header_logo" href="index.html">
+      <img src="images/sysarcnewlogo.jpg" alt="sysarcnewlogo">
+    </a>
+
+    <!-- Hamburger -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- MAIN NAV -->
+    <div class="">
+      <nav id="mainNav">
+        <div class="nav-inner">
+          <!-- Desktop nav list (rendered by JS) -->
+          <ul class="nav-list" id="desktopNav"></ul>
+
+          <!-- Desktop CTA (rendered by JS) -->
+          <div class="nav-cta-wrap" id="desktopCta"></div>
+
+          <!-- Hamburger (mobile) -->
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+        <!-- Mobile menu (rendered by JS) -->
+        <div class="mob-menu" id="mobileNav"></div>
+      </nav>
+    </div><!-- /navbar-collapse -->
+  </div>
+</nav>
+</header>
+
+<!-- ================================================================
+      Webinar Hero Banner (1:1 Exact Match)
+================================================================ -->
+<section class="webinarDetailBanner">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Left Column: Title & Description -->
+      <div class="col-lg-7 col-md-12 mb-4 mb-lg-0">
+        <span class="webinar-hero-badge">Webinar On-Demand</span>
+        <h1 class="webinar-hero-title">MCA - Merchant Cash Advance, POS/Cash Flow based Lending</h1>
+        <p class="webinar-hero-para">Fast, flexible funding solutions based on your business’s daily sales or cash flow—ideal for merchants needing quick access to working capital.</p>
+        <div class="webinar-meta-tags">
+          <span class="webinar-meta-tag">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            10th June, 2020
+          </span>
+          <span class="webinar-meta-tag">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            45 Minutes
+          </span>
+          <span class="webinar-meta-tag">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            Full Video Access
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Column: Registration Card -->
+      <div class="col-lg-5 col-md-12">
+        <div class="webinar-reg-card">
+          <h3>Register to watch the video</h3>
+          <p class="sub">Complete the form below to unlock the complete webinar recording instantly.</p>
+          <form id="webinarRegForm" novalidate>
+            <div>
+              <label class="webinar-field-label" for="reg_name">Name <span class="text-danger">*</span></label>
+              <input type="text" id="reg_name" name="name" class="webinar-field-input" placeholder="Enter your full name" required autocomplete="name">
+            </div>
+            <div>
+              <label class="webinar-field-label" for="reg_email">Email Address <span class="text-danger">*</span></label>
+              <input type="email" id="reg_email" name="email" class="webinar-field-input" placeholder="Enter your email address" required autocomplete="email">
+            </div>
+            
+            <div id="webinarAlertBox" class="mb-2"></div>
+
+            <button type="submit" id="watchNowBtn" class="btn-watch-now">
+              <span>Watch Now</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="webinar-wave-bottom"></div>
+</section>
+
+<!-- ================================================================
+      Webinar Content & Video Section
+================================================================ -->
+<section class="webinarDetailPage">
+  <div class="container">
+
+    <!-- Unlocked Video Player (revealed on Watch Now) -->
+    <div id="webinarVideoPlayerSection">
+      <div class="webinar-video-card">
+        <div class="webinar-video-header">
+          <h4>MCA Lending Webinar — Master Session Stream</h4>
+          <span class="badge bg-success px-3 py-2">Unlocked</span>
+        </div>
+        <div class="ratio ratio-16x9 rounded overflow-hidden">
+          <video id="webinarVideoPlayer" controls preload="metadata" poster="images/Webinar-Banner-scaled.jpg">
+            <source src="images/videos/test_video.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overview & Key Takeaways -->
+    <div class="webinarTopSec" data-aos="fade-up">
+      <p>
+        <strong>MCA lending (Merchant Cash Advance)</strong> has been the latest '<strong>Buzzword</strong>' in the banking industry today. Being a hassle-free method of raising credit, the demand for this type of lending has spiked up in the recent years. Our Subject Matter Expert, <strong>Mr. Krishna kumar</strong> delves into this concept and explains the scope, fundamentals of MCA lending in India.
+      </p>
+
+      <h4>Key Takeaways:</h4>
+      <ul>
+        <li>MCA - Process and comparison with traditional lending</li>
+        <li>Eligibility criteria and pre-requisites</li>
+        <li>Repayment mechanisms</li>
+        <li>Future of MCA</li>
+      </ul>
+    </div>
+
+    <!-- Section Heading: Speakers & Session Moderator -->
+    <div class="text-center mb-5">
+      <span class="section-label">Webinar Experts</span>
+      <h2 class="section-title"><span>Speakers</span> & Session <span>Moderator</span></h2>
+    </div>
+
+    <!-- Speaker 1: Mr. Krishna Kumar -->
+    <div class="teamSecondarySec" data-aos="fade-up">
+      <div class="teamPicSec">
+        <img src="images/krishna-kumar.jpg" alt="Speaker: Mr. Krishna Kumar">
+        <div class="bg-holder"></div>
+      </div>
+      <div class="teamDataSec">
+        <span class="userDesignation">Subject Matter Expert</span>
+        <h4>Speaker: Mr. Krishna Kumar</h4>
+        <p class="pt-2">Krishna kumar streamlines and analyzes the business requirement/ask by interacting with customers and in-house subject matter experts and proposes solutions to handle business problems. Krishna holds an undergraduate degree in IT and has completed a variety of courses - PGDBA (finance), JAIIB, CAIIB along with a diploma in international trade finance.</p>
+        <p>Krishna brings to the table the expertise of having worked with several private players in the banking industry over the years.</p>
+      </div>
+    </div>
+
+    <!-- Moderator 2: Ms. Shweta Mainale -->
+    <div class="teamSecondarySec" data-aos="fade-up" data-aos-delay="100">
+      <div class="teamPicSec">
+        <img src="images/Shweta-Minale.jpeg" alt="Moderator: Ms. Shweta Mainale">
+        <div class="bg-holder"></div>
+      </div>
+      <div class="teamDataSec">
+        <span class="userDesignation">Project Manager</span>
+        <h4>Moderator: Ms. Shweta Mainale</h4>
+        <p class="pt-2">Shweta is a B.Tech, MBA graduate with specialization in Finance and Operations.</p>
+        <p>She has nearly 6 years of working experience with IT companies - Accenture, Wipro and SysArc working predominantly in financial domain.</p>
+        <p>She helms the position of Project Manager with SysArc for the past 1 year effectively addressing customer needs to ensure customer delight and satisfaction in the first place.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================
+      Contact CTA Banner
+================================================================ -->
+<section class="contentPanel_banner contactCta">
+    <div class="contentPanel_banner_outer">
+        <div class="container">
+            <div class="contentPanel_banner_inner">
+                <h3 class="mt-3">Ready to start your journey to High-value Services?</h3>
+                <a href="contact-us.html" class="btn btn-hero-primary dance-btn">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer>
+  <div class="footer_top">
+    <div class="container">
+      <div class="footer_top_inner">
+        <div class="footer_top_left">
+          <div class="footer_top_left_text">
+            <div class="footer_top_logo">
+              <img src="images/sysarc_footer_logo.jpg" alt="sysarc_footer_logo">
+            </div>
+            <p>SysArc Infomatix provides smart digital lending solutions that automate processes, digitize workflows, and connect you with modern FinTech services.</p>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#banner_demo1">Get Quote</button>
+          </div>
+          <div class="socialMediaLink">
+            <h5>Connect on social network</h5>
+            <ul class="">
+              <li>
+                <a href="https://www.facebook.com/SysArcInfomatix/"><img src="images/facebook-icon.svg" alt="facebook-icon"></a>
+              </li>
+              <li>
+                <a href="https://twitter.com/Sysarcinfomatix"><img src="images/x-icon.svg" alt="x-icon"></a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/company/sysarc-infomatix"><img src="images/linkedin-icon.svg" alt="linkedin-icon"></a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/sysarcinfomatix/"><img src="images/instagram-icon.svg" alt="instagram-icon"></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer_top_center">
+          <div class="row">
+            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4">
+              <div class="footer_center">
+                <h6>Company</h6>
+                <ul>
+                  <li>
+                    <a href="company.html">About US</a>
+                  </li>
+                  <li>
+                    <a href="management-team.html">Management Team</a>
+                  </li>
+                  <li>
+                    <a href="careers.html">Career</a>
+                  </li>
+                  <li>
+                    <a href="https://sysarcinfomatix.com/blog/">Blog</a>
+                  </li>
+                  <li>
+                    <a href="https://sysarcinfomatix.com/case-studies/">Case Studies</a>
+                  </li>
+                  <li>
+                    <a href="contact-us.html">Contact Us</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4">
+              <div class="footer_center">
+                <h6>Our Products</h6>
+                <ul>
+                  <li>
+                    <a href="lendperfect-suite.html">LEND<em>perfect</em> Suite</a>
+                  </li>
+                  <li>
+                    <a href="fundperfect.html">FUND<em>perfect</em></a>
+                  </li>
+                  <li>
+                    <a href="https://connectperfect.io/">CONNECT<em>perfect</em></a>
+                  </li>
+                  <li>
+                    <a href="isoperfect.html">ISO<em>perfect</em></a>
+                  </li>
+                  <li>
+                    <a href="safe.html">SAFE</a>
+                  </li>
+                  <li>
+                    <a href="papl.html">PAPL</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4">
+              <div class="footer_center">
+                <h6>Company</h6>
+                <ul>
+                  <li>
+                    <a href="lendperfect-loan-origination-software.html">Loan Origination</a>
+                  </li>
+                  <li>
+                    <a href="loan-management-system.html">Loan Management</a>
+                  </li>
+                  <li>
+                    <a href="safe.html">Locker Management</a>
+                  </li>
+                  <li>
+                    <a href="online-solution.html">Online & Mobility Solution</a>
+                  </li>
+                  <li>
+                    <a href="fundperfect.html">Merchant Cash Advance</a>
+                  </li>
+                  <li>
+                    <a href="https://connectperfect.io">API Bus</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer_top_right">
+          <h6>For Business</h6>
+          <div class="footer_top_right_flex">
+            <div class="footer_top_right_box">
+            <label for="">Phone</label>
+            <ul>
+              <li>
+                <div class="footer_L">
+                  <img src="images/phone-icon-red.svg" alt="phone-icon-red">
+                </div>
+                <div class="footer_R">
+                  <a href="tel:+917200369162">+91-7200369162 </a><span>(Sales)</span>
+                </div>
+              </li>
+              <li>
+                <div class="footer_L">
+                  <img src="images/phone-icon-red.svg" alt="phone-icon-red">
+                </div>
+                <div class="footer_R">
+                  <a href="tel:+918939071313">+91-8939071313 </a><span>(HR)</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="footer_top_right_box">
+            <label for="">Email</label>
+            <ul>
+              <li>
+                <div class="footer_L">
+                  <img src="images/email-icon-blue.svg" alt="mail-icon">
+                </div>
+                <div class="footer_R">
+                  <a href="mailto:sales@sysarcinfomatix.com">sales@sysarcinfomatix.com</a> <span>(Sales)</span>
+                </div>
+              </li>
+              <li>
+                <div class="footer_L">
+                  <img src="images/email-icon-blue.svg" alt="mail-icon">
+                </div>
+                <div class="footer_R">
+                  <a href="mailto:hr@sysarcinfomatix.com">hr@sysarcinfomatix.com</a> <span>(HR)</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer_bottom">
+        <div class="footer_bottom_inner">
+          <div class="footer_bottom_left">© 2025 SysArc Infomatix. All rights reserved.</div>
+          <div class="footer_bottom_right">
+            <ul>
+              <li>
+                <a href="customers-partners.html">Customers & Partners</a>
+              </li>
+              <li>
+                <a href="privacy-policy.html">Privacy Policy</a>
+              </li>
+              <li>
+                <a href="terms-and-conditions.html">Terms of Use</a>
+              </li>
+              <li>
+                <a href="responsible-disclosure.html">Responsible disclosure</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+
+<!-- Modal Popup -->
+<div class="modal fade" id="banner_demo1" tabindex="-1" aria-labelledby="sysarcQuoteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 530px; margin: 1.75rem auto;">
+    <div class="modal-content sysarc-quote-modal-content">
+      <button type="button" class="sysarc-quote-close-btn" data-bs-dismiss="modal" aria-label="Close">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 1L11 11M1 11L11 1" stroke="#455364" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      
+      <div class="sysarc-quote-header">
+        Fields marked with an <span class="sysarc-req">*</span> are required
+      </div>
+      
+      <form id="quoteModalForm" method="POST" action="mailer.php" novalidate>
+        <input type="hidden" name="form_type" value="quote">
+        <!-- Anti-Spam Honeypot -->
+        <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
+          <input type="text" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="sysarc-quote-grid">
+          <div class="sysarc-quote-field">
+            <label class="sysarc-quote-label" for="quote_first_name">FIRST NAME <span class="sysarc-req">*</span></label>
+            <input type="text" id="quote_first_name" name="first_name" class="sysarc-quote-input" required autocomplete="given-name">
+            <div class="sysarc-invalid-feedback">First name is required.</div>
+          </div>
+          
+          <div class="sysarc-quote-field">
+            <label class="sysarc-quote-label" for="quote_last_name">LAST NAME <span class="sysarc-req">*</span></label>
+            <input type="text" id="quote_last_name" name="last_name" class="sysarc-quote-input" required autocomplete="family-name">
+            <div class="sysarc-invalid-feedback">Last name is required.</div>
+          </div>
+        </div>
+
+        <div class="sysarc-quote-grid">
+          <div class="sysarc-quote-field">
+            <label class="sysarc-quote-label" for="quote_email">EMAIL ADDRESS <span class="sysarc-req">*</span></label>
+            <input type="email" id="quote_email" name="email" class="sysarc-quote-input" required autocomplete="email">
+            <div class="sysarc-invalid-feedback">Valid email address is required.</div>
+          </div>
+          
+          <div class="sysarc-quote-field">
+            <label class="sysarc-quote-label" for="quote_phone">PHONE NUMBER <span class="sysarc-req">*</span></label>
+            <input type="tel" id="quote_phone" name="phone" class="sysarc-quote-input" required autocomplete="tel">
+            <div class="sysarc-invalid-feedback">Valid phone number is required.</div>
+          </div>
+        </div>
+
+        <div class="sysarc-quote-field sysarc-full-width">
+          <label class="sysarc-quote-label" for="quote_company">COMPANY NAME <span class="sysarc-req">*</span></label>
+          <input type="text" id="quote_company" name="company" class="sysarc-quote-input" required autocomplete="organization">
+          <div class="sysarc-invalid-feedback">Company name is required.</div>
+        </div>
+
+        <!-- 3-Column Product & Service Checkboxes -->
+        <div class="sysarc-quote-checkbox-cols">
+          <div class="sysarc-check-col">
+            <div class="sysarc-col-heading">LENDperfect</div>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="lendperfect[]" value="LOS">
+              <span>LOS</span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="lendperfect[]" value="LMS">
+              <span>LMS</span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="lendperfect[]" value="NPA & Monitoring">
+              <span>NPA &amp; Monitoring</span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="lendperfect[]" value="Online & Tab">
+              <span>Online &amp; Tab</span>
+            </label>
+          </div>
+
+          <div class="sysarc-check-col">
+            <div class="sysarc-col-heading">Other Products</div>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="other_products[]" value="FUNDperfect">
+              <span><strong>FUND</strong><i>perfect</i></span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="other_products[]" value="CONNECTperfect">
+              <span><strong>CONNECT</strong><i>perfect</i></span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="other_products[]" value="SAFE">
+              <span>SAFE</span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="other_products[]" value="CCPS">
+              <span>CCPS</span>
+            </label>
+          </div>
+
+          <div class="sysarc-check-col">
+            <div class="sysarc-col-heading">Services</div>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="services[]" value="QA & Testing">
+              <span>QA &amp;amp; Testing</span>
+            </label>
+            <label class="sysarc-check-option">
+              <input type="checkbox" name="services[]" value="Channel Sales">
+              <span>Channel Sales</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="quoteModalStatus" class="sysarc-quote-status" role="status" aria-live="polite"></div>
+
+        <div class="sysarc-quote-btn-wrap">
+          <button type="submit" id="quoteModalSubmitBtn" class="sysarc-quote-submit-btn">Get Quote</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+.sysarc-quote-modal-content {
+  background-color: #ffffff !important;
+  border-radius: 16px !important;
+  border: none !important;
+  padding: 24px 28px 22px !important;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.18) !important;
+  position: relative !important;
+  font-family: inherit;
+}
+.sysarc-quote-close-btn {
+  position: absolute !important;
+  top: 16px !important;
+  right: 18px !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  border: 1px solid #455364 !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  transition: all 0.2s ease !important;
+  z-index: 10 !important;
+}
+.sysarc-quote-close-btn:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #1e293b !important;
+}
+.sysarc-quote-header {
+  color: #5e1d46 !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  margin-bottom: 16px !important;
+  padding-right: 36px !important;
+}
+.sysarc-quote-header .sysarc-req {
+  color: #c92a2a !important;
+}
+.sysarc-quote-grid {
+  display: flex !important;
+  gap: 16px !important;
+  margin-bottom: 14px !important;
+}
+.sysarc-quote-field {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.sysarc-full-width {
+  width: 100% !important;
+  margin-bottom: 14px !important;
+}
+.sysarc-quote-label {
+  display: block !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+  color: #4b5563 !important;
+  margin-bottom: 4px !important;
+  text-transform: uppercase !important;
+}
+.sysarc-quote-label .sysarc-req {
+  color: #c92a2a !important;
+}
+.sysarc-quote-input {
+  width: 100% !important;
+  height: 38px !important;
+  padding: 6px 12px !important;
+  font-size: 13.5px !important;
+  color: #1f2937 !important;
+  background-color: #ffffff !important;
+  border: 1px solid #c9d2dc !important;
+  border-radius: 6px !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+.sysarc-quote-input:focus {
+  border-color: #5e1d46 !important;
+  box-shadow: 0 0 0 3px rgba(94, 29, 70, 0.12) !important;
+}
+.sysarc-invalid-input {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2 !important;
+}
+.sysarc-invalid-feedback {
+  display: none;
+  font-size: 11px !important;
+  color: #dc2626 !important;
+  margin-top: 3px !important;
+}
+.sysarc-quote-checkbox-cols {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 12px !important;
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  padding: 12px 14px 10px !important;
+  margin-bottom: 16px !important;
+}
+.sysarc-col-heading {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  border-bottom: 1.5px solid #cbd5e1 !important;
+  padding-bottom: 4px !important;
+  margin-bottom: 8px !important;
+}
+.sysarc-check-option {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 12px !important;
+  color: #475569 !important;
+  margin-bottom: 6px !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  font-weight: 500 !important;
+}
+.sysarc-check-option input[type="checkbox"] {
+  width: 14px !important;
+  height: 14px !important;
+  accent-color: #5e1d46 !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+}
+.sysarc-quote-btn-wrap {
+  text-align: center !important;
+  margin-top: 6px !important;
+}
+.sysarc-quote-submit-btn {
+  background: linear-gradient(135deg, #5e1d46 0%, #3e122e 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 24px !important;
+  padding: 9px 36px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px rgba(94, 29, 70, 0.28) !important;
+  transition: all 0.2s ease !important;
+}
+.sysarc-quote-submit-btn:hover {
+  background: linear-gradient(135deg, #742356 0%, #4f173b 100%) !important;
+  box-shadow: 0 6px 16px rgba(94, 29, 70, 0.38) !important;
+  transform: translateY(-1px) !important;
+}
+.sysarc-quote-status {
+  margin-bottom: 10px !important;
+}
+@media (max-width: 576px) {
+  .sysarc-quote-grid {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .sysarc-quote-checkbox-cols {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+}
+</style>
+
+<script>
+(function() {
+  // Webinar Registration & Video Unlock
+  const regForm = document.getElementById("webinarRegForm");
+  const alertBox = document.getElementById("webinarAlertBox");
+  const videoSec = document.getElementById("webinarVideoPlayerSection");
+  const videoPlayer = document.getElementById("webinarVideoPlayer");
+
+  if (regForm) {
+    regForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("reg_name");
+      const email = document.getElementById("reg_email");
+      const submitBtn = document.getElementById("watchNowBtn");
+
+      if (!name || name.value.trim().length < 2) {
+        alertBox.innerHTML = '<div class="alert alert-danger py-1 px-2 small mb-2">Please enter your name.</div>';
+        name.focus();
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        alertBox.innerHTML = '<div class="alert alert-danger py-1 px-2 small mb-2">Please enter a valid work email.</div>';
+        email.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Unlocking...</span>';
+
+      setTimeout(function() {
+        alertBox.innerHTML = '<div class="alert alert-success py-2 px-3 small mb-2"><strong>Access Granted!</strong> Loading webinar session below...</div>';
+        if (videoSec) {
+          videoSec.style.display = "block";
+          videoSec.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (videoPlayer) {
+            videoPlayer.play().catch(function() { /* autoplay handled */ });
+          }
+        }
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Watch Now</span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+      }, 600);
+    });
+  }
+
+  // Get Quote Modal Validation & Submission
+  const quoteForm = document.getElementById("quoteModalForm");
+  if (quoteForm) {
+    quoteForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      let valid = true;
+      const statusBox = document.getElementById("quoteModalStatus");
+      const submitBtn = document.getElementById("quoteModalSubmitBtn");
+
+      const fn = document.getElementById("quote_first_name");
+      const ln = document.getElementById("quote_last_name");
+      const em = document.getElementById("quote_email");
+      const ph = document.getElementById("quote_phone");
+      const co = document.getElementById("quote_company");
+
+      function checkField(el, condition) {
+        if (!el) return;
+        const feedback = el.nextElementSibling;
+        if (condition) {
+          el.classList.add("sysarc-invalid-input");
+          if (feedback) feedback.style.display = "block";
+          valid = false;
+        } else {
+          el.classList.remove("sysarc-invalid-input");
+          if (feedback) feedback.style.display = "none";
+        }
+      }
+
+      checkField(fn, !fn || fn.value.trim().length < 2);
+      checkField(ln, !ln || ln.value.trim().length < 1);
+      checkField(em, !em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()));
+      checkField(ph, !ph || !/^[+]?[\d\s\-().]{7,20}$/.test(ph.value.trim()));
+      checkField(co, !co || co.value.trim().length < 2);
+
+      if (!valid) {
+        if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">Please fill in all required fields marked with an asterisk (*).</div>';
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Submitting...";
+      }
+
+      const formData = new FormData(quoteForm);
+      fetch("mailer.php", {
+        method: "POST",
+        body: formData,
+        headers: { "X-Requested-With": "XMLHttpRequest" }
+      })
+      .then(r => r.json().catch(() => { throw new Error("Unexpected server response"); }))
+      .then(data => {
+        if (data.success) {
+          if (statusBox) statusBox.innerHTML = '<div class="alert alert-success py-2 px-3 small">' + (data.message || 'Thank you! Your quote request has been sent.') + '</div>';
+          quoteForm.reset();
+          setTimeout(function() {
+            const m = document.getElementById("banner_demo1");
+            if (m && typeof bootstrap !== "undefined" && bootstrap.Modal) {
+              const inst = bootstrap.Modal.getInstance(m);
+              if (inst) inst.hide();
+            }
+            if (statusBox) statusBox.innerHTML = "";
+          }, 2500);
+        } else {
+          if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">' + (data.message || 'Error sending request.') + '</div>';
+        }
+      })
+      .catch(err => {
+        if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">Connection error. Please try again.</div>';
+      })
+      .finally(() => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerText = "Get Quote";
+        }
+      });
+    });
+  }
+})();
+</script>
+
+<!-- Bootstrap 5 JS -->
+<script src="js/carousel-logo.js"></script>
+
+<script>
+  AOS.init();
+</script>
+
+</body>
+</html>
