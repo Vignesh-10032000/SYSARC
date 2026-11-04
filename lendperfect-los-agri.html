@@ -773,7 +773,7 @@ The improvement in turnaround time and customer experience has been immediate an
               <img src="images/sysarc_footer_logo.jpg" alt="sysarc_footer_logo">
             </div>
             <p>SysArc Infomatix provides smart digital lending solutions that automate processes, digitize workflows, and connect you with modern FinTech services.</p>
-            <button class="btn btn-primary">Get Quote</button>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#banner_demo1">Get Quote</button>
           </div>
           <div class="socialMediaLink">
             <h5>Connect on social network</h5>
@@ -803,7 +803,7 @@ The improvement in turnaround time and customer experience has been immediate an
                     <a href="company.html">About US</a>
                   </li>
                   <li>
-                    <a href="management.php">Management Team</a>
+                    <a href="management-team.html">Management Team</a>
                   </li>
                   <li>
                     <a href="careers.html">Career</a>
@@ -815,7 +815,7 @@ The improvement in turnaround time and customer experience has been immediate an
                     <a href="https://sysarcinfomatix.com/case-studies/">Case Studies</a>
                   </li>
                   <li>
-                    <a href="contact.php">Contact Us</a>
+                    <a href="contact-us.html">Contact Us</a>
                   </li>
                 </ul>
               </div>
@@ -831,7 +831,7 @@ The improvement in turnaround time and customer experience has been immediate an
                     <a href="fundperfect.html">FUND<em>perfect</em></a>
                   </li>
                   <li>
-                    <a href="connectperfect.php">CONNECT<em>perfect</em></a>
+                    <a href="https://connectperfect.io/">CONNECT<em>perfect</em></a>
                   </li>
                   <li>
                     <a href="isoperfect.html">ISO<em>perfect</em></a>
@@ -853,7 +853,7 @@ The improvement in turnaround time and customer experience has been immediate an
                     <a href="lendperfect-loan-origination-software.html">Loan Origination</a>
                   </li>
                   <li>
-                    <a href="lendperfect-loan-management.php">Loan Management</a>
+                    <a href="loan-management-system.html">Loan Management</a>
                   </li>
                   <li>
                     <a href="safe.html">Locker Management</a>
@@ -954,6 +954,76 @@ The improvement in turnaround time and customer experience has been immediate an
 </div>
 
 
+
+
+<!-- Modal Popup -->
+<div class="modal fade" id="banner_demo1" tabindex="-1" aria-labelledby="quoteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="quoteModalLabel">Request a Quote / Product Demo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="quoteModalForm" novalidate>
+        <div class="modal-body">
+          <p class="text-muted small mb-3">Fields marked with an <span class="text-danger">*</span> are required. Our team will contact you promptly.</p>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group mb-3">
+                <label for="quote_first_name" class="form-label fw-semibold">FIRST NAME <span class="text-danger">*</span></label>
+                <input type="text" id="quote_first_name" name="first_name" class="form-control" placeholder="Enter first name" required>
+                <div class="invalid-feedback" style="display:none; color:#dc2626; font-size:12px; margin-top:4px;">Please enter your first name.</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group mb-3">
+                <label for="quote_last_name" class="form-label fw-semibold">LAST NAME</label>
+                <input type="text" id="quote_last_name" name="last_name" class="form-control" placeholder="Enter last name">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group mb-3">
+                <label for="quote_phone" class="form-label fw-semibold">PHONE NUMBER <span class="text-danger">*</span></label>
+                <input type="tel" id="quote_phone" name="phone" class="form-control" placeholder="e.g. +91 98765 43210" required>
+                <div class="invalid-feedback" style="display:none; color:#dc2626; font-size:12px; margin-top:4px;">Please enter a valid phone number.</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group mb-3">
+                <label for="quote_email" class="form-label fw-semibold">EMAIL ADDRESS <span class="text-danger">*</span></label>
+                <input type="email" id="quote_email" name="email" class="form-control" placeholder="name@company.com" required>
+                <div class="invalid-feedback" style="display:none; color:#dc2626; font-size:12px; margin-top:4px;">Please enter a valid email address.</div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group mb-3">
+                <label for="quote_company" class="form-label fw-semibold">COMPANY NAME <span class="text-danger">*</span></label>
+                <input type="text" id="quote_company" name="company" class="form-control" placeholder="Bank / NBFC / Organization name" required>
+                <div class="invalid-feedback" style="display:none; color:#dc2626; font-size:12px; margin-top:4px;">Please enter your company name.</div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group mb-3">
+                <label for="quote_message" class="form-label fw-semibold">REQUIREMENTS / COMMENT <span class="text-danger">*</span></label>
+                <textarea id="quote_message" name="message" class="form-control" rows="4" placeholder="Briefly describe your lending solution requirements (at least 10 characters)" required></textarea>
+                <div class="invalid-feedback" style="display:none; color:#dc2626; font-size:12px; margin-top:4px;">Please enter a message (at least 10 characters).</div>
+              </div>
+            </div>
+          </div>
+          <!-- Honeypot -->
+          <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
+            <input type="text" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div id="quoteModalStatus" class="form-status mt-2" role="status" aria-live="polite"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-primary btn-hero-primary" id="quoteModalSubmitBtn">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>
