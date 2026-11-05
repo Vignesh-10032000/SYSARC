@@ -1,17 +1,30 @@
 /* ==========================================================================
    Sysarc Infomatix - Online Solution Dedicated Styles
-   Exact replica ("ditto") of https://sysarcinfomatix.com/online-solution/
+   1:1 Pixel-Perfect Match with Reference Live Site & Brand System
    ========================================================================== */
 
 /* Typography & Accent Variables */
 :root {
   --sysarc-blue: #06416B;
   --sysarc-dark-blue: #042945;
+  --sysarc-navy: #3b4a5c;
   --sysarc-green: #00c793;
   --sysarc-green-hover: #00bb87;
   --sysarc-raspberry: #d12053;
-  --sysarc-text-dark: #1e293b;
+  --sysarc-text-dark: #3b4a5c;
   --sysarc-text-muted: #64748b;
+  --sysarc-text-body: #555555;
+  --sysarc-border-light: #e5e7eb;
+}
+
+body {
+  font-family: 'Poppins', 'Ilisarniq', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--sysarc-text-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', 'Ilisarniq', sans-serif;
+  color: var(--sysarc-navy);
 }
 
 .perfectTxt {
@@ -55,8 +68,8 @@
 
 .innerPageHero p {
   font-size: 1.15rem;
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.65;
   margin-bottom: 30px;
   max-width: 650px;
 }
@@ -85,57 +98,81 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. ONLINE BANKING SOLUTION OVERVIEW (.loanManageSystem)
+   2. ONLINE BANKING SOLUTION OVERVIEW (.retail_section / .loanManageSystem)
    -------------------------------------------------------------------------- */
-.loanManageSystem.onlineSliderBtmSpace {
+.retail_section_online {
   padding: 70px 0 90px 0;
-  background: #ffffff;
+  background: linear-gradient(160deg, #FFFFFF 0%, #FFFFFF 50%, #ECEFFD 85%, #FDEEEF 100%);
 }
 
-.loanManageSystem .shishuMudra h2 {
+.retail_section_online .section-title {
   font-size: 2.25rem;
   font-weight: 700;
-  color: var(--sysarc-text-dark);
+  color: var(--sysarc-navy);
   margin-bottom: 16px;
 }
 
-.loanManageSystem .shishuMudra p {
+.retail_section_online .section-intro {
   max-width: 870px;
-  margin: 0 auto;
+  margin: 0 auto 40px auto;
   font-size: 1.05rem;
-  color: #4b5563;
+  color: var(--sysarc-text-body);
   line-height: 1.75;
-}
-
-.screenSliderData {
-  max-width: 1000px;
-  margin: 45px auto 0 auto;
   text-align: center;
 }
 
-.screenSliderData .retailBtmImg {
-  max-width: 100%;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
-  transition: transform 0.4s ease;
+/* 3D Tablet Presentation */
+.retail_section_online .tablet-shell {
+  position: relative;
+  border-radius: 20px;
+  background: #1a1a2e;
+  padding: 10px 10px 14px 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .18), 0 30px 70px rgba(100, 80, 160, .22), inset 0 1px 0 rgba(255, 255, 255, .08);
+  transform: perspective(1000px) rotateY(-6deg) rotateX(356deg) skew(12deg, -14deg);
+  transition: transform .5s ease;
+  width: 90%;
+  margin: 0 auto;
 }
 
-.screenSliderData .retailBtmImg:hover {
-  transform: scale(1.01);
+.retail_section_online .tablet-shell:hover {
+  transform: perspective(1000px) rotateY(-2deg) rotateX(358deg) skew(6deg, -6deg);
+}
+
+.retail_section_online .tablet-screen {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.retail_section_online .tablet-screen img {
+  width: 100%;
+  display: block;
+}
+
+.retail_section_online .retail_los_right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.retail_section_online .retail_los_right img {
+  max-width: 280px;
+  height: auto;
+  filter: drop-shadow(0 15px 30px rgba(0,0,0,0.12));
 }
 
 /* --------------------------------------------------------------------------
-   3. PRODUCT HIGHLIGHT (.faqSec)
+   3. PRODUCT HIGHLIGHT (.faqSec - MATCHING LIVE WHITE/LIGHT-GRAY PALETTE)
    -------------------------------------------------------------------------- */
-.faqSec {
-  background-color: var(--sysarc-blue) !important;
-  padding: 80px 0;
+.faqSec.faqSecLight {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9F9F9 100%) !important;
+  padding: 85px 0;
   position: relative;
-  color: #ffffff;
+  color: var(--sysarc-navy);
 }
 
-.faqSec .primary-badge {
+.faqSecLight .primary-badge {
   display: inline-block;
   border: 1px solid #c47caa;
   background: #fae1f1;
@@ -149,30 +186,30 @@
   margin-bottom: 20px;
 }
 
-.faqSec h2 {
+.faqSecLight h2 {
   font-size: 2.25rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--sysarc-navy);
   line-height: 1.3;
   margin-bottom: 20px;
 }
 
-.faqSec h2 span em {
+.faqSecLight h2 span em {
   font-family: 'DM Serif Display', Georgia, serif;
   font-style: italic;
   font-weight: 400;
   color: var(--sysarc-green);
 }
 
-.faqSec p {
+.faqSecLight p {
   font-size: 1.05rem;
-  color: #d0e0ed;
+  color: var(--sysarc-text-body);
   line-height: 1.7;
   margin-bottom: 30px;
-  max-width: 500px;
+  max-width: 520px;
 }
 
-.faqSec .btn-blue {
+.faqSecLight .btn-blue {
   display: inline-block;
   background: var(--sysarc-green);
   border: 1px solid var(--sysarc-green-hover);
@@ -186,88 +223,89 @@
   box-shadow: 0 4px 15px rgba(0, 199, 147, 0.25);
 }
 
-.faqSec .btn-blue:hover {
+.faqSecLight .btn-blue:hover {
   background: #00ab7e;
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(0, 199, 147, 0.4);
 }
 
-/* Accordion Styles */
-.faqSec .fl-accordion {
+/* Accordion in Light Palette */
+.faqSecLight .fl-accordion {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
-.faqSec .fl-accordion-item {
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
+.faqSecLight .fl-accordion-item {
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   overflow: hidden;
   transition: all 0.3s ease;
 }
 
-.faqSec .fl-accordion-item.active,
-.faqSec .fl-accordion-item:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.45);
+.faqSecLight .fl-accordion-item.active {
+  border-color: var(--sysarc-green);
+  background: #fbfdfc;
+  box-shadow: 0 4px 14px rgba(0, 199, 147, 0.12);
 }
 
-.faqSec .fl-accordion-button {
+.faqSecLight .fl-accordion-button {
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 24px;
+  padding: 20px 24px;
   cursor: pointer;
   background: transparent;
   border: none;
-  color: #ffffff;
+  color: var(--sysarc-navy);
   user-select: none;
 }
 
-.faqSec .fl-accordion-button-label {
+.faqSecLight .fl-accordion-button-label {
   font-family: 'Poppins', sans-serif;
   font-size: 1.125rem;
   font-weight: 500;
-  color: #ffffff;
+  color: var(--sysarc-navy);
   text-decoration: none;
 }
 
-.faqSec .fl-accordion-button-icon {
+.faqSecLight .fl-accordion-button-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
-  font-size: 14px;
+  background: #f1f5f9;
+  color: var(--sysarc-navy);
+  font-size: 13px;
   transition: all 0.3s ease;
 }
 
-.faqSec .fl-accordion-item.active .fl-accordion-button-icon {
+.faqSecLight .fl-accordion-item.active .fl-accordion-button-icon {
   background: var(--sysarc-green);
   color: #ffffff;
   transform: rotate(180deg);
 }
 
-.faqSec .fl-accordion-content {
+.faqSecLight .fl-accordion-content {
   display: none;
   padding: 0 24px 20px 24px;
-  color: #e2e8f0;
+  color: var(--sysarc-text-body);
   font-size: 0.95rem;
   line-height: 1.65;
 }
 
-.faqSec .fl-accordion-item.active .fl-accordion-content {
+.faqSecLight .fl-accordion-item.active .fl-accordion-content {
   display: block;
   animation: fadeInDown 0.3s ease forwards;
 }
 
 @keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-8px); }
+  from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -319,10 +357,9 @@
    5. CLIENT TESTIMONIALS (.testimonial-section .bottomWaveVector)
    -------------------------------------------------------------------------- */
 .testimonial-section.bottomWaveVector {
-  background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0) 20%),
-              linear-gradient(135deg, #f7f8fb 0%, #f4f6fb 10%, #e5e7f6 40%, #eef0f8 100%);
+  background: url('../images/testimonial_bg_new.jpg') no-repeat center center / cover;
   position: relative;
-  padding: 80px 0 120px 0;
+  padding: 85px 0 125px 0;
   overflow: hidden;
 }
 
@@ -341,7 +378,7 @@
 .testimonial-section .section-title h2 {
   font-size: 2.25rem;
   font-weight: 700;
-  color: var(--sysarc-text-dark);
+  color: var(--sysarc-navy);
   margin-bottom: 10px;
 }
 
@@ -355,7 +392,7 @@
   background: #ffffff;
   border-radius: 16px;
   padding: 28px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
   border: 1px solid #eef2f6;
   display: flex;
   flex-direction: column;
@@ -389,15 +426,8 @@
 .testimonial-meta .bank-name {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--sysarc-navy);
   line-height: 1.35;
-  margin-bottom: 4px;
-}
-
-.testimonial-meta .country {
-  font-size: 0.813rem;
-  color: var(--sysarc-text-muted);
-  display: block;
   margin-bottom: 4px;
 }
 
@@ -461,14 +491,14 @@
    6. CASE STUDY (.caseStudy)
    -------------------------------------------------------------------------- */
 .caseStudy {
-  background: #ffffff;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9F9F9 100%);
   padding: 70px 0 90px 0;
 }
 
 .caseStudy .section-title h2 {
   font-size: 2.25rem;
   font-weight: 700;
-  color: var(--sysarc-text-dark);
+  color: var(--sysarc-navy);
   margin-bottom: 8px;
 }
 
@@ -581,11 +611,18 @@
     min-height: 440px;
     padding: 100px 0 60px 0;
   }
-  .faqSec {
+  .faqSecLight {
     padding: 60px 0;
   }
-  .faqSec h2 {
+  .faqSecLight h2 {
     font-size: 1.9rem;
+  }
+  .retail_section_online .tablet-shell {
+    transform: none;
+    margin-bottom: 40px;
+  }
+  .retail_section_online .tablet-shell:hover {
+    transform: none;
   }
 }
 
@@ -596,10 +633,10 @@
   .innerPageHero p {
     font-size: 1rem;
   }
-  .loanManageSystem .shishuMudra h2 {
+  .retail_section_online .section-title {
     font-size: 1.75rem;
   }
-  .faqSec h2 {
+  .faqSecLight h2 {
     font-size: 1.65rem;
   }
   .contactCtaRow .fl-cta-wrap {
