@@ -6549,3 +6549,230 @@ width: 100%;
   
   
 /*********** Responsive Menu Section End *************/
+
+/* ==========================================================================
+   GLOBAL SYSARC GET QUOTE / DEMO MODAL - 1:1 REPLICATION
+   ========================================================================== */
+#banner_demo1 .modal-dialog {
+  max-width: 530px !important;
+  margin: 1.75rem auto !important;
+}
+
+.sysarc-quote-modal-content {
+  background-color: #ffffff !important;
+  border-radius: 16px !important;
+  border: none !important;
+  padding: 24px 32px 20px 32px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
+  position: relative !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.sysarc-quote-close-btn {
+  position: absolute !important;
+  top: 16px !important;
+  right: 18px !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  border: 1px solid #455364 !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  transition: all 0.2s ease !important;
+  z-index: 10 !important;
+  color: #455364 !important;
+}
+
+.sysarc-quote-close-btn:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #1e293b !important;
+  color: #1e293b !important;
+}
+
+.sysarc-quote-header {
+  color: #5e1d46 !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  margin-bottom: 18px !important;
+  padding-right: 32px !important;
+  line-height: 1.3 !important;
+}
+
+.sysarc-req {
+  color: #d32f2f !important;
+  font-weight: 700 !important;
+}
+
+.sysarc-quote-grid {
+  display: flex !important;
+  gap: 16px !important;
+  margin-bottom: 12px !important;
+}
+
+.sysarc-quote-field {
+  flex: 1 1 50% !important;
+  margin-bottom: 0 !important;
+}
+
+.sysarc-full-width {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  margin-bottom: 12px !important;
+}
+
+.sysarc-quote-label {
+  display: block !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #3b4a5c !important;
+  margin-bottom: 6px !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.sysarc-quote-input {
+  width: 100% !important;
+  height: 42px !important;
+  background-color: #f7f7f7 !important;
+  border: 1px solid #c4c4c4 !important;
+  border-radius: 4px !important;
+  padding: 8px 12px !important;
+  font-size: 14px !important;
+  color: #212529 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+  box-sizing: border-box !important;
+}
+
+.sysarc-quote-input:focus {
+  border-color: #5e1d46 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(94, 29, 70, 0.15) !important;
+  outline: none !important;
+}
+
+.sysarc-quote-input.is-invalid {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2 !important;
+}
+
+.sysarc-invalid-feedback {
+  display: none !important;
+  color: #dc2626 !important;
+  font-size: 11px !important;
+  margin-top: 3px !important;
+  font-weight: 500 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.sysarc-quote-input.is-invalid + .sysarc-invalid-feedback {
+  display: block !important;
+}
+
+.sysarc-quote-checkbox-cols {
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  margin-top: 14px !important;
+  margin-bottom: 18px !important;
+}
+
+.sysarc-check-col {
+  flex: 1 1 33.33% !important;
+}
+
+.sysarc-col-heading {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #3b4a5c !important;
+  margin-bottom: 10px !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.sysarc-check-option {
+  display: flex !important;
+  align-items: center !important;
+  margin-bottom: 8px !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+  color: #3b4a5c !important;
+  line-height: 1.3 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.sysarc-check-option input[type="checkbox"] {
+  width: 17px !important;
+  height: 17px !important;
+  margin-right: 8px !important;
+  accent-color: #5e1d46 !important;
+  cursor: pointer !important;
+  border-radius: 3px !important;
+  flex-shrink: 0 !important;
+}
+
+.sysarc-check-option span {
+  user-select: none !important;
+  font-size: 13px !important;
+  color: #3b4a5c !important;
+}
+
+.sysarc-quote-btn-wrap {
+  text-align: center !important;
+  margin-top: 14px !important;
+  margin-bottom: 6px !important;
+}
+
+.sysarc-quote-submit-btn {
+  background-color: #5e1d46 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 100px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  padding: 10px 48px !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px rgba(94, 29, 70, 0.25) !important;
+  transition: all 0.2s ease !important;
+  display: inline-block !important;
+}
+
+.sysarc-quote-submit-btn:hover {
+  background-color: #491536 !important;
+  box-shadow: 0 6px 16px rgba(94, 29, 70, 0.35) !important;
+  transform: translateY(-1px) !important;
+}
+
+.sysarc-quote-submit-btn:disabled {
+  opacity: 0.7 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+.sysarc-quote-status .alert {
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+  border-radius: 6px !important;
+  margin-bottom: 10px !important;
+}
+
+@media (max-width: 576px) {
+  .sysarc-quote-modal-content {
+    padding: 20px 18px 16px 18px !important;
+  }
+  .sysarc-quote-grid {
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .sysarc-quote-checkbox-cols {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+}
