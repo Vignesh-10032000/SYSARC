@@ -1970,14 +1970,21 @@ height: 100%;
 }
 
 .btn-contactus{
-  background-color: var(--primary);
-  border-radius: 100px;
-  border-color: #fff;
-  padding:7px 20px
+  background-color: var(--primary) !important;
+  border-radius: 100px !important;
+  border: 1px solid #fff !important;
+  padding: 8px 24px !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  font-weight: 500;
+  transition: all 0.25s ease;
 }
 .btn-contactus:hover{
-  background-color: var(--primary);
-  border-color: #fff;
+  background-color: #491436 !important;
+  border-color: #fff !important;
+  color: #fff !important;
+  transform: translateY(-1px);
 }
 /* ============================================================
     Sub Page Banner End
