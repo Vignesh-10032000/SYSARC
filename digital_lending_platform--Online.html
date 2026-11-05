@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Loan Application Solution | LENDperfect - Sysarc Infomatix</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <link rel="stylesheet" type="text/css" href="css/header_menu.css">
+  <link rel="stylesheet" type="text/css" href="css/aos.css">
+  <link rel="stylesheet" type="text/css" href="css/online-solution.css">
+
+  <!-- Core Scripts -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/aos.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/aplicationMenu.js"></script>
+</head>
+<body>
+
+<div class="main">
+
+<!-- ================================================================
+     HEADER MENU
+================================================================ -->
+<header>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-xl d-flex align-items-center justify-content-between">
+      <!-- LOGO -->
+      <a class="navbar-brand header_logo" href="index.html">
+        <img src="images/sysarcnewlogo.jpg" alt="SysArc Infomatix Logo">
+      </a>
+
+      <!-- Hamburger -->
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- MAIN NAV -->
+      <div>
+        <nav id="mainNav">
+          <div class="nav-inner">
+            <!-- Desktop nav list (rendered by JS) -->
+            <ul class="nav-list" id="desktopNav"></ul>
+
+            <!-- Desktop CTA (rendered by JS) -->
+            <div class="nav-cta-wrap" id="desktopCta"></div>
+
+            <!-- Hamburger (mobile) -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+
+          <!-- Mobile menu (rendered by JS) -->
+          <div class="mob-menu" id="mobileNav"></div>
+        </nav>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+<!-- ================================================================
+     1. HERO BANNER (Ditto to Live Page)
+================================================================ -->
+<section class="innerPageHero loanManagementBanner" data-aos="fade-up" data-aos-duration="1000">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9 col-md-11">
+        <div class="hero-content" data-aos="fade-right" data-aos-delay="150" data-aos-duration="1000">
+          <h1>LEND<span class="perfectTxt">perfect</span> Online<br />Next generation lending at its finest</h1>
+          <p>Streamline, automate, and elevate your lending operations with our end-to-end loan management solution.</p>
+          <div class="bannerBtnOuter" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+            <a href="#" class="btn-hero-req" role="button" data-bs-toggle="modal" data-bs-target="#banner_demo1">Request a Demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     2. ONLINE BANKING SOLUTION OVERVIEW (Ditto to Live Page)
+================================================================ -->
+<section class="loanManageSystem onlineSliderBtmSpace">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="section-title shishuMudra text-center">
+          <h2 data-aos="fade-up" data-aos-delay="150" data-aos-duration="1000">
+            <strong class="primaryText">LEND</strong><span class="perfectTxt">perfect</span> Online Banking Solution
+          </h2>
+          <p data-aos="fade-up" data-aos-delay="250" data-aos-duration="1000">
+            Stay ahead of all your competitors with an agile &amp; user-friendly Online Loan Application Solution to provide your customer, a better banking experience. The solution is fully-digitized &amp; well-equipped with a range of innovations to attract new customers and increase business efficiency.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centered Full-Width Showcase Screen Image -->
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="section-title screenSliderData text-center">
+          <img src="images/nextgeneration-lending-img.png"
+               alt="LENDperfect Online Banking Solution Next Generation Platform"
+               class="retailBtmImg img-fluid"
+               data-aos="fade-up"
+               data-aos-delay="350"
+               data-aos-duration="1000">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     3. PRODUCT HIGHLIGHT / STAND OUT ACCORDION (Ditto to Live Page)
+================================================================ -->
+<section class="fl-row fl-row-full-width fl-row-bg-color faqSec">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- Left Column: Title & Description -->
+      <div class="col-lg-6 col-md-12">
+        <div class="section-title pe-lg-4">
+          <div class="badge primary-badge" data-aos="fade-up" data-aos-delay="50" data-aos-duration="1000">
+            Product Highlight
+          </div>
+          <h2 data-aos="fade-up" data-aos-delay="150" data-aos-duration="1000">
+            What Makes <br><span>LEND<em class="fw-normal">perfect</em></span> Online Banking Solution Stand Out
+          </h2>
+          <p data-aos="fade-up" data-aos-delay="250" data-aos-duration="1000">
+            LEND<span class="perfectTxt">perfect</span> Online Banking Solution combines automation, compliance, and flexibility to simplify loan operations and deliver a seamless lending experience.
+          </p>
+          <div class="d-flex" data-aos="fade-up" data-aos-delay="350" data-aos-duration="1000">
+            <a href="#" class="btn-blue" role="button" data-bs-toggle="modal" data-bs-target="#banner_demo1">Request a Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Accordion -->
+      <div class="col-lg-6 col-md-12">
+        <div class="fl-accordion fl-accordion-small fl-accordion-collapse" role="tablist" data-aos="fade-left" data-aos-delay="200" data-aos-duration="1000">
+          
+          <!-- Accordion Item 1 (Active by default) -->
+          <div class="fl-accordion-item active">
+            <button class="fl-accordion-button" type="button" id="faq-tab-0" aria-expanded="true" aria-controls="faq-panel-0">
+              <span class="fl-accordion-button-label">Quick Application</span>
+              <span class="fl-accordion-button-icon"><i class="fas fa-minus"></i></span>
+            </button>
+            <div class="fl-accordion-content" id="faq-panel-0" role="region" aria-labelledby="faq-tab-0">
+              <p>Enable your customer to apply for a loan with ease and approve within few minutes.</p>
+            </div>
+          </div>
+
+          <!-- Accordion Item 2 -->
+          <div class="fl-accordion-item">
+            <button class="fl-accordion-button" type="button" id="faq-tab-1" aria-expanded="false" aria-controls="faq-panel-1">
+              <span class="fl-accordion-button-label">Loan Tracking</span>
+              <span class="fl-accordion-button-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="fl-accordion-content" id="faq-panel-1" role="region" aria-labelledby="faq-tab-1">
+              <p>Help your customer track their loan status on real-time basis.</p>
+            </div>
+          </div>
+
+          <!-- Accordion Item 3 -->
+          <div class="fl-accordion-item">
+            <button class="fl-accordion-button" type="button" id="faq-tab-2" aria-expanded="false" aria-controls="faq-panel-2">
+              <span class="fl-accordion-button-label">Chatbot Enabled</span>
+              <span class="fl-accordion-button-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="fl-accordion-content" id="faq-panel-2" role="region" aria-labelledby="faq-tab-2">
+              <p>Provides 24*7 chat support to your customer to guide them in customer on-boarding process.</p>
+            </div>
+          </div>
+
+          <!-- Accordion Item 4 -->
+          <div class="fl-accordion-item">
+            <button class="fl-accordion-button" type="button" id="faq-tab-3" aria-expanded="false" aria-controls="faq-panel-3">
+              <span class="fl-accordion-button-label">Progressive Web Application</span>
+              <span class="fl-accordion-button-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="fl-accordion-content" id="faq-panel-3" role="region" aria-labelledby="faq-tab-3">
+              <p>Our solution is PWA enabled and allows your customers achieve a faster, reliable and platform friendly experience while banking.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     4. CONTACT CTA BANNER (Ditto to Live Page)
+================================================================ -->
+<section class="contactCtaRow">
+  <div class="container">
+    <div class="fl-cta-wrap">
+      <div class="fl-cta-text">
+        <h3 class="fl-cta-title">Ready to start your journey to High-value Services?</h3>
+      </div>
+      <div class="fl-cta-button">
+        <a href="contact-us.html" class="btn-contactUs" role="button">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     5. CLIENT TESTIMONIALS (Ditto to Live Page)
+================================================================ -->
+<section class="testimonial-section bottomWaveVector">
+  <div class="container">
+    <div class="section-title text-center" data-aos="fade-up" data-aos-duration="1000">
+      <h2>Client Testimonials</h2>
+      <p>Trusted by Leading Banks &amp; Financial Institutions</p>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="row g-4 justify-content-center">
+      
+      <!-- Card 1 -->
+      <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1000">
+        <div class="testimonial-card">
+          <div class="testimonial-top">
+            <div class="testimonial-logo">
+              <img src="images/feedback-icon1.png" alt="Senior Executive, Leading Public Sector Bank">
+            </div>
+            <div class="testimonial-meta">
+              <div class="bank-name">Senior Executive, Leading Public Sector Bank</div>
+              <div class="rating">
+                <span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-box">
+            <div class="impact-icon">
+              <img src="images/digital-landing-icon.svg" alt="Impact Icon">
+            </div>
+            <div class="impact-content">
+              <div class="impact-label">Impact</div>
+              <div class="impact-value">Digital Lending Transformation</div>
+            </div>
+          </div>
+
+          <div class="testimonial-content">
+            <p>We were looking to move away from fragmented, manual processes—and SysArc made that transition seamless. Today, over 95% of our retail and MSME loan applications are processed digitally.<br><br>The improvement in turnaround time and customer experience has been immediate and measurable.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
+        <div class="testimonial-card">
+          <div class="testimonial-top">
+            <div class="testimonial-logo">
+              <img src="images/feedback-icon2.png" alt="Program Head, Housing Finance Agency (USA)">
+            </div>
+            <div class="testimonial-meta">
+              <div class="bank-name">Program Head, Housing Finance Agency (USA)</div>
+              <div class="rating">
+                <span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-box">
+            <div class="impact-icon">
+              <img src="images/weeks-hours-icon.svg" alt="Impact Icon">
+            </div>
+            <div class="impact-content">
+              <div class="impact-label">Impact</div>
+              <div class="impact-value">From Weeks to Hours at Scale</div>
+            </div>
+          </div>
+
+          <div class="testimonial-content">
+            <p>Managing grant processing across 800+ banks used to be slow and difficult to control. With SysArc Infomatix, what once took weeks is now completed within hours.<br><br>More importantly, we now have complete visibility and control across the entire network.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+        <div class="testimonial-card">
+          <div class="testimonial-top">
+            <div class="testimonial-logo">
+              <img src="images/feedback-icon3.png" alt="Chief Risk Officer, Financial Institution">
+            </div>
+            <div class="testimonial-meta">
+              <div class="bank-name">Chief Risk Officer, Financial Institution</div>
+              <div class="rating">
+                <span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-box">
+            <div class="impact-icon">
+              <img src="images/financial-institution-icon.svg" alt="Impact Icon">
+            </div>
+            <div class="impact-content">
+              <div class="impact-label">Impact</div>
+              <div class="impact-value">Faster Credit Decisions with Full Control</div>
+            </div>
+          </div>
+
+          <div class="testimonial-content">
+            <p>Speed was important for us—but not at the cost of governance. SysArc delivered both. We’ve significantly reduced processing time while strengthening audit trails, compliance, and operational transparency across all our lending workflows.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     6. CASE STUDY (Ditto to Live Page)
+================================================================ -->
+<section class="caseStudy">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up" data-aos-duration="1000">
+      <div class="row align-items-center mb-4">
+        <div class="col-sm-10 text-start">
+          <h2>Case <span>Study</span></h2>
+          <p>Explore real-world success stories showcasing how our solutions delivered measurable results for clients.</p>
+        </div>
+        <div class="col-sm-2 text-sm-end mt-3 mt-sm-0">
+          <a href="case-studies.html" class="btn-see-all">See All</a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-4 col-md-6 col-12">
+          <ul class="case-study-posts">
+            <li class="listing-item">
+              <a class="image" href="case-studies.html">
+                <img src="images/digital-transformation.jpg" alt="LENDperfect Suite Case Study - Largest government-owned bank">
+              </a>
+              <a class="title" href="case-studies.html">
+                LEND<i>perfect</i> Suite – Case Study
+              </a>
+              <a href="case-studies.html" class="excerpt">
+                Largest government-owned bank automates their lending operations with SysArc's unified digital platform...
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer>
+  <div class="footer_top">
+    <div class="container">
+      <div class="footer_top_inner">
+        <div class="footer_top_left">
+          <div class="footer_top_left_text">
+            <div class="footer_top_logo">
+              <img src="images/sysarc_footer_logo.jpg" alt="sysarc_footer_logo">
+            </div>
+            <p>SysArc Infomatix provides smart digital lending solutions that automate processes, digitize workflows, and connect you with modern FinTech services.</p>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#banner_demo1">Get Quote</button>
+          </div>
+          <div class="socialMediaLink">
+            <h5>Connect on social network</h5>
+            <ul>
+              <li>
+                <a href="https://www.facebook.com/SysArcInfomatix/" target="_blank" rel="noopener"><img src="images/facebook-icon.svg" alt="facebook-icon"></a>
+              </li>
+              <li>
+                <a href="https://twitter.com/Sysarcinfomatix" target="_blank" rel="noopener"><img src="images/x-icon.svg" alt="x-icon"></a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/company/sysarc-infomatix" target="_blank" rel="noopener"><img src="images/linkedin-icon.svg" alt="linkedin-icon"></a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/sysarcinfomatix/" target="_blank" rel="noopener"><img src="images/instagram-icon.svg" alt="instagram-icon"></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer_top_center">
+          <div class="row">
+            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4">
+              <div class="footer_center">
+                <h6>Solutions</h6>
+                <ul>
+                  <li>
+                    <a href="lendperfect-suite.html">LEND<em>perfect</em></a>
+                  </li>
+                  <li>
+                    <a href="fundperfect.html">FUND<em>perfect</em></a>
+                  </li>
+                  <li>
+                    <a href="https://connectperfect.io/">CONNECT<em>perfect</em></a>
+                  </li>
+                  <li>
+                    <a href="isoperfect.html">ISO<em>perfect</em></a>
+                  </li>
+                  <li>
+                    <a href="safe.html">SAFE</a>
+                  </li>
+                  <li>
+                    <a href="papl.html">PAPL</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4">
+              <div class="footer_center">
+                <h6>Company</h6>
+                <ul>
+                  <li>
+                    <a href="lendperfect-loan-origination-software.html">Loan Origination</a>
+                  </li>
+                  <li>
+                    <a href="loan-management-system.html">Loan Management</a>
+                  </li>
+                  <li>
+                    <a href="safe.html">Locker Management</a>
+                  </li>
+                  <li>
+                    <a href="online-solution.html">Online &amp; Mobility Solution</a>
+                  </li>
+                  <li>
+                    <a href="fundperfect.html">Merchant Cash Advance</a>
+                  </li>
+                  <li>
+                    <a href="https://connectperfect.io">API Bus</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer_top_right">
+          <h6>For Business</h6>
+          <div class="footer_top_right_flex">
+            <div class="footer_top_right_box">
+              <label>Phone</label>
+              <ul>
+                <li>
+                  <div class="footer_L">
+                    <img src="images/phone-icon-red.svg" alt="phone-icon-red">
+                  </div>
+                  <div class="footer_R">
+                    <a href="tel:+917200369162">+91-7200369162</a> <span>(Sales)</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="footer_L">
+                    <img src="images/phone-icon-red.svg" alt="phone-icon-red">
+                  </div>
+                  <div class="footer_R">
+                    <a href="tel:+918939071313">+91-8939071313</a> <span>(HR)</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="footer_top_right_box">
+              <label>Email</label>
+              <ul>
+                <li>
+                  <div class="footer_L">
+                    <img src="images/phone-icon-red.svg" alt="phone-icon-red">
+                  </div>
+                  <div class="footer_R">
+                    <a href="mailto:sales@sysarcinfomatix.com">sales@sysarcinfomatix.com</a> <span>(Sales)</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="footer_L">
+                    <img src="images/phone-icon-red.svg" alt="phone-icon-red">
+                  </div>
+                  <div class="footer_R">
+                    <a href="mailto:hr@sysarcinfomatix.com">hr@sysarcinfomatix.com</a> <span>(HR)</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer_bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6">
+          <div class="footer_bottom_left">© 2025 SysArc Infomatix. All rights reserved.</div>
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6">
+          <div class="footer_bottom_right">
+            <ul>
+              <li>
+                <a href="customers-partners.html">Customers &amp; Partners</a>
+              </li>
+              <li>
+                <a href="privacy-policy.html">Privacy Policy</a>
+              </li>
+              <li>
+                <a href="terms-and-conditions.html">Terms of Use</a>
+              </li>
+              <li>
+                <a href="responsible-disclosure.html">Responsible disclosure</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+
+<!-- ================================================================
+     QUOTE / DEMO REQUEST MODAL
+================================================================ -->
+<div class="modal fade" id="banner_demo1" tabindex="-1" aria-labelledby="sysarcQuoteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 530px; margin: 1.75rem auto;">
+    <div class="modal-content sysarc-quote-modal-content">
+      <button type="button" class="sysarc-quote-close-btn" data-bs-dismiss="modal" aria-label="Close">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 1L13 13M1 13L13 1" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="sysarc-quote-modal-header text-center">
+        <div class="sysarc-quote-badge mb-2">Let's Talk</div>
+        <h3 id="sysarcQuoteModalLabel" class="sysarc-quote-title mb-1">Request a Demo</h3>
+        <p class="sysarc-quote-desc mb-0">Fill out the form below and our solution architects will get back to you shortly.</p>
+      </div>
+
+      <div class="sysarc-quote-modal-body">
+        <div id="quoteModalStatus" class="form-status mb-3"></div>
+
+        <form id="quoteModalForm" method="POST" action="mailer.php" novalidate>
+          <div style="display:none !important;">
+            <input type="text" name="website" value="" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label for="quote_first_name" class="sysarc-form-label">First Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control sysarc-form-control" id="quote_first_name" name="first_name" placeholder="John" required>
+            </div>
+            <div class="col-sm-6">
+              <label for="quote_last_name" class="sysarc-form-label">Last Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control sysarc-form-control" id="quote_last_name" name="last_name" placeholder="Doe" required>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-1">
+            <div class="col-sm-6">
+              <label for="quote_email" class="sysarc-form-label">Work Email <span class="text-danger">*</span></label>
+              <input type="email" class="form-control sysarc-form-control" id="quote_email" name="email" placeholder="john@company.com" required>
+            </div>
+            <div class="col-sm-6">
+              <label for="quote_phone" class="sysarc-form-label">Phone Number <span class="text-danger">*</span></label>
+              <input type="tel" class="form-control sysarc-form-control" id="quote_phone" name="phone" placeholder="+91 98765 43210" required>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-1">
+            <div class="col-12">
+              <label for="quote_company" class="sysarc-form-label">Institution / Company Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control sysarc-form-control" id="quote_company" name="company" placeholder="Bank / NBFC Name" required>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-1">
+            <div class="col-12">
+              <label for="quote_message" class="sysarc-form-label">Requirements / Message <span class="text-danger">*</span></label>
+              <textarea class="form-control sysarc-form-control" id="quote_message" name="message" rows="3" placeholder="Tell us about your digital lending requirements..." required></textarea>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <button type="submit" id="quoteModalSubmitBtn" class="btn btn-primary w-100 sysarc-btn-submit py-2">
+              Request Demo
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================================================================
+     INTERACTIVE ACCORDION SCRIPT
+================================================================ -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Accordion interactivity
+  const accordions = document.querySelectorAll(".faqSec .fl-accordion-button");
+  accordions.forEach(function (button) {
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+      const currentItem = this.closest(".fl-accordion-item");
+      const isCurrentlyActive = currentItem.classList.contains("active");
+
+      // Close all other items
+      document.querySelectorAll(".faqSec .fl-accordion-item").forEach(function (item) {
+        item.classList.remove("active");
+        const btn = item.querySelector(".fl-accordion-button");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+        const icon = item.querySelector(".fl-accordion-button-icon i");
+        if (icon) {
+          icon.className = "fas fa-plus";
+        }
+      });
+
+      // Toggle current item
+      if (!isCurrentlyActive) {
+        currentItem.classList.add("active");
+        this.setAttribute("aria-expanded", "true");
+        const icon = this.querySelector(".fl-accordion-button-icon i");
+        if (icon) {
+          icon.className = "fas fa-minus";
+        }
+      }
+    });
+  });
+
+  // Initialize AOS
+  if (typeof AOS !== "undefined") {
+    AOS.init({
+      once: true,
+      duration: 1000
+    });
+  }
+});
+</script>
+
+</body>
+</html>

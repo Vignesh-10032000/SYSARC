@@ -1,0 +1,618 @@
+/* ==========================================================================
+   Sysarc Infomatix - Online Solution Dedicated Styles
+   Exact replica ("ditto") of https://sysarcinfomatix.com/online-solution/
+   ========================================================================== */
+
+/* Typography & Accent Variables */
+:root {
+  --sysarc-blue: #06416B;
+  --sysarc-dark-blue: #042945;
+  --sysarc-green: #00c793;
+  --sysarc-green-hover: #00bb87;
+  --sysarc-raspberry: #d12053;
+  --sysarc-text-dark: #1e293b;
+  --sysarc-text-muted: #64748b;
+}
+
+.perfectTxt {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sysarc-green) !important;
+}
+
+.primaryText {
+  color: var(--sysarc-blue);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   1. HERO BANNER (.innerPageHero / .loanManagementBanner)
+   -------------------------------------------------------------------------- */
+.innerPageHero.loanManagementBanner {
+  background-image: url('../images/online-solution-banner.jpg');
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: cover;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 120px 0 80px 0;
+}
+
+.innerPageHero .hero-content {
+  max-width: 780px;
+}
+
+.innerPageHero h1 {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.innerPageHero p {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  max-width: 650px;
+}
+
+.innerPageHero .fl-button,
+.innerPageHero .btn-hero-req {
+  display: inline-block;
+  background: var(--sysarc-green);
+  border: 1px solid var(--sysarc-green-hover);
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px 34px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 199, 147, 0.3);
+}
+
+.innerPageHero .fl-button:hover,
+.innerPageHero .btn-hero-req:hover {
+  background: #00ab7e;
+  border-color: #009c73;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 199, 147, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   2. ONLINE BANKING SOLUTION OVERVIEW (.loanManageSystem)
+   -------------------------------------------------------------------------- */
+.loanManageSystem.onlineSliderBtmSpace {
+  padding: 70px 0 90px 0;
+  background: #ffffff;
+}
+
+.loanManageSystem .shishuMudra h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--sysarc-text-dark);
+  margin-bottom: 16px;
+}
+
+.loanManageSystem .shishuMudra p {
+  max-width: 870px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  color: #4b5563;
+  line-height: 1.75;
+}
+
+.screenSliderData {
+  max-width: 1000px;
+  margin: 45px auto 0 auto;
+  text-align: center;
+}
+
+.screenSliderData .retailBtmImg {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s ease;
+}
+
+.screenSliderData .retailBtmImg:hover {
+  transform: scale(1.01);
+}
+
+/* --------------------------------------------------------------------------
+   3. PRODUCT HIGHLIGHT (.faqSec)
+   -------------------------------------------------------------------------- */
+.faqSec {
+  background-color: var(--sysarc-blue) !important;
+  padding: 80px 0;
+  position: relative;
+  color: #ffffff;
+}
+
+.faqSec .primary-badge {
+  display: inline-block;
+  border: 1px solid #c47caa;
+  background: #fae1f1;
+  color: #5e1b46;
+  border-radius: 100px;
+  padding: 6px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.faqSec h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.faqSec h2 span em {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sysarc-green);
+}
+
+.faqSec p {
+  font-size: 1.05rem;
+  color: #d0e0ed;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  max-width: 500px;
+}
+
+.faqSec .btn-blue {
+  display: inline-block;
+  background: var(--sysarc-green);
+  border: 1px solid var(--sysarc-green-hover);
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 32px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 199, 147, 0.25);
+}
+
+.faqSec .btn-blue:hover {
+  background: #00ab7e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 199, 147, 0.4);
+}
+
+/* Accordion Styles */
+.faqSec .fl-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faqSec .fl-accordion-item {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.faqSec .fl-accordion-item.active,
+.faqSec .fl-accordion-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.faqSec .fl-accordion-button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  user-select: none;
+}
+
+.faqSec .fl-accordion-button-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.faqSec .fl-accordion-button-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.faqSec .fl-accordion-item.active .fl-accordion-button-icon {
+  background: var(--sysarc-green);
+  color: #ffffff;
+  transform: rotate(180deg);
+}
+
+.faqSec .fl-accordion-content {
+  display: none;
+  padding: 0 24px 20px 24px;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.faqSec .fl-accordion-item.active .fl-accordion-content {
+  display: block;
+  animation: fadeInDown 0.3s ease forwards;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   4. CONTACT CTA (.contactCtaRow)
+   -------------------------------------------------------------------------- */
+.contactCtaRow {
+  background: linear-gradient(90deg, #042945 0%, #06416B 100%);
+  padding: 38px 0;
+  color: #ffffff;
+}
+
+.contactCtaRow .fl-cta-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.contactCtaRow .fl-cta-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.contactCtaRow .btn-contactUs {
+  display: inline-block;
+  background-color: var(--sysarc-raspberry) !important;
+  color: #ffffff !important;
+  padding: 12px 34px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(209, 32, 83, 0.3);
+  border: none;
+}
+
+.contactCtaRow .btn-contactUs:hover {
+  background-color: #b51744 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(209, 32, 83, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   5. CLIENT TESTIMONIALS (.testimonial-section .bottomWaveVector)
+   -------------------------------------------------------------------------- */
+.testimonial-section.bottomWaveVector {
+  background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0) 20%),
+              linear-gradient(135deg, #f7f8fb 0%, #f4f6fb 10%, #e5e7f6 40%, #eef0f8 100%);
+  position: relative;
+  padding: 80px 0 120px 0;
+  overflow: hidden;
+}
+
+.bottomWaveVector::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 60px;
+  background: url("../images/white-wave-bg.svg") repeat-x bottom center;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.testimonial-section .section-title h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--sysarc-text-dark);
+  margin-bottom: 10px;
+}
+
+.testimonial-section .section-title p {
+  font-size: 1.05rem;
+  color: var(--sysarc-text-muted);
+  margin-bottom: 40px;
+}
+
+.testimonial-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef2f6;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.09);
+}
+
+.testimonial-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.testimonial-logo {
+  margin-right: 14px;
+  flex-shrink: 0;
+}
+
+.testimonial-logo img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.testimonial-meta .bank-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.testimonial-meta .country {
+  font-size: 0.813rem;
+  color: var(--sysarc-text-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.testimonial-meta .rating {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.starIcon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: url("../images/star-yellow.svg") no-repeat center;
+  background-size: contain;
+}
+
+.impact-box {
+  background: #f0f7ff;
+  border: 1px solid #d0e4fa;
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 18px 0;
+}
+
+.impact-box .impact-icon img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.impact-box .impact-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #0284c7;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.impact-box .impact-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.testimonial-content {
+  flex-grow: 1;
+}
+
+.testimonial-content p {
+  font-size: 0.925rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. CASE STUDY (.caseStudy)
+   -------------------------------------------------------------------------- */
+.caseStudy {
+  background: #ffffff;
+  padding: 70px 0 90px 0;
+}
+
+.caseStudy .section-title h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--sysarc-text-dark);
+  margin-bottom: 8px;
+}
+
+.caseStudy .section-title h2 span {
+  color: var(--sysarc-green);
+}
+
+.caseStudy .section-title p {
+  font-size: 1.05rem;
+  color: var(--sysarc-text-muted);
+  margin-bottom: 0;
+}
+
+.caseStudy .btn-see-all {
+  display: inline-block;
+  border: 1.5px solid var(--sysarc-blue);
+  color: var(--sysarc-blue);
+  background: transparent;
+  border-radius: 30px;
+  padding: 8px 26px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.caseStudy .btn-see-all:hover {
+  background: var(--sysarc-blue);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.case-study-posts {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 0 0;
+}
+
+.case-study-posts .listing-item {
+  max-width: 440px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #ffffff;
+}
+
+.case-study-posts .listing-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+}
+
+.case-study-posts .listing-item a.image {
+  display: block;
+  overflow: hidden;
+}
+
+.case-study-posts .listing-item a.image img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.case-study-posts .listing-item:hover a.image img {
+  transform: scale(1.04);
+}
+
+.case-study-posts .listing-item a.title {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  padding: 18px 20px 6px 20px;
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+.case-study-posts .listing-item a.title i {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-style: italic;
+  color: var(--sysarc-green);
+}
+
+.case-study-posts .listing-item a:hover {
+  color: var(--sysarc-blue);
+}
+
+.case-study-posts .listing-item .excerpt-dash {
+  display: none;
+}
+
+.case-study-posts .listing-item .excerpt {
+  display: block;
+  font-size: 0.925rem;
+  color: #64748b;
+  line-height: 1.55;
+  padding: 0 20px 20px 20px;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE STYLES
+   -------------------------------------------------------------------------- */
+@media (max-width: 991px) {
+  .innerPageHero h1 {
+    font-size: 2.25rem;
+  }
+  .innerPageHero {
+    min-height: 440px;
+    padding: 100px 0 60px 0;
+  }
+  .faqSec {
+    padding: 60px 0;
+  }
+  .faqSec h2 {
+    font-size: 1.9rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .innerPageHero h1 {
+    font-size: 1.85rem;
+  }
+  .innerPageHero p {
+    font-size: 1rem;
+  }
+  .loanManageSystem .shishuMudra h2 {
+    font-size: 1.75rem;
+  }
+  .faqSec h2 {
+    font-size: 1.65rem;
+  }
+  .contactCtaRow .fl-cta-wrap {
+    flex-direction: column;
+    text-align: center;
+  }
+  .contactCtaRow .fl-cta-title {
+    font-size: 1.25rem;
+  }
+  .caseStudy .section-title .row {
+    text-align: center !important;
+  }
+  .caseStudy .btn-see-all {
+    margin-top: 15px;
+  }
+}
