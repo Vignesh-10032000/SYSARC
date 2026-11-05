@@ -1354,48 +1354,51 @@
   }
 }
 
-  /* Video Modal & Custom Close Button (Matching Official Site) */
+  /* Video Modal & Custom Close Button (Matching Official Site Exactly) */
   #videoModal .modal-dialog {
+    --bs-modal-width: 900px;
     max-width: 900px;
-    width: 92%;
-    margin: 1.75rem auto;
+    width: 90%;
+    margin: 2rem auto;
   }
   #videoModal .modal-content {
     background: #000;
-    border: none;
-    border-radius: 12px;
+    border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
   }
   #videoModal .modal-body {
     padding: 0;
     background: #000;
+    line-height: 0;
   }
-  #videoModal .ratio-16x9 {
+  #videoModal .ratio {
     position: relative;
     width: 100%;
-    padding-top: 56.25%;
   }
-  #videoModal .ratio-16x9 iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
+  #videoModal .ratio-16x9 {
+    --bs-aspect-ratio: 56.25%;
+    padding-top: 0 !important;
+  }
+  #videoModal .ratio iframe {
+    border: 0;
     width: 100%;
     height: 100%;
-    border: 0;
+    display: block;
   }
   .custom-close-btn {
     position: fixed !important;
     top: 15px !important;
     right: 35px !important;
-    background-color: #fff !important;
+    background-color: #ffffff !important;
     background-image: url("images/close-red-icon.svg") !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
-    background-size: 15px 15px !important;
+    background-size: 14px 14px !important;
     border: none !important;
-    width: 36px !important;
-    height: 36px !important;
+    width: 34px !important;
+    height: 34px !important;
     border-radius: 8px !important;
     cursor: pointer !important;
     z-index: 1065 !important;
@@ -1408,13 +1411,18 @@
     transform: scale(1.08) !important;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
   }
-  @media (max-width: 576px) {
+  @media (max-width: 768px) {
+    #videoModal .modal-dialog {
+      width: 94%;
+      margin: 1.25rem auto;
+    }
     .custom-close-btn {
       top: 12px !important;
       right: 15px !important;
-      width: 32px !important;
-      height: 32px !important;
+      width: 30px !important;
+      height: 30px !important;
       background-size: 12px 12px !important;
+      border-radius: 6px !important;
     }
   }
   .vs-card {
