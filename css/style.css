@@ -4386,70 +4386,125 @@ min-height: 320px;
 /***** Popup Section End ****/
 
 /***** Management Popup Section Start ****/
-.management_modal{}
+.management_modal .modal-dialog{
+  max-width: 920px;
+}
+.management_modal .modal-content{
+  border-radius: 16px;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  background-color: #ffffff;
+}
 .management_modal .modal-body{
-  padding:0px;
+  padding: 0px;
 }
 .modal_teamPicSec{
-  background: url(../images/profile-vector-bg.svg) no-repeat center;
-    background-size: cover;
-    overflow: hidden;
-    border-radius: 10px 0px 0px 10px;
-     
+  background: #f1f4f8 url(../images/profile-vector-bg.svg) no-repeat center;
+  background-size: cover;
+  overflow: hidden;
+  border-radius: 16px 0px 0px 16px;
+  height: 100%;
+  min-height: 440px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
 .modal_teamPicSec img{
-     object-fit: cover;
-    width: 100%;
-    height: 100%;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
 }
-
 .modal_teamDataSec{
-  padding: 5px 25px 15px 0;
-    height: 100%;
-    overflow: auto;
-    position: relative;
+  padding: 26px 32px 24px 22px;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
 }
 .modal_teamDataSec .btn-close{
   position: absolute;
-  right: 15px;
-  top: 15px;
+  right: 18px;
+  top: 18px;
+  z-index: 10;
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+.modal_teamDataSec .btn-close:hover{
+  opacity: 1;
 }
 .modal_teamDataSec .modal_teamDataSec_mainHeading{
-      font-size: 22px;
-    color: var(--Raspberry);
-    font-weight: 700;
-    margin-top: 5px !important;
-    margin-bottom: 2px !important;
+  font-size: 24px;
+  color: var(--Raspberry);
+  font-weight: 700;
+  margin-top: 0 !important;
+  margin-bottom: 4px !important;
+  padding-right: 32px;
+  letter-spacing: -0.2px;
 }
 .modal_teamDataSec .modal_teamDataSec_Heading{
-      color: #3f4e60;
-    margin-top: 0px;
-    font-size: 15px;
+  color: #455364;
+  margin-top: 0px;
+  font-size: 14.5px;
+  margin-bottom: 14px;
+  font-weight: 400;
 }
 .modal_teamDataSec .linkedin-btn{
-      background: url(../images/linkedin-icon.svg) no-repeat center left 15px;
-    background-color: #0a66c2;
-    color: #fff;
-    font-weight: 500;
-    font-size: 14px;
-    padding: 5px 14px 6px 42px;
-    margin-bottom: 16px;
-    border-radius: 25px;
+  background: url(../images/linkedin-icon.svg) no-repeat center left 14px;
+  background-color: #0a66c2;
+  color: #fff !important;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 6px 18px 6px 42px;
+  margin-bottom: 16px;
+  border-radius: 25px;
+  display: inline-block;
+  align-self: flex-start;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.modal_teamDataSec .linkedin-btn:hover{
+  background-color: #084e96 !important;
+  color: #fff !important;
+  transform: translateY(-1px);
 }
 .modal_teamDataSec .profile-content{
   border-top: 1px solid #edebf4;
-  padding-top: 10px;
+  padding-top: 14px;
   color: #3b4a5c;
-  font-size: 15px;
-  text-align: justify;
-  max-height: 327px;
-  overflow: auto;
+  font-size: 14px;
+  line-height: 1.6;
+  max-height: 330px;
+  overflow-y: auto;
   padding-right: 10px;
 }
 .modal_teamDataSec .profile-content p{
   font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  color: #3b4a5c;
 }
-/***** Management Popup Section End ****/
+.modal_teamDataSec .profile-content p:last-child{
+  margin-bottom: 0;
+}
+@media (max-width: 767px){
+  .modal_teamPicSec{
+    min-height: 280px;
+    max-height: 320px;
+    border-radius: 16px 16px 0 0;
+  }
+  .modal_teamDataSec{
+    padding: 20px 20px 20px 20px;
+  }
+  .modal_teamDataSec .btn-close{
+    background-color: #fff;
+    border-radius: 50%;
+    opacity: 1;
+    padding: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+}
+/***** Management Popup Section End *****/
 
 
 /***** Accordion Section Start ****/
@@ -4741,6 +4796,11 @@ min-height: 320px;
   justify-content: flex-end;
   cursor: pointer;
   margin-bottom: 10px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.managementTeamList li:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.18);
 }
 .teamDataSec{
      position: absolute;
