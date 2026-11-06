@@ -25,6 +25,9 @@
     # Blog detail clean permalink: /blog/<slug> -> blog-detail.html?slug=<slug>
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
+        # Blog routes
+    RewriteRule ^blog/?$ blog.html [NC,L]
+    RewriteRule ^blog/page/([0-9]+)/?$ blog.html?page=$1 [NC,L,QSA]
     RewriteRule ^blog/([a-zA-Z0-9_-]+)/?$ blog-detail.html?slug=$1 [QSA,L]
 </IfModule>
 

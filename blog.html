@@ -225,6 +225,90 @@
   color: #fff !important;
   transform: translateY(-1px) !important;
 }
+
+/* Official 1:1 Category Boxes */
+.category-grid {
+  display: flex !important;
+  gap: 20px !important;
+  margin-top: 30px !important;
+}
+@media (max-width: 991px) {
+  .category-grid {
+    flex-wrap: wrap !important;
+  }
+  .category-grid .category-box {
+    width: calc(50% - 10px) !important;
+  }
+}
+@media (max-width: 575px) {
+  .category-grid .category-box {
+    width: 100% !important;
+  }
+}
+.category-grid .category-box {
+  width: 100%;
+  height: 168px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  justify-content: flex-start;
+  background-size: cover;
+  align-items: flex-end;
+  position: relative;
+  text-decoration: none;
+  display: flex;
+  padding: 1.25rem;
+  background-position: center center;
+  transition: all 0.3s ease;
+}
+.category-grid .category-box::after {
+  content: "";
+  background: rgba(0, 0, 0, 0.25);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: all 0.3s ease;
+}
+.category-grid .category-box::before {
+  content: "";
+  position: absolute;
+  inset: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+.category-grid .category-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+.category-grid .category-box:hover::after {
+  background: rgba(0, 0, 0, 0.1);
+}
+.category-grid .category-box:hover::before {
+  border-color: #fff;
+  inset: 0.65rem;
+}
+.category-grid .category-box span {
+  background: #fff;
+  color: #06416b;
+  padding: 5px 12px 6px;
+  width: fit-content;
+  text-align: left;
+  font-weight: 700;
+  z-index: 2;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+  font-size: 13px;
+  font-family: 'Ilisarniq', sans-serif;
+  transition: all 0.3s ease;
+}
+.category-grid .category-box:hover span {
+  background: #06416b;
+  color: #fff;
+}
+
 </style>
 
 </head>
@@ -294,29 +378,20 @@
             <p>Stay informed with the latest insights, updates, and ideas from the world of digital lending and financial technology.</p>
         </div>
         <div class="blog_banner_bottom">
-            <ul class="blog_banner_list">
-                <li>
-                    <a href="#">
-                        <span>FINANCE</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <span>BANKING TRENDS</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <span>TECH UPGRADES</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <span>FINANCIAL COMPLIANCE</span>
-                    </a>
-                </li>
-              
-            </ul>
+            <div class="category-grid">
+                <a href="blog.html?category=finance" class="category-box" style="background-image: url('https://sysarcinfomatix.com/wp-content/uploads/2019/06/Optimized-17935.jpg')" data-aos="flip-left" data-aos-delay="200" data-aos-duration="1000">
+                    <span>FINANCE</span>
+                </a>
+                <a href="blog.html?category=banking-trends" class="category-box" style="background-image: url('https://sysarcinfomatix.com/wp-content/uploads/2019/06/Optimized-951.jpg')" data-aos="flip-left" data-aos-delay="400" data-aos-duration="1000">
+                    <span>BANKING TRENDS</span>
+                </a>
+                <a href="blog.html?category=tech-upgrades" class="category-box" style="background-image: url('https://sysarcinfomatix.com/wp-content/uploads/2019/06/Optimized-60-Copy.jpg')" data-aos="flip-left" data-aos-delay="600" data-aos-duration="1000">
+                    <span>TECH UPGRADES</span>
+                </a>
+                <a href="blog.html?category=open-banking" class="category-box" style="background-image: url('https://sysarcinfomatix.com/wp-content/uploads/2019/06/Optimized-90448.jpg')" data-aos="flip-left" data-aos-delay="800" data-aos-duration="1000">
+                    <span>OPEN BANKING</span>
+                </a>
+            </div>
         </div>
     </div>
 </section>
@@ -877,6 +952,90 @@
     gap: 12px !important;
   }
 }
+
+/* Official 1:1 Category Boxes */
+.category-grid {
+  display: flex !important;
+  gap: 20px !important;
+  margin-top: 30px !important;
+}
+@media (max-width: 991px) {
+  .category-grid {
+    flex-wrap: wrap !important;
+  }
+  .category-grid .category-box {
+    width: calc(50% - 10px) !important;
+  }
+}
+@media (max-width: 575px) {
+  .category-grid .category-box {
+    width: 100% !important;
+  }
+}
+.category-grid .category-box {
+  width: 100%;
+  height: 168px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  justify-content: flex-start;
+  background-size: cover;
+  align-items: flex-end;
+  position: relative;
+  text-decoration: none;
+  display: flex;
+  padding: 1.25rem;
+  background-position: center center;
+  transition: all 0.3s ease;
+}
+.category-grid .category-box::after {
+  content: "";
+  background: rgba(0, 0, 0, 0.25);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: all 0.3s ease;
+}
+.category-grid .category-box::before {
+  content: "";
+  position: absolute;
+  inset: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+.category-grid .category-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+.category-grid .category-box:hover::after {
+  background: rgba(0, 0, 0, 0.1);
+}
+.category-grid .category-box:hover::before {
+  border-color: #fff;
+  inset: 0.65rem;
+}
+.category-grid .category-box span {
+  background: #fff;
+  color: #06416b;
+  padding: 5px 12px 6px;
+  width: fit-content;
+  text-align: left;
+  font-weight: 700;
+  z-index: 2;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+  font-size: 13px;
+  font-family: 'Ilisarniq', sans-serif;
+  transition: all 0.3s ease;
+}
+.category-grid .category-box:hover span {
+  background: #06416b;
+  color: #fff;
+}
+
 </style>
 
 <script>
