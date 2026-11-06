@@ -3,6 +3,13 @@
  * Headless WordPress blog engine for SysArc Infomatix
  * Pure vanilla JavaScript (ES6+), zero build tools, zero external dependencies.
  * 1:1 Parity with https://sysarcinfomatix.com/
+ *
+ * ARCHITECTURE:
+ * 1. Cache-First (0ms Instant Paint): Loads pre-bundled data/blog-posts.json or localStorage.
+ * 2. Background Revalidation (Auto-Sync): Silently checks live WordPress REST API in background.
+ *    Any future posts published in WordPress automatically appear without touching code.
+ * 3. On-Demand Single Post Fetch: If a new post is accessed directly by URL before local cache
+ *    updates, it queries the live WP REST API dynamically by slug.
  */
 
 (function () {
@@ -13,6 +20,7 @@
     localDataPath: 'data/blog-posts.json',
     wpApiUrl:
       'https://sysarcinfomatix.com/wp-json/wp/v2/posts?_embed&per_page=10&orderby=date&order=desc',
+    storageKey: 'sysarc_blog_cache',
     fallbackImage: 'images/blog_section_img1.jpg',
     postsPerPage: 10,
     homePostCount: 3,
@@ -109,9 +117,20 @@
       .replace(/'/g, '&#39;');
   }
 
-  // --- Data Loading: Cache-First ---
-  async function loadPosts() {
-    // 1. Try pre-fetched JSON snapshot first (0ms latency, zero skeleton flicker)
+  // --- 1. Initial Data Loading: Cache-First (0ms Latency) ---
+  async function loadInitialData() {
+    // A. Check localStorage first (has previous background updates)
+    try {
+      const stored = localStorage.getItem(CONFIG.storageKey);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (parsed && Array.isArray(parsed.posts) && parsed.posts.length > 0) {
+          return parsed;
+        }
+      }
+    } catch (_) {}
+
+    // B. Fall back to bundled data/blog-posts.json
     try {
       const response = await fetch(CONFIG.localDataPath);
       if (response.ok) {
@@ -120,43 +139,135 @@
         if (data.posts) return data;
         return { posts: data, tags: [] };
       }
-    } catch (_) {
-      // Local cache missing, proceed to live API
-    }
-
-    // 2. Fall back to live official WordPress REST API
-    try {
-      const response = await fetch(CONFIG.wpApiUrl);
-      if (response.ok) {
-        const posts = await response.json();
-        const tagSet = new Map();
-        posts.forEach((post) => {
-          try {
-            const terms = post._embedded && post._embedded['wp:term'];
-            if (terms && terms.length > 1) {
-              terms[1].forEach((tag) => {
-                if (tag && tag.id && tag.name) {
-                  tagSet.set(tag.id, {
-                    id: tag.id,
-                    name: tag.name,
-                    slug: tag.slug,
-                    count: 1,
-                  });
-                }
-              });
-            }
-          } catch (_) {}
-        });
-        return { posts, tags: Array.from(tagSet.values()) };
-      }
-    } catch (err) {
-      console.warn('[blog-engine] Live API fallback failed:', err);
-    }
+    } catch (_) {}
 
     return { posts: [], tags: [] };
   }
 
-  // --- 1. Homepage Blog Cards (index.html) ---
+  // --- 2. Live Background Revalidation from WordPress REST API ---
+  async function fetchLiveFromWordPress() {
+    try {
+      const response = await fetch(CONFIG.wpApiUrl);
+      if (!response.ok) return null;
+      const wpPosts = await response.json();
+
+      const tagSet = new Map();
+      const cleanPosts = wpPosts.map((p) => {
+        let featuredImg = '';
+        try {
+          featuredImg = p._embedded['wp:featuredmedia'][0].source_url;
+        } catch (_) {}
+
+        let catName = 'Banking Trends';
+        let catSlug = 'banking-trends';
+        try {
+          const cat = p._embedded['wp:term'][0][0];
+          if (cat) {
+            catName = cat.name;
+            catSlug = cat.slug;
+          }
+        } catch (_) {}
+
+        try {
+          const terms = p._embedded['wp:term'];
+          if (terms && terms.length > 1) {
+            terms[1].forEach((tag) => {
+              if (tag && tag.id && tag.name) {
+                tagSet.set(tag.id, {
+                  id: tag.id,
+                  name: tag.name,
+                  slug: tag.slug,
+                  count: 1,
+                });
+              }
+            });
+          }
+        } catch (_) {}
+
+        const rawExcerpt = (p.excerpt && p.excerpt.rendered ? p.excerpt.rendered : '')
+          .replace(/<[^>]+>/g, '')
+          .trim();
+
+        return {
+          id: p.id,
+          slug: p.slug,
+          title: p.title ? p.title.rendered : '',
+          excerpt: rawExcerpt,
+          date: p.date,
+          author: 'sysarcinfomatix',
+          category: catName,
+          category_slug: catSlug,
+          featured_image: featuredImg,
+          link: p.link,
+          content: p.content ? p.content.rendered : '',
+        };
+      });
+
+      const result = {
+        posts: cleanPosts,
+        tags: Array.from(tagSet.values()),
+        synced_at: new Date().toISOString(),
+      };
+
+      // Persist the freshest live posts to localStorage
+      try {
+        localStorage.setItem(CONFIG.storageKey, JSON.stringify(result));
+      } catch (_) {}
+
+      return result;
+    } catch (err) {
+      console.warn('[blog-engine] Background sync error:', err);
+      return null;
+    }
+  }
+
+  // --- 3. Live On-Demand Single Post Fetch by Slug ---
+  async function fetchLiveSinglePost(slug) {
+    try {
+      const url = `https://sysarcinfomatix.com/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&_embed`;
+      const response = await fetch(url);
+      if (!response.ok) return null;
+      const posts = await response.json();
+      if (!posts || posts.length === 0) return null;
+
+      const p = posts[0];
+      let featuredImg = '';
+      try {
+        featuredImg = p._embedded['wp:featuredmedia'][0].source_url;
+      } catch (_) {}
+
+      let catName = 'Banking Trends';
+      let catSlug = 'banking-trends';
+      try {
+        const cat = p._embedded['wp:term'][0][0];
+        if (cat) {
+          catName = cat.name;
+          catSlug = cat.slug;
+        }
+      } catch (_) {}
+
+      return {
+        id: p.id,
+        slug: p.slug,
+        title: p.title ? p.title.rendered : '',
+        excerpt: (p.excerpt && p.excerpt.rendered ? p.excerpt.rendered : '')
+          .replace(/<[^>]+>/g, '')
+          .trim(),
+        date: p.date,
+        author: 'sysarcinfomatix',
+        category: catName,
+        category_slug: catSlug,
+        featured_image: featuredImg,
+        link: p.link,
+        content: p.content ? p.content.rendered : '',
+      };
+    } catch (err) {
+      console.warn('[blog-engine] Fetch single post error:', err);
+      return null;
+    }
+  }
+
+  // --- 4. Homepage Blog Cards (index.html) ---
   function renderHomeBlogCards(posts, count) {
     const container = document.getElementById('blog-cards-container');
     if (!container) return;
@@ -214,7 +325,7 @@
     row.appendChild(fragment);
   }
 
-  // --- 2. Blog Listing Page (blog.html) ---
+  // --- 5. Blog Listing Page (blog.html) ---
   function renderBlogListing(posts) {
     const grid = document.getElementById('blog-posts-grid');
     if (!grid) return;
@@ -344,7 +455,7 @@
     }
   }
 
-  // --- 3. Tag Cloud Renderer (Sidebars) ---
+  // --- 6. Tag Cloud Renderer (Sidebars) ---
   function renderTagCloud(data) {
     const tags = data && data.tags && data.tags.length > 0 ? data.tags : [
       { name: 'Banking', slug: 'banking' },
@@ -371,8 +482,8 @@
     });
   }
 
-  // --- 4. Single Post Article Reader (blog-detail.html) ---
-  function renderBlogDetail(posts, data) {
+  // --- 7. Single Post Article Reader (blog-detail.html) ---
+  async function renderBlogDetail(posts, data) {
     const container = document.getElementById('blog-detail-content');
     if (!container) return;
 
@@ -388,14 +499,25 @@
       return;
     }
 
-    // Lookup post strictly by slug (XSS safe)
-    const post = posts.find((p) => getSlug(p) === rawSlug);
+    // A. Check if post is in current cached list
+    let post = posts.find((p) => getSlug(p) === rawSlug);
+
+    // B. If not in cache (e.g. newly published on WordPress), fetch live from WordPress API
+    if (!post) {
+      container.innerHTML = `
+        <div class="blog-detail-loading text-center py-5">
+          <div style="display:inline-block;width:36px;height:36px;border:4px solid #e0e0e0;border-top-color:#0E456E;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+          <p class="text-muted mt-3">Fetching article directly from WordPress&hellip;</p>
+        </div>
+      `;
+      post = await fetchLiveSinglePost(rawSlug);
+    }
 
     if (!post) {
       container.innerHTML = `
         <div class="text-center py-5">
           <h3>Article Not Found</h3>
-          <p class="text-muted">The requested article could not be located.</p>
+          <p class="text-muted">The requested article could not be located on the blog.</p>
           <a href="blog.html" class="btn btn-primary mt-2">View All Posts</a>
         </div>
       `;
@@ -488,17 +610,11 @@
     renderTagCloud(data);
   }
 
-  // --- Bootstrap: Auto-detect page on DOMContentLoaded ---
+  // --- Bootstrap: Auto-detect page on DOMContentLoaded & Revalidate ---
   document.addEventListener('DOMContentLoaded', async function () {
-    let data = { posts: [], tags: [] };
-
-    try {
-      data = await loadPosts();
-    } catch (err) {
-      console.error('[blog-engine] Failed to load posts:', err);
-    }
-
-    const posts = data.posts || [];
+    // 1. Initial Instant Render (0ms from Cache)
+    let data = await loadInitialData();
+    let posts = data.posts || [];
 
     if (document.getElementById('blog-cards-container')) {
       renderHomeBlogCards(posts, CONFIG.homePostCount);
@@ -512,5 +628,26 @@
     if (document.getElementById('blog-detail-content')) {
       renderBlogDetail(posts, data);
     }
+
+    // 2. Seamless Background Revalidation from Live WordPress REST API
+    // Automatically detects newly published WordPress posts in real time
+    fetchLiveFromWordPress().then((liveData) => {
+      if (!liveData || !liveData.posts || liveData.posts.length === 0) return;
+
+      const hasNewPosts =
+        posts.length === 0 ||
+        liveData.posts[0].id !== posts[0].id ||
+        liveData.posts[0].date !== posts[0].date;
+
+      if (hasNewPosts) {
+        if (document.getElementById('blog-cards-container')) {
+          renderHomeBlogCards(liveData.posts, CONFIG.homePostCount);
+        }
+        if (document.getElementById('blog-posts-grid')) {
+          renderBlogListing(liveData.posts);
+          renderTagCloud(liveData);
+        }
+      }
+    });
   });
 })();
