@@ -22,7 +22,7 @@
     RewriteRule ^lendperfect-los-corporate-msme/?$ lendperfect-los-corporate-msme.html [NC,L]
     RewriteRule ^lendperfect\ los\ corporate\ msme/?$ lendperfect-los-corporate-msme.html [NC,L]
 
-    # Blog detail clean permalink: /blog/<slug> → blog-detail.html?slug=<slug>
+    # Blog detail clean permalink: /blog/<slug> -> blog-detail.html?slug=<slug>
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^blog/([a-zA-Z0-9_-]+)/?$ blog-detail.html?slug=$1 [QSA,L]

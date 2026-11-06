@@ -7034,3 +7034,85 @@ width: 100%;
 @media (max-width: 480px) {
   .blog_banner_list li { width: 100% !important; }
 }
+
+/* ---- fl-post-grid & Widget 1:1 Parity Styles ---- */
+.fl-post-grid-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+  line-height: 1.5;
+  font-family: 'Ilisarniq', sans-serif;
+}
+.fl-post-grid-title a {
+  color: var(--dark);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.fl-post-grid-title a:hover {
+  color: var(--primary);
+}
+.fl-post-grid-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.fl-post-grid-more {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  display: inline-block;
+}
+.fl-post-grid-more:hover {
+  color: var(--AzureBlue);
+  text-decoration: underline;
+}
+.fl-archive-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.fl-archive-nav-next button,
+.fl-archive-nav-prev button {
+  background: var(--AzureBlue, #0E456E);
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 8px 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.fl-archive-nav-next button:hover,
+.fl-archive-nav-prev button:hover {
+  background: #125788;
+}
+.fl-widget.widget_tag_cloud h4.fl-widget-title,
+.wp-subscribe-wrap h4.title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #002B49;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #0E456E;
+  font-family: 'Ilisarniq', sans-serif;
+}
+.tagcloud .tag-cloud-link {
+  display: inline-block;
+  background: #eef1f6;
+  color: #0E456E;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  margin: 3px 2px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.tagcloud .tag-cloud-link:hover {
+  background: #0E456E;
+  color: #fff;
+}

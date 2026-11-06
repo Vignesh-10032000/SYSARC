@@ -8,6 +8,8 @@
   <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
   <link rel="stylesheet" type="text/css" href="css/style.css">
   <link rel="stylesheet" type="text/css" href="css/header_menu.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
    
 
   <script src="js/bootstrap.bundle.min.js"></script>
@@ -76,7 +78,7 @@
       Sub Page Banner Start
 ================================================================ -->
 
-<section class="post_subpage_banner blog_subpage_banner">
+<section class="post_subpage_banner blog_subpage_banner blog-hero">
     <div class="container">
         <div class="blog_banner_top">
             <h1>Most Popular <span>Categories</span></h1>
@@ -111,56 +113,63 @@
 </section>
 
 
-<section class="post_subpage_content blog_subpage_content">
+<section class="post_subpage_content blog_subpage_content latest-posts">
     <div class="container">
         <div class="row">
             <!-- LEFT: Latest Posts (8 cols) -->
             <div class="col-sm-12 col-md-12 col-lg-8 col-xl-8">
                <div class="blog_section">
                     <h2 class="block_heading">Latest <span>Blogs</span> &amp; <span>Articles</span></h2>
-                    <!-- Posts injected by blog-engine.js -->
-                    <ul id="blog-posts-grid">
+                    <!-- Posts injected by blog-engine.js (2-column post-grid) -->
+                    <ul id="blog-posts-grid" class="post-grid">
                       <li style="width:100%;border:none;box-shadow:none;background:transparent;">
                         <div style="text-align:center;padding:40px;color:#999;">
                           <div style="display:inline-block;width:36px;height:36px;border:4px solid #e0e0e0;border-top-color:#0E456E;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
                         </div>
                       </li>
                     </ul>
-                    <!-- Pagination -->
+                    <!-- Pagination (Older Posts >> / << Newer Posts) -->
                     <div id="blog-pagination"></div>
                </div>
             </div>
 
             <!-- RIGHT: Sidebar (4 cols) -->
-            <div class="col-sm-12 col-md-12 col-lg-4 col-xl-4">
+            <div class="col-sm-12 col-md-12 col-lg-4 col-xl-4 fl-sidebar fl-sidebar-right">
                 <div class="row">
-                    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
-                        <div class="post_subscribe">
-                            <h4>Subscribe to our Blog</h4>
-                            <p>Subscribe to our mailing list and get interesting stuff and updates to your email inbox.</p>
-                            <form onsubmit="return false;">
-                                <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="Enter your name here">
-                                </div>
-                                <div class="form-group">
-                                    <input type="email" class="form-control" placeholder="Enter your email here">
-                                </div>
-                                <div class="form-group">
-                                    <div class="form-check-flex">
-                                        <input type="checkbox" id="gdpr-blog">
-                                        <label for="gdpr-blog">I consent to my submitted data being collected via this form*</label>
-                                    </div>
-                                </div>
-                                <div class="">
-                                    <button class="btn btn-primary btn-post_subscribe">Sign Up</button>
-                                </div>
-                                <p style="font-size:0.75rem;color:#888;margin-top:8px;">We respect your privacy and take protecting it seriously.</p>
-                            </form>
-                        </div>
+                    <!-- Widget 1: Live Tag Cloud -->
+                    <div class="col-12">
+                        <aside id="tag_cloud-2" class="fl-widget widget_tag_cloud mb-4">
+                            <h4 class="fl-widget-title">Tags</h4>
+                            <div class="tagcloud" data-role="tag-cloud"></div>
+                        </aside>
                     </div>
-                    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
-                        <!-- Tag cloud injected by blog-engine.js -->
-                        <div data-role="tag-cloud"></div>
+
+                    <!-- Widget 2: Subscribe to our Blog -->
+                    <div class="col-12">
+                        <aside id="wp_subscribe-3" class="fl-widget wp_subscribe">
+                            <div id="wp-subscribe" class="wp-subscribe-wrap wp-subscribe wp-subscribe-1 post_subscribe">
+                                <h4 class="title">Subscribe to our Blog</h4>
+                                <p class="text">Subscribe to our mailing list and get interesting stuff and updates to your email inbox.</p>
+                                <form onsubmit="return false;" class="wp-subscribe-form" id="wp-subscribe-form-1">
+                                    <div class="form-group mb-2">
+                                        <input class="form-control regular-text name-field" type="text" name="name" placeholder="Enter your name here" required>
+                                    </div>
+                                    <div class="form-group mb-2">
+                                        <input class="form-control regular-text email-field" type="email" name="email" placeholder="Enter your email here" required>
+                                    </div>
+                                    <div class="form-group mb-2">
+                                        <div class="form-check-flex d-flex align-items-center gap-2">
+                                            <input type="checkbox" id="gdpr-blog" required>
+                                            <label for="gdpr-blog" style="font-size:0.75rem;margin:0;">I consent to my submitted data being collected via this form*</label>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-primary btn-post_subscribe" type="submit">Sign Up</button>
+                                    </div>
+                                    <p style="font-size:0.75rem;color:#888;margin-top:8px;">We respect your privacy and take protecting it seriously.</p>
+                                </form>
+                            </div>
+                        </aside>
                     </div>
                 </div>
             </div>

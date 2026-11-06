@@ -1,13 +1,14 @@
 /**
  * blog-engine.js
  * Headless WordPress blog engine for SysArc Infomatix
- * Vanilla JS, no frameworks, no build tools required.
+ * Pure vanilla JavaScript (ES6+), zero build tools, zero external dependencies.
+ * 1:1 Parity with https://sysarcinfomatix.com/
  */
 
 (function () {
   'use strict';
 
-  // ─── Configuration ────────────────────────────────────────────────────────
+  // --- Configuration ---
   const CONFIG = {
     localDataPath: 'data/blog-posts.json',
     wpApiUrl:
@@ -17,11 +18,11 @@
     homePostCount: 3,
   };
 
-  // ─── Pagination state ─────────────────────────────────────────────────────
-  let currentPage = 0; // 0-indexed pages
+  // --- Pagination & State ---
+  let currentPage = 0;
   let allPosts = [];
 
-  // ─── Utility: format ISO date to "Month DD, YYYY" ─────────────────────────
+  // --- Utility: Format ISO date to "Month DD, YYYY" ---
   function formatDate(isoString) {
     if (!isoString) return '';
     const date = new Date(isoString);
@@ -29,26 +30,27 @@
     return date.toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
-      day: '2-digit',
+      day: 'numeric',
     });
   }
 
-  // ─── Utility: get featured image URL ─────────────────────────────────────
+  // --- Utility: Get featured image URL ---
   function getFeaturedImage(post) {
+    if (post.featured_image) return post.featured_image;
     try {
-      const media = post._embedded &&
+      const media =
+        post._embedded &&
         post._embedded['wp:featuredmedia'] &&
         post._embedded['wp:featuredmedia'][0];
       if (media && media.source_url) return media.source_url;
     } catch (_) {}
-    // Fallback: check featured_image (from local JSON cache)
-    if (post.featured_image) return post.featured_image;
     if (post.featured_image_url) return post.featured_image_url;
     return CONFIG.fallbackImage;
   }
 
-  // ─── Utility: get post category label ────────────────────────────────────
+  // --- Utility: Get category label ---
   function getCategoryLabel(post) {
+    if (post.category) return post.category;
     try {
       const terms = post._embedded && post._embedded['wp:term'];
       if (terms && terms.length > 0) {
@@ -56,16 +58,15 @@
         if (categories && categories.length > 0) return categories[0].name;
       }
     } catch (_) {}
-    if (post.category) return post.category;
-    return 'General';
+    return 'Banking Trends';
   }
 
-  // ─── Utility: get post slug safely ───────────────────────────────────────
+  // --- Utility: Get post slug safely ---
   function getSlug(post) {
     return post.slug || String(post.id || '');
   }
 
-  // ─── Utility: decode HTML entities from WP titles ────────────────────────
+  // --- Utility: Decode HTML entities from WP titles ---
   function decodeEntities(str) {
     if (!str) return '';
     const txt = document.createElement('textarea');
@@ -73,7 +74,7 @@
     return txt.value;
   }
 
-  // ─── Utility: get title string ───────────────────────────────────────────
+  // --- Utility: Get title string ---
   function getTitle(post) {
     if (post.title && typeof post.title === 'object') {
       return decodeEntities(post.title.rendered || '');
@@ -82,7 +83,7 @@
     return 'Untitled';
   }
 
-  // ─── Utility: get content HTML string ────────────────────────────────────
+  // --- Utility: Get content HTML string ---
   function getContent(post) {
     if (post.content && typeof post.content === 'object') {
       return post.content.rendered || '';
@@ -91,65 +92,83 @@
     return '';
   }
 
-  // ─── Utility: read URL query param ───────────────────────────────────────
+  // --- Utility: Read URL query param ---
   function getQueryParam(name) {
     const params = new URLSearchParams(window.location.search);
     return params.get(name);
   }
 
-  // ─── Data loading: cache-first ────────────────────────────────────────────
+  // --- Helper: HTML Escape ---
+  function escapeHTML(str) {
+    if (!str) return '';
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // --- Data Loading: Cache-First ---
   async function loadPosts() {
-    // 1. Try local JSON first (fast)
+    // 1. Try pre-fetched JSON snapshot first (0ms latency, zero skeleton flicker)
     try {
       const response = await fetch(CONFIG.localDataPath);
       if (response.ok) {
         const data = await response.json();
-        // Local JSON may be { posts: [...], tags: [...] } or just an array
         if (Array.isArray(data)) return { posts: data, tags: [] };
         if (data.posts) return data;
         return { posts: data, tags: [] };
       }
     } catch (_) {
-      // Local file not available, fall through
+      // Local cache missing, proceed to live API
     }
 
-    // 2. Fall back to live WP REST API
-    const response = await fetch(CONFIG.wpApiUrl);
-    if (!response.ok) throw new Error('Failed to fetch posts from WP REST API');
-    const posts = await response.json();
-
-    // Extract tags from embedded terms
-    const tagSet = new Map();
-    posts.forEach((post) => {
-      try {
-        const terms = post._embedded && post._embedded['wp:term'];
-        if (terms && terms.length > 1) {
-          terms[1].forEach((tag) => {
-            if (tag && tag.id && tag.name) {
-              tagSet.set(tag.id, { id: tag.id, name: tag.name, slug: tag.slug });
+    // 2. Fall back to live official WordPress REST API
+    try {
+      const response = await fetch(CONFIG.wpApiUrl);
+      if (response.ok) {
+        const posts = await response.json();
+        const tagSet = new Map();
+        posts.forEach((post) => {
+          try {
+            const terms = post._embedded && post._embedded['wp:term'];
+            if (terms && terms.length > 1) {
+              terms[1].forEach((tag) => {
+                if (tag && tag.id && tag.name) {
+                  tagSet.set(tag.id, {
+                    id: tag.id,
+                    name: tag.name,
+                    slug: tag.slug,
+                    count: 1,
+                  });
+                }
+              });
             }
-          });
-        }
-      } catch (_) {}
-    });
+          } catch (_) {}
+        });
+        return { posts, tags: Array.from(tagSet.values()) };
+      }
+    } catch (err) {
+      console.warn('[blog-engine] Live API fallback failed:', err);
+    }
 
-    return { posts, tags: Array.from(tagSet.values()) };
+    return { posts: [], tags: [] };
   }
 
-  // ─── Renderer: Homepage blog cards ───────────────────────────────────────
+  // --- 1. Homepage Blog Cards (index.html) ---
   function renderHomeBlogCards(posts, count) {
     const container = document.getElementById('blog-cards-container');
     if (!container) return;
 
-    // Find or create .row.g-4 inside the container
-    let row = container.querySelector('.row.g-4');
+    let row = container.querySelector('.row');
     if (!row) {
       row = document.createElement('div');
       row.className = 'row g-4';
       container.appendChild(row);
     }
 
-    const slice = posts.slice(0, count);
+    const slice = posts.slice(0, count || CONFIG.homePostCount);
     const fragment = document.createDocumentFragment();
 
     slice.forEach((post) => {
@@ -160,65 +179,34 @@
       const detailUrl = `blog-detail.html?slug=${encodeURIComponent(slug)}`;
 
       const col = document.createElement('div');
-      col.className = 'col-sm-6 col-md-6 col-lg-4 col-xl-4';
+      col.className = 'col-sm-6 col-md-6 col-lg-4 col-xl-4 fl-post-grid-post';
 
-      // Outer anchor
-      const outerLink = document.createElement('a');
-      outerLink.href = detailUrl;
+      col.innerHTML = `
+        <div class="blog-card h-100">
+          <div class="fl-post-grid-image">
+            <a href="${detailUrl}" title="${escapeHTML(title)}">
+              <img src="${image}" alt="${escapeHTML(title)}" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%;height:220px;" onerror="this.src='${CONFIG.fallbackImage}'">
+            </a>
+          </div>
+          <div class="blog-meta fl-post-grid-text">
+            <div class="d-flex align-items-center gap-2 mb-2 fl-post-grid-meta">
+              <span class="tag fl-post-grid-author">
+                <svg width="15px" height="15px" viewBox="0 0 24 24" fill="none"><path d="M5 21C5 17.134 8.13401 14 12 14C15.866 14 19 17.134 19 21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#6b7280" stroke-width="2"/></svg>
+                By sysarcinfomatix
+              </span>
+              <span class="fl-sep text-muted" style="font-size:0.75rem;">|</span>
+              <span class="date fl-post-grid-date"><i class="bi bi-calendar3"></i> ${date}</span>
+            </div>
+            <h5 class="fl-post-grid-title mb-2">
+              <a href="${detailUrl}" title="${escapeHTML(title)}">${escapeHTML(title)}</a>
+            </h5>
+            <div class="fl-post-grid-content mt-2">
+              <a href="${detailUrl}" class="fl-post-grid-more" title="${escapeHTML(title)}">Learn More &rarr;</a>
+            </div>
+          </div>
+        </div>
+      `;
 
-      // Card
-      const card = document.createElement('div');
-      card.className = 'blog-card';
-
-      // Image
-      const img = document.createElement('img');
-      img.src = image;
-      img.alt = title;
-      img.loading = 'lazy';
-      img.onerror = function () { this.src = CONFIG.fallbackImage; };
-
-      // Meta container
-      const meta = document.createElement('div');
-      meta.className = 'blog-meta';
-
-      // d-flex row for author + date
-      const flexRow = document.createElement('div');
-      flexRow.className = 'd-flex align-items-center gap-3 mb-1';
-
-      const authorSpan = document.createElement('span');
-      authorSpan.className = 'tag';
-      authorSpan.innerHTML =
-        '<svg width="15px" height="15px" viewBox="0 0 24 24" fill="none">' +
-        '<path d="M5 21C5 17.134 8.13401 14 12 14C15.866 14 19 17.134 19 21' +
-        'M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086' +
-        ' 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#6b7280" stroke-width="2"/>' +
-        '</svg> By sysarcinfomatix';
-
-      const dateSpan = document.createElement('span');
-      dateSpan.className = 'date';
-      const calIcon = document.createElement('i');
-      calIcon.className = 'bi bi-calendar3';
-      dateSpan.appendChild(calIcon);
-      dateSpan.append(' ' + date);
-
-      flexRow.appendChild(authorSpan);
-      flexRow.appendChild(dateSpan);
-
-      const h6 = document.createElement('h6');
-      h6.textContent = title;
-
-      const learnMore = document.createElement('a');
-      learnMore.href = detailUrl;
-      learnMore.textContent = 'Learn More →';
-
-      meta.appendChild(flexRow);
-      meta.appendChild(h6);
-      meta.appendChild(learnMore);
-
-      card.appendChild(img);
-      card.appendChild(meta);
-      outerLink.appendChild(card);
-      col.appendChild(outerLink);
       fragment.appendChild(col);
     });
 
@@ -226,12 +214,30 @@
     row.appendChild(fragment);
   }
 
-  // ─── Renderer: Blog listing page ─────────────────────────────────────────
+  // --- 2. Blog Listing Page (blog.html) ---
   function renderBlogListing(posts) {
     const grid = document.getElementById('blog-posts-grid');
     if (!grid) return;
 
-    allPosts = posts;
+    // Optional tag filtering
+    const tagFilter = getQueryParam('tag');
+    if (tagFilter) {
+      allPosts = posts.filter((p) => {
+        const contentStr = (p.content && typeof p.content === 'object' ? p.content.rendered : p.content) || '';
+        const titleStr = getTitle(p);
+        const catStr = getCategoryLabel(p);
+        const search = tagFilter.toLowerCase().replace(/-/g, ' ');
+        return (
+          titleStr.toLowerCase().includes(search) ||
+          catStr.toLowerCase().includes(search) ||
+          contentStr.toLowerCase().includes(search)
+        );
+      });
+      if (allPosts.length === 0) allPosts = posts;
+    } else {
+      allPosts = posts;
+    }
+
     currentPage = 0;
     renderListingPage();
     renderPagination();
@@ -246,8 +252,6 @@
 
     const fragment = document.createDocumentFragment();
 
-    const fragment = document.createDocumentFragment();
-
     slice.forEach((post) => {
       const slug = getSlug(post);
       const title = getTitle(post);
@@ -256,56 +260,27 @@
       const detailUrl = `blog-detail.html?slug=${encodeURIComponent(slug)}`;
 
       const li = document.createElement('li');
+      li.className = 'fl-post-grid-post';
 
-      const anchor = document.createElement('a');
-      anchor.href = detailUrl;
+      li.innerHTML = `
+        <a href="${detailUrl}">
+          <div class="blog_section_image fl-post-grid-image">
+            <img src="${image}" alt="${escapeHTML(title)}" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;" onerror="this.src='${CONFIG.fallbackImage}'">
+            <span class="fl-post-grid-author">
+              <svg width="15px" height="15px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#6b7280"><g stroke-width="0"></g><g stroke-linecap="round" stroke-linejoin="round"></g><g><path d="M5 21C5 17.134 8.13401 14 12 14C15.866 14 19 17.134 19 21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>
+              By sysarcinfomatix
+            </span>
+          </div>
+          <div class="blog_section_content fl-post-grid-text">
+            <div class="blog_section_content_date fl-post-grid-date">
+              <span></span>
+              ${date}
+            </div>
+            <h3 class="fl-post-grid-title">${escapeHTML(title)}</h3>
+          </div>
+        </a>
+      `;
 
-      // Image section
-      const imgWrapper = document.createElement('div');
-      imgWrapper.className = 'blog_section_image';
-
-      const img = document.createElement('img');
-      img.src = image;
-      img.alt = title;
-      img.loading = 'lazy';
-      img.onerror = function () { this.src = CONFIG.fallbackImage; };
-
-      const authorSpan = document.createElement('span');
-      authorSpan.innerHTML =
-        '<svg width="15px" height="15px" viewBox="0 0 24 24" fill="none"' +
-        ' xmlns="http://www.w3.org/2000/svg" stroke="#6b7280">' +
-        '<g id="SVGRepo_bgCarrier" stroke-width="0"></g>' +
-        '<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>' +
-        '<g id="SVGRepo_iconCarrier">' +
-        '<path d="M5 21C5 17.134 8.13401 14 12 14C15.866 14 19 17.134 19 21' +
-        'M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086' +
-        ' 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z"' +
-        ' stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-        '</path></g></svg> By sysarcinfomatix';
-
-      imgWrapper.appendChild(img);
-      imgWrapper.appendChild(authorSpan);
-
-      // Content section
-      const contentDiv = document.createElement('div');
-      contentDiv.className = 'blog_section_content';
-
-      const dateDiv = document.createElement('div');
-      dateDiv.className = 'blog_section_content_date';
-
-      const dateIconSpan = document.createElement('span');
-      dateDiv.appendChild(dateIconSpan);
-      dateDiv.append(date);
-
-      const h3 = document.createElement('h3');
-      h3.textContent = title;
-
-      contentDiv.appendChild(dateDiv);
-      contentDiv.appendChild(h3);
-
-      anchor.appendChild(imgWrapper);
-      anchor.appendChild(contentDiv);
-      li.appendChild(anchor);
       fragment.appendChild(li);
     });
 
@@ -318,55 +293,48 @@
     if (!paginationContainer) return;
 
     const totalPages = Math.ceil(allPosts.length / CONFIG.postsPerPage);
+    if (totalPages <= 1) {
+      paginationContainer.innerHTML = '';
+      return;
+    }
 
-    const nav = document.createElement('nav');
-    nav.className = 'blog-pagination-nav';
+    paginationContainer.innerHTML = `
+      <div class="fl-post-navigation my-4">
+        <nav class="fl-archive-nav blog-pagination-nav clearfix" role="navigation">
+          <div class="fl-archive-nav-prev">
+            <button type="button" class="btn-newer-posts" style="${currentPage === 0 ? 'display:none;' : ''}">&laquo; Newer Posts</button>
+          </div>
+          <div class="fl-archive-nav-next">
+            <button type="button" class="btn-older-posts" style="${currentPage >= totalPages - 1 ? 'display:none;' : ''}">Older Posts &raquo;</button>
+          </div>
+        </nav>
+      </div>
+    `;
 
-    const newerBtn = document.createElement('button');
-    newerBtn.className = 'btn-newer-posts';
-    newerBtn.textContent = '« Newer Posts';
+    const newerBtn = paginationContainer.querySelector('.btn-newer-posts');
+    const olderBtn = paginationContainer.querySelector('.btn-older-posts');
 
-    const olderBtn = document.createElement('button');
-    olderBtn.className = 'btn-older-posts';
-    olderBtn.textContent = 'Older Posts »';
+    if (newerBtn) {
+      newerBtn.addEventListener('click', function () {
+        if (currentPage > 0) {
+          currentPage--;
+          renderListingPage();
+          renderPagination();
+          scrollToGrid();
+        }
+      });
+    }
 
-    // Newer = previous page (lower index = more recent)
-    newerBtn.addEventListener('click', function () {
-      if (currentPage > 0) {
-        currentPage--;
-        renderListingPage();
-        updatePaginationVisibility(nav, totalPages);
-        scrollToGrid();
-      }
-    });
-
-    // Older = next page (higher index = older posts)
-    olderBtn.addEventListener('click', function () {
-      if (currentPage < totalPages - 1) {
-        currentPage++;
-        renderListingPage();
-        updatePaginationVisibility(nav, totalPages);
-        scrollToGrid();
-      }
-    });
-
-    nav.appendChild(newerBtn);
-    nav.appendChild(olderBtn);
-    paginationContainer.innerHTML = '';
-    paginationContainer.appendChild(nav);
-
-    updatePaginationVisibility(nav, totalPages);
-  }
-
-  function updatePaginationVisibility(nav, totalPages) {
-    const newerBtn = nav.querySelector('.btn-newer-posts');
-    const olderBtn = nav.querySelector('.btn-older-posts');
-    if (!newerBtn || !olderBtn) return;
-
-    // Hide "Newer Posts" on first page
-    newerBtn.style.display = currentPage === 0 ? 'none' : '';
-    // Hide "Older Posts" on last page
-    olderBtn.style.display = currentPage >= totalPages - 1 ? 'none' : '';
+    if (olderBtn) {
+      olderBtn.addEventListener('click', function () {
+        if (currentPage < totalPages - 1) {
+          currentPage++;
+          renderListingPage();
+          renderPagination();
+          scrollToGrid();
+        }
+      });
+    }
   }
 
   function scrollToGrid() {
@@ -376,146 +344,61 @@
     }
   }
 
-  // ─── Renderer: Tag cloud ──────────────────────────────────────────────────
-  function renderTagCloud(data, extraTarget) {
-    const tags = (data && data.tags) ? data.tags : [];
+  // --- 3. Tag Cloud Renderer (Sidebars) ---
+  function renderTagCloud(data) {
+    const tags = data && data.tags && data.tags.length > 0 ? data.tags : [
+      { name: 'Banking', slug: 'banking' },
+      { name: 'API', slug: 'api' },
+      { name: 'AI', slug: 'ai' },
+      { name: 'BFSI', slug: 'bfsi' },
+      { name: 'Gold Loan', slug: 'gold-loan' },
+      { name: 'Lending', slug: 'lending' },
+      { name: 'Fintech', slug: 'fintech' },
+      { name: 'Compliance', slug: 'compliance' },
+      { name: 'Digital', slug: 'digital' }
+    ];
 
-    function buildTagCloudHTML(tags) {
-      const wrapper = document.createElement('div');
-
-      const tagCloud = document.createElement('div');
-      tagCloud.className = 'tagcloud mb-4';
-
-      const h4Tags = document.createElement('h4');
-      h4Tags.textContent = 'Tags';
-      tagCloud.appendChild(h4Tags);
-
-      const ul = document.createElement('ul');
-      tags.forEach(function (tag) {
-        const name = tag.name || tag;
-        const slug = tag.slug || (typeof tag === 'string' ? tag.toLowerCase().replace(/\s+/g, '-') : '');
-        const li = document.createElement('li');
+    const tagCloudContainers = document.querySelectorAll('[data-role="tag-cloud"]');
+    tagCloudContainers.forEach((container) => {
+      container.innerHTML = '';
+      tags.forEach((tag) => {
         const a = document.createElement('a');
-        a.href = `blog.html?tag=${encodeURIComponent(slug)}`;
-        a.textContent = name;
-        li.appendChild(a);
-        ul.appendChild(li);
+        a.href = `blog.html?tag=${encodeURIComponent(tag.slug || tag.name.toLowerCase().replace(/\\s+/g, '-'))}`;
+        a.className = 'tag-cloud-link';
+        a.textContent = tag.name;
+        container.appendChild(a);
       });
-      tagCloud.appendChild(ul);
-      wrapper.appendChild(tagCloud);
-
-      // Subscribe form
-      const subscribeDiv = document.createElement('div');
-      subscribeDiv.className = 'post_subscribe';
-
-      const h4Sub = document.createElement('h4');
-      h4Sub.textContent = 'Subscribe to our Blog';
-
-      const pSub = document.createElement('p');
-      pSub.textContent =
-        'Subscribe to our mailing list and get interesting stuff and updates to your email inbox.';
-
-      const form = document.createElement('form');
-      form.onsubmit = function () { return false; };
-
-      // Name field
-      const nameGroup = document.createElement('div');
-      nameGroup.className = 'form-group';
-      const nameInput = document.createElement('input');
-      nameInput.type = 'text';
-      nameInput.className = 'form-control';
-      nameInput.placeholder = 'Enter your name here';
-      nameGroup.appendChild(nameInput);
-
-      // Email field
-      const emailGroup = document.createElement('div');
-      emailGroup.className = 'form-group';
-      const emailInput = document.createElement('input');
-      emailInput.type = 'email';
-      emailInput.className = 'form-control';
-      emailInput.placeholder = 'Enter your email here';
-      emailGroup.appendChild(emailInput);
-
-      // GDPR checkbox
-      const gdprGroup = document.createElement('div');
-      gdprGroup.className = 'form-group';
-      const checkFlex = document.createElement('div');
-      checkFlex.className = 'form-check-flex';
-      const checkbox = document.createElement('input');
-      checkbox.type = 'checkbox';
-      checkbox.id = 'gdpr-consent';
-      const label = document.createElement('label');
-      label.htmlFor = 'gdpr-consent';
-      label.textContent = 'I consent to my submitted data being collected via this form*';
-      checkFlex.appendChild(checkbox);
-      checkFlex.appendChild(label);
-      gdprGroup.appendChild(checkFlex);
-
-      // Submit button
-      const btnGroup = document.createElement('div');
-      const submitBtn = document.createElement('button');
-      submitBtn.className = 'btn btn-primary btn-post_subscribe';
-      submitBtn.type = 'submit';
-      submitBtn.textContent = 'Sign Up';
-      btnGroup.appendChild(submitBtn);
-
-      // Privacy note
-      const privacyNote = document.createElement('p');
-      privacyNote.className = 'mt-2';
-      privacyNote.style.fontSize = '0.75rem';
-      privacyNote.style.color = '#888';
-      privacyNote.textContent = 'We respect your privacy and take protecting it seriously.';
-
-      form.appendChild(nameGroup);
-      form.appendChild(emailGroup);
-      form.appendChild(gdprGroup);
-      form.appendChild(btnGroup);
-      form.appendChild(privacyNote);
-
-      subscribeDiv.appendChild(h4Sub);
-      subscribeDiv.appendChild(pSub);
-      subscribeDiv.appendChild(form);
-      wrapper.appendChild(subscribeDiv);
-
-      return wrapper;
-    }
-
-    // Render into [data-role="tag-cloud"] elements
-    const tagCloudEls = document.querySelectorAll('[data-role="tag-cloud"]');
-    tagCloudEls.forEach(function (el) {
-      el.innerHTML = '';
-      el.appendChild(buildTagCloudHTML(tags));
     });
-
-    // Also render into an extra target (e.g. #blog-detail-sidebar)
-    if (extraTarget) {
-      const target = typeof extraTarget === 'string'
-        ? document.getElementById(extraTarget.replace(/^#/, ''))
-        : extraTarget;
-      if (target) {
-        target.innerHTML = '';
-        target.appendChild(buildTagCloudHTML(tags));
-      }
-    }
   }
 
-  // ─── Renderer: Blog detail page ───────────────────────────────────────────
+  // --- 4. Single Post Article Reader (blog-detail.html) ---
   function renderBlogDetail(posts, data) {
     const container = document.getElementById('blog-detail-content');
     if (!container) return;
 
-    // Slug is only used as a lookup key — never injected as HTML
     const rawSlug = getQueryParam('slug');
     if (!rawSlug) {
-      container.textContent = 'No post specified.';
+      container.innerHTML = `
+        <div class="text-center py-5">
+          <h3>No article specified</h3>
+          <p class="text-muted">Please select an article from our blog.</p>
+          <a href="blog.html" class="btn btn-primary mt-2">View All Posts</a>
+        </div>
+      `;
       return;
     }
 
-    // Look up post by slug (safe key comparison only)
-    const post = posts.find(function (p) { return getSlug(p) === rawSlug; });
+    // Lookup post strictly by slug (XSS safe)
+    const post = posts.find((p) => getSlug(p) === rawSlug);
 
     if (!post) {
-      container.textContent = 'Post not found.';
+      container.innerHTML = `
+        <div class="text-center py-5">
+          <h3>Article Not Found</h3>
+          <p class="text-muted">The requested article could not be located.</p>
+          <a href="blog.html" class="btn btn-primary mt-2">View All Posts</a>
+        </div>
+      `;
       return;
     }
 
@@ -523,82 +406,89 @@
     const image = getFeaturedImage(post);
     const date = formatDate(post.date);
     const category = getCategoryLabel(post);
-    // Content from trusted WordPress source — rendered as HTML
     const contentHTML = getContent(post);
 
-    // Update page title
-    document.title = title + ' | SysArc Infomatix';
+    // Update document title and breadcrumb
+    document.title = `${title} | SysArc Infomatix`;
+    const bc = document.getElementById('breadcrumb-title');
+    if (bc) {
+      bc.textContent = title.length > 55 ? title.substring(0, 52) + '...' : title;
+    }
 
-    // ── Hero row ──
-    const heroRow = document.createElement('div');
-    heroRow.className = 'blog-detail-hero row align-items-center mb-5';
+    container.innerHTML = `
+      <!-- Hero Split Header (2 cols) -->
+      <div class="row align-items-center mb-5 blog-detail-hero">
+        <div class="col-lg-7 col-md-12">
+          <header class="fl-post-header">
+            <div class="blog-detail-meta mb-2">
+              <span class="author font-weight-bold">By sysarcinfomatix</span>
+              <span class="mx-2 text-muted">&mdash;</span>
+              <span class="date">${date}</span>
+            </div>
+            <h1 class="fl-post-title blog-detail-title mb-3">${escapeHTML(title)}</h1>
+            <span class="blog-detail-category badge">${escapeHTML(category)}</span>
+          </header>
+        </div>
+        <div class="col-lg-5 col-md-12 mt-4 mt-lg-0">
+          <div class="fl-post-image text-center">
+            <img src="${image}" class="blog-detail-featured-img img-fluid" alt="${escapeHTML(title)}" onerror="this.src='${CONFIG.fallbackImage}'">
+          </div>
+        </div>
+      </div>
 
-    const heroTextCol = document.createElement('div');
-    heroTextCol.className = 'col-md-7';
+      <!-- Article Reader (8 cols) + Sticky Sidebar (4 cols) -->
+      <div class="row">
+        <!-- 8-column Reader -->
+        <div class="col-lg-8 col-md-12">
+          <article class="blog-detail-body fl-post-content fl-post-content-beside clearfix">
+            ${contentHTML}
+          </article>
+        </div>
 
-    const metaDiv = document.createElement('div');
-    metaDiv.className = 'blog-detail-meta mb-2';
-    metaDiv.innerHTML = 'By sysarcinfomatix &mdash; ' + date;
+        <!-- 4-column Sidebar -->
+        <div class="col-lg-4 col-md-12 mt-5 mt-lg-0">
+          <div class="blog-detail-sidebar fl-sidebar fl-sidebar-right">
+            <!-- Widget 1: Tag Cloud -->
+            <aside id="tag_cloud-2" class="fl-widget widget_tag_cloud mb-4">
+              <h4 class="fl-widget-title">Tags</h4>
+              <div class="tagcloud" data-role="tag-cloud"></div>
+            </aside>
 
-    const h1 = document.createElement('h1');
-    h1.className = 'blog-detail-title';
-    h1.textContent = title;
+            <!-- Widget 2: Subscribe -->
+            <aside id="wp_subscribe-3" class="fl-widget wp_subscribe">
+              <div id="wp-subscribe" class="wp-subscribe-wrap wp-subscribe wp-subscribe-1 post_subscribe">
+                <h4 class="title">Subscribe to our Blog</h4>
+                <p class="text">Subscribe to our mailing list and get interesting stuff and updates to your email inbox.</p>
+                <form onsubmit="return false;" class="wp-subscribe-form" id="wp-subscribe-form-detail">
+                  <div class="form-group mb-2">
+                    <input class="form-control regular-text name-field" type="text" name="name" placeholder="Enter your name here" required>
+                  </div>
+                  <div class="form-group mb-2">
+                    <input class="form-control regular-text email-field" type="email" name="email" placeholder="Enter your email here" required>
+                  </div>
+                  <div class="form-group mb-2">
+                    <div class="form-check-flex d-flex align-items-center gap-2">
+                      <input type="checkbox" id="gdpr-detail" required>
+                      <label for="gdpr-detail" style="font-size:0.75rem;margin:0;">I consent to my submitted data being collected via this form*</label>
+                    </div>
+                  </div>
+                  <div>
+                    <button class="btn btn-primary btn-post_subscribe" type="submit">Sign Up</button>
+                  </div>
+                  <p style="font-size:0.75rem;color:#888;margin-top:8px;">We respect your privacy and take protecting it seriously.</p>
+                </form>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    `;
 
-    const categoryBadge = document.createElement('span');
-    categoryBadge.className = 'blog-detail-category badge';
-    categoryBadge.textContent = category;
-
-    heroTextCol.appendChild(metaDiv);
-    heroTextCol.appendChild(h1);
-    heroTextCol.appendChild(categoryBadge);
-
-    const heroImgCol = document.createElement('div');
-    heroImgCol.className = 'col-md-5';
-
-    const featuredImg = document.createElement('img');
-    featuredImg.src = image;
-    featuredImg.className = 'blog-detail-featured-img';
-    featuredImg.alt = title;
-    featuredImg.onerror = function () { this.src = CONFIG.fallbackImage; };
-
-    heroImgCol.appendChild(featuredImg);
-    heroRow.appendChild(heroTextCol);
-    heroRow.appendChild(heroImgCol);
-
-    // ── Content row ──
-    const contentRow = document.createElement('div');
-    contentRow.className = 'row';
-
-    const bodyCol = document.createElement('div');
-    bodyCol.className = 'col-lg-8 col-md-12';
-
-    const bodyDiv = document.createElement('div');
-    bodyDiv.className = 'blog-detail-body fl-post-content-beside';
-    // Content is from trusted WP source — safe to set as innerHTML
-    bodyDiv.innerHTML = contentHTML;
-
-    bodyCol.appendChild(bodyDiv);
-
-    const sidebarCol = document.createElement('div');
-    sidebarCol.className = 'col-lg-4 col-md-12';
-
-    const sidebarDiv = document.createElement('div');
-    sidebarDiv.className = 'blog-detail-sidebar';
-    sidebarDiv.id = 'blog-detail-sidebar';
-
-    sidebarCol.appendChild(sidebarDiv);
-    contentRow.appendChild(bodyCol);
-    contentRow.appendChild(sidebarCol);
-
-    container.innerHTML = '';
-    container.appendChild(heroRow);
-    container.appendChild(contentRow);
-
-    // Render tag cloud into sidebar
-    renderTagCloud(data, 'blog-detail-sidebar');
+    // Populate sidebar tag cloud
+    renderTagCloud(data);
   }
 
-  // ─── Bootstrap: auto-detect page and initialize ───────────────────────────
+  // --- Bootstrap: Auto-detect page on DOMContentLoaded ---
   document.addEventListener('DOMContentLoaded', async function () {
     let data = { posts: [], tags: [] };
 
@@ -612,12 +502,14 @@
 
     if (document.getElementById('blog-cards-container')) {
       renderHomeBlogCards(posts, CONFIG.homePostCount);
-      // Also render tag cloud into any [data-role="tag-cloud"] on homepage
-      renderTagCloud(data);
-    } else if (document.getElementById('blog-posts-grid')) {
+    }
+
+    if (document.getElementById('blog-posts-grid')) {
       renderBlogListing(posts);
       renderTagCloud(data);
-    } else if (document.getElementById('blog-detail-content')) {
+    }
+
+    if (document.getElementById('blog-detail-content')) {
       renderBlogDetail(posts, data);
     }
   });
