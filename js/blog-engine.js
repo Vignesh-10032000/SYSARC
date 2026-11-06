@@ -20,7 +20,7 @@
     localDataPath: 'data/blog-posts.json?v=20261106_all49',
     wpApiUrl:
       'https://sysarcinfomatix.com/wp-json/wp/v2/posts?_embed&per_page=100&orderby=date&order=desc',
-    storageKey: 'sysarc_blog_cache_v4',
+    storageKey: 'sysarc_blog_cache_v5',
     fallbackImage: 'images/blog_section_img1.jpg',
     postsPerPage: 10,
     homePostCount: 3,
@@ -504,20 +504,25 @@
     const hasPrev = currentPage > 0;
     const hasNext = currentPage < totalPages - 1;
 
+    const prevPageNum = currentPage;
+    const nextPageNum = currentPage + 2;
+    const prevUrl = prevPageNum <= 1 ? 'blog.html' : `blog.html?page=${prevPageNum}`;
+    const nextUrl = `blog.html?page=${nextPageNum}`;
+
     paginationContainer.innerHTML = `
       <div class="fl-post-navigation" data-aos="fade-up">
         <nav class="fl-archive-nav clearfix" role="navigation">
           <div class="fl-archive-nav-prev">
             ${
               hasPrev
-                ? `<button type="button" class="btn-archive-prev" aria-label="Newer Posts">&larr; Newer Posts</button>`
+                ? `<a href="${prevUrl}" class="btn-archive-prev" role="button" aria-label="Newer Posts">&laquo; Newer Posts</a>`
                 : ''
             }
           </div>
           <div class="fl-archive-nav-next">
             ${
               hasNext
-                ? `<button type="button" class="btn-archive-next" aria-label="Older Posts">Older Posts &rarr;</button>`
+                ? `<a href="${nextUrl}" class="btn-archive-next" role="button" aria-label="Older Posts">Older Posts &raquo;</a>`
                 : ''
             }
           </div>
@@ -529,7 +534,8 @@
     const olderBtn = paginationContainer.querySelector('.btn-archive-next');
 
     if (newerBtn) {
-      newerBtn.addEventListener('click', function () {
+      newerBtn.addEventListener('click', function (e) {
+        e.preventDefault();
         if (currentPage > 0) {
           currentPage--;
           updateUrlAndPage();
@@ -538,7 +544,8 @@
     }
 
     if (olderBtn) {
-      olderBtn.addEventListener('click', function () {
+      olderBtn.addEventListener('click', function (e) {
+        e.preventDefault();
         if (currentPage < totalPages - 1) {
           currentPage++;
           updateUrlAndPage();
@@ -680,15 +687,9 @@
 
         <!-- 4-column Sidebar -->
         <div class="col-lg-4 col-md-12 mt-5 mt-lg-0">
-          <div class="blog-detail-sidebar fl-sidebar fl-sidebar-right">
-            <!-- Widget 1: Tag Cloud -->
-            <aside id="tag_cloud-2" class="fl-widget widget_tag_cloud mb-4">
-              <h4 class="fl-widget-title">Tags</h4>
-              <div class="tagcloud" data-role="tag-cloud"></div>
-            </aside>
-
-            <!-- Widget 2: Subscribe -->
-            <aside id="wp_subscribe-3" class="fl-widget wp_subscribe">
+          <div class="blog-detail-sidebar fl-sidebar fl-sidebar-right fl-sidebar-display-desktop">
+            <!-- Widget 1: Subscribe (order -1 matching live site) -->
+            <aside id="wp_subscribe-3" class="fl-widget wp_subscribe mb-4">
               <div id="wp-subscribe" class="wp-subscribe-wrap wp-subscribe wp-subscribe-1 post_subscribe">
                 <h4 class="title">Subscribe to our Blog</h4>
                 <p class="text">Subscribe to our mailing list and get interesting stuff and updates to your email inbox.</p>
@@ -711,6 +712,12 @@
                   <p style="font-size:0.75rem;color:#888;margin-top:8px;">We respect your privacy and take protecting it seriously.</p>
                 </form>
               </div>
+            </aside>
+
+            <!-- Widget 2: Tag Cloud -->
+            <aside id="tag_cloud-2" class="fl-widget widget_tag_cloud mb-4">
+              <h4 class="fl-widget-title">Tags</h4>
+              <div class="tagcloud" data-role="tag-cloud"></div>
             </aside>
           </div>
         </div>

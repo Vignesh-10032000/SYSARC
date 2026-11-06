@@ -7221,40 +7221,129 @@ width: 100%;
   color: var(--Raspberry, #5e1d46);
 }
 
-/* Pagination container and buttons */
+/* ============================================================
+   OFFICIAL BLOG ARCHIVE PAGINATION (1:1 with sysarcinfomatix.com)
+   ============================================================ */
 .fl-archive-nav {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 20px !important;
-  padding: 35px 0 20px 0 !important;
+  gap: 35px !important;
+  padding: 30px 0 !important;
   width: 100% !important;
+  clear: both !important;
 }
+.fl-archive-nav .fl-archive-nav-prev,
+.fl-archive-nav .fl-archive-nav-next {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.fl-archive-nav a,
+.fl-archive-nav button,
 .fl-archive-nav .fl-archive-nav-next a,
 .fl-archive-nav .fl-archive-nav-prev a,
 .fl-archive-nav .fl-archive-nav-next button,
-.fl-archive-nav .fl-archive-nav-prev button {
-  padding: 8px 32px !important;
-  border: 1px solid #06416b !important;
+.fl-archive-nav .fl-archive-nav-prev button,
+.fl-archive-nav .btn-archive-prev,
+.fl-archive-nav .btn-archive-next {
+  padding: 6px 27px 6px 50px !important;
+  border: 1px solid rgb(6, 65, 107) !important;
   border-radius: 43px !important;
-  color: #06416b !important;
-  background: transparent !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
+  color: rgb(6, 65, 107) !important;
+  background-color: transparent !important;
+  position: relative !important;
+  font-size: 15px !important;
+  min-height: 42px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
   text-decoration: none !important;
-  transition: all .25s ease !important;
-  min-height: 42px !important;
+  font-weight: 500 !important;
+  transition: all 0.25s ease !important;
+  outline: none !important;
+  box-shadow: none !important;
+  line-height: 1.5 !important;
 }
+.fl-archive-nav .fl-archive-nav-next a,
+.fl-archive-nav .fl-archive-nav-next button,
+.fl-archive-nav .btn-archive-next {
+  padding: 6px 50px 6px 27px !important;
+}
+.fl-archive-nav a:hover,
+.fl-archive-nav button:hover,
 .fl-archive-nav .fl-archive-nav-next a:hover,
 .fl-archive-nav .fl-archive-nav-prev a:hover,
 .fl-archive-nav .fl-archive-nav-next button:hover,
-.fl-archive-nav .fl-archive-nav-prev button:hover {
-  background: #06416b !important;
+.fl-archive-nav .fl-archive-nav-prev button:hover,
+.fl-archive-nav .btn-archive-prev:hover,
+.fl-archive-nav .btn-archive-next:hover {
+  background-color: rgb(6, 65, 107) !important;
   color: #fff !important;
   transform: translateY(-2px) !important;
   box-shadow: 0 4px 12px rgba(6, 65, 107, 0.2) !important;
+}
+
+/* ============================================================
+   OFFICIAL BLOG SIDEBAR & TAG CLOUD (1:1 with sysarcinfomatix.com)
+   ============================================================ */
+.fl-sidebar-display-desktop,
+.fl-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 25px !important;
+}
+.fl-sidebar .wp_subscribe,
+.fl-sidebar-display-desktop .wp_subscribe {
+  order: -1 !important;
+  margin-bottom: 20px !important;
+}
+.widget_tag_cloud h4.fl-widget-title,
+.widget_tag_cloud .fl-widget-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #0E456E !important;
+  margin-bottom: 15px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 2px solid #0E456E !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+.tagcloud,
+.widget_tag_cloud .tagcloud,
+[data-role="tag-cloud"] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-top: 10px !important;
+  padding: 0 !important;
+}
+.widget_tag_cloud .tagcloud .tag-cloud-link,
+.widget_tag_cloud .tagcloud a,
+.tagcloud .tag-cloud-link,
+.tagcloud a,
+[data-role="tag-cloud"] a {
+  border: 1px solid rgb(6, 65, 107) !important;
+  padding: 3px 14px 4px !important;
+  color: rgb(6, 65, 107) !important;
+  border-radius: 46px !important;
+  transition: all 0.25s ease !important;
+  line-height: 18px !important;
+  margin: 2px !important;
+  font-size: 13px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  background: transparent !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  font-weight: 500 !important;
+}
+.widget_tag_cloud .tagcloud .tag-cloud-link:hover,
+.widget_tag_cloud .tagcloud a:hover,
+.tagcloud .tag-cloud-link:hover,
+.tagcloud a:hover,
+[data-role="tag-cloud"] a:hover {
+  background-color: rgb(6, 65, 107) !important;
+  color: #fff !important;
+  transform: translateY(-1px) !important;
 }

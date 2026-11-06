@@ -8,7 +8,7 @@
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
 
   <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
-  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <link rel="stylesheet" type="text/css" href="css/style.css?v=20261106_v5">
   <link rel="stylesheet" type="text/css" href="css/header_menu.css">
   <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -54,6 +54,215 @@
     .blog-back-link:hover { color: #5e1d46; }
     .blog-back-link svg { flex-shrink: 0; }
   </style>
+
+<!-- Critical 1:1 Parity Styles for Blog, Pagination & Tags (Zero FOUC) -->
+<style id="sysarc-blog-critical-styles">
+/* Official 1:1 Post Card */
+.post-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 30px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+@media (max-width: 768px) {
+  .post-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+}
+.post-card {
+  border: 1px solid #dadada !important;
+  background-color: #fff !important;
+  padding: 0 !important;
+  position: relative !important;
+  box-shadow: 0 0 9px rgba(0,0,0,.1) !important;
+  transition: all .3s ease !important;
+  overflow: hidden !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.post-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12) !important;
+}
+.post-card .post-thumbnail {
+  height: 233px !important;
+  width: 100% !important;
+  display: block !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+.post-card .post-thumbnail img {
+  width: 100% !important;
+  height: 233px !important;
+  object-fit: cover !important;
+  border-radius: 10px 10px 0 0 !important;
+  display: block !important;
+  transition: transform 0.4s ease !important;
+}
+.post-card:hover .post-thumbnail img {
+  transform: scale(1.03) !important;
+}
+.post-card .post-meta {
+  padding: 15px 15px 5px 15px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 15px !important;
+  position: relative !important;
+}
+.post-card .post-meta .author {
+  position: absolute !important;
+  top: -24px !important;
+  left: 15px !important;
+  background: #fff !important;
+  color: #1B1E2A !important;
+  padding: 5px 12px !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1) !important;
+  border: 1px solid #eee !important;
+  z-index: 2 !important;
+}
+.post-card .post-meta .date {
+  font-size: 0.85rem !important;
+  color: #777 !important;
+  font-weight: 500 !important;
+  margin-top: 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+.post-card .post-title {
+  padding: 0 15px !important;
+  margin-bottom: 20px !important;
+  font-size: 1.1rem !important;
+  margin-top: 8px !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+.post-card .post-title a {
+  color: #3b4a5c !important;
+  text-decoration: none !important;
+  transition: color 0.2s !important;
+}
+.post-card .post-title a:hover {
+  color: #5e1d46 !important;
+}
+
+/* Official 1:1 Archive Navigation Pills */
+.fl-archive-nav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 35px !important;
+  padding: 30px 0 !important;
+  width: 100% !important;
+  clear: both !important;
+}
+.fl-archive-nav .fl-archive-nav-prev,
+.fl-archive-nav .fl-archive-nav-next {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.fl-archive-nav a,
+.fl-archive-nav button,
+.fl-archive-nav .btn-archive-prev,
+.fl-archive-nav .btn-archive-next {
+  padding: 6px 27px 6px 50px !important;
+  border: 1px solid rgb(6, 65, 107) !important;
+  border-radius: 43px !important;
+  color: rgb(6, 65, 107) !important;
+  background-color: transparent !important;
+  position: relative !important;
+  font-size: 15px !important;
+  min-height: 42px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+  transition: all 0.25s ease !important;
+  outline: none !important;
+  box-shadow: none !important;
+  line-height: 1.5 !important;
+}
+.fl-archive-nav .btn-archive-next,
+.fl-archive-nav .fl-archive-nav-next a,
+.fl-archive-nav .fl-archive-nav-next button {
+  padding: 6px 50px 6px 27px !important;
+}
+.fl-archive-nav a:hover,
+.fl-archive-nav button:hover,
+.fl-archive-nav .btn-archive-prev:hover,
+.fl-archive-nav .btn-archive-next:hover {
+  background-color: rgb(6, 65, 107) !important;
+  color: #fff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(6, 65, 107, 0.2) !important;
+}
+
+/* Official 1:1 Tag Cloud Pills */
+.widget_tag_cloud h4.fl-widget-title,
+.widget_tag_cloud .fl-widget-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #0E456E !important;
+  margin-bottom: 15px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 2px solid #0E456E !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+.tagcloud,
+.widget_tag_cloud .tagcloud,
+[data-role="tag-cloud"] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+  padding: 0 !important;
+}
+.widget_tag_cloud .tagcloud .tag-cloud-link,
+.widget_tag_cloud .tagcloud a,
+.tagcloud .tag-cloud-link,
+.tagcloud a,
+[data-role="tag-cloud"] a {
+  border: 1px solid rgb(6, 65, 107) !important;
+  padding: 3px 14px 4px !important;
+  color: rgb(6, 65, 107) !important;
+  border-radius: 46px !important;
+  transition: all 0.25s ease !important;
+  line-height: 18px !important;
+  margin: 2px !important;
+  font-size: 13px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  background: transparent !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  font-weight: 500 !important;
+}
+.widget_tag_cloud .tagcloud .tag-cloud-link:hover,
+.widget_tag_cloud .tagcloud a:hover,
+.tagcloud .tag-cloud-link:hover,
+.tagcloud a:hover,
+[data-role="tag-cloud"] a:hover {
+  background-color: rgb(6, 65, 107) !important;
+  color: #fff !important;
+  transform: translateY(-1px) !important;
+}
+</style>
+
 </head>
 <body>
 
