@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog Article | SysArc Infomatix</title>
+  <meta name="description" content="Read the latest insights, updates, and ideas from SysArc Infomatix on digital lending and financial technology.">
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <link rel="stylesheet" type="text/css" href="css/header_menu.css">
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/aos.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/aplicationMenu.js"></script>
+
+  <style>
+    /* Blog detail page breadcrumb bar */
+    .blog-detail-breadcrumb {
+      background: #f4f7fc;
+      padding: 12px 0;
+      border-bottom: 1px solid #e8edf4;
+      font-size: 0.82rem;
+      color: var(--muted, #6b7a99);
+    }
+    .blog-detail-breadcrumb a {
+      color: #0E456E;
+      text-decoration: none;
+    }
+    .blog-detail-breadcrumb a:hover { text-decoration: underline; }
+    .blog-detail-breadcrumb .sep { margin: 0 6px; color: #bbb; }
+
+    /* Page wrapper padding */
+    .blog-detail-page {
+      padding: 48px 0 72px;
+    }
+
+    /* Back to blog link */
+    .blog-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #0E456E;
+      text-decoration: none;
+      margin-bottom: 32px;
+      transition: color 0.2s;
+    }
+    .blog-back-link:hover { color: #5e1d46; }
+    .blog-back-link svg { flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<div class="main">
+
+<header>
+  <nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container-xl d-flex align-items-center justify-content-between">
+
+    <!-- LOGO -->
+    <a class="navbar-brand header_logo" href="index.html">
+      <img src="images/sysarcnewlogo.jpg" alt="sysarcnewlogo">
+    </a>
+
+    <!-- Hamburger -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- MAIN NAV -->
+      <div class="">
+        <nav id="mainNav">
+          <div class="nav-inner">
+            <!-- Desktop nav list (rendered by JS) -->
+            <ul class="nav-list" id="desktopNav"></ul>
+            <!-- Desktop CTA (rendered by JS) -->
+            <div class="nav-cta-wrap" id="desktopCta"></div>
+            <!-- Hamburger (mobile) -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+          <!-- Mobile menu (rendered by JS) -->
+          <div class="mob-menu" id="mobileNav"></div>
+        </nav>
+     
+    </div><!-- /navbar-collapse -->
+  </div>
+</nav>
+</header>
+
+<!-- Breadcrumb -->
+<div class="blog-detail-breadcrumb">
+  <div class="container">
+    <a href="index.html">Home</a>
+    <span class="sep">›</span>
+    <a href="blog.html">Blog</a>
+    <span class="sep">›</span>
+    <span id="breadcrumb-title">Article</span>
+  </div>
+</div>
+
+<!-- ================================================================
+     BLOG DETAIL CONTENT
+================================================================ -->
+<section class="blog-detail-page">
+  <div class="container">
+
+    <!-- Back link -->
+    <a href="blog.html" class="blog-back-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      Back to Blog
+    </a>
+
+    <!-- Article content injected by blog-engine.js -->
+    <div id="blog-detail-content">
+      <!-- Loading state -->
+      <div class="blog-detail-loading">
+        Loading article&hellip;
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer>
+  <div class="footer_top">
+    <div class="container">
+      <div class="footer_top_inner">
+        <div class="footer_top_left">
+          <div class="footer_top_left_text">
+            <div class="footer_top_logo">
+              <img src="images/sysarc_footer_logo.jpg" alt="sysarc_footer_logo">
+            </div>
+            <p>SysArc Infomatix provides smart digital lending solutions that automate processes, digitize workflows, and connect you with modern FinTech services.</p>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#banner_demo1">Get Quote</button>
+          </div>
+          <div class="socialMediaLink">
+            <h5>Connect on social network</h5>
+            <ul class="">
+              <li>
+                <a href="https://www.facebook.com/SysArcInfomatix/"><img src="images/facebook-icon.svg" alt="facebook-icon"></a>
+              </li>
+              <li>
+                <a href="https://twitter.com/Sysarcinfomatix"><img src="images/x-icon.svg" alt="x-icon"></a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/company/sysarc-infomatix"><img src="images/linkedin-icon.svg" alt="linkedin-icon"></a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/sysarcinfomatix/"><img src="images/instagram-icon.svg" alt="instagram-icon"></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer_top_center">
+          <div class="row">
+            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4">
+              <div class="footer_center">
+                <h6>Company</h6>
+                <ul>
+                  <li><a href="company.html">About US</a></li>
+                  <li><a href="management-team.html">Management Team</a></li>
+                  <li><a href="careers.html">Career</a></li>
+                  <li><a href="blog.html">Blog</a></li>
+                  <li><a href="https://sysarcinfomatix.com/case-studies/">Case Studies</a></li>
+                  <li><a href="contact-us.html">Contact Us</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4">
+              <div class="footer_center">
+                <h6>Our Products</h6>
+                <ul>
+                  <li><a href="lendperfect-suite.html">LEND<em>perfect</em> Suite</a></li>
+                  <li><a href="fundperfect.html">FUND<em>perfect</em></a></li>
+                  <li><a href="https://connectperfect.io/">CONNECT<em>perfect</em></a></li>
+                  <li><a href="isoperfect.html">ISO<em>perfect</em></a></li>
+                  <li><a href="safe.html">SAFE</a></li>
+                  <li><a href="papl.html">PAPL</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4">
+              <div class="footer_center">
+                <h6>Solutions</h6>
+                <ul>
+                  <li><a href="lendperfect-loan-origination-software.html">Loan Origination</a></li>
+                  <li><a href="loan-management-system.html">Loan Management</a></li>
+                  <li><a href="safe.html">Locker Management</a></li>
+                  <li><a href="online-solution.html">Online &amp; Mobility Solution</a></li>
+                  <li><a href="fundperfect.html">Merchant Cash Advance</a></li>
+                  <li><a href="https://connectperfect.io">API Bus</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer_top_right">
+          <h6>For Business</h6>
+          <div class="footer_top_right_flex">
+            <div class="footer_top_right_box">
+            <label for="">Phone</label>
+            <ul>
+              <li>
+                <div class="footer_L">
+                  <img src="images/phone-icon-red.svg" alt="phone-icon-red">
+                </div>
+                <div class="footer_R">
+                  <a href="tel:+917200369162">+91-7200369162 </a><span>(Sales)</span>
+                </div>
+              </li>
+              <li>
+                <div class="footer_L">
+                  <img src="images/phone-icon-red.svg" alt="phone-icon-red">
+                </div>
+                <div class="footer_R">
+                  <a href="tel:+918939071313">+91-8939071313</a> <span>(HR)</span>
+                </div>
+              </li>
+            </ul>
+            </div>
+            <div class="footer_top_right_box">
+            <label for="">Email</label>
+            <ul>
+              <li>
+                <div class="footer_L">
+                  <img src="images/phone-icon-red.svg" alt="phone-icon-red">
+                </div>
+                <div class="footer_R">
+                  <a href="mailto:sales@sysarcinfomatix.com">sales@sysarcinfomatix.com</a> <span>(Sales)</span>
+                </div>
+              </li>
+              <li>
+                <div class="footer_L">
+                  <img src="images/phone-icon-red.svg" alt="phone-icon-red">
+                </div>
+                <div class="footer_R">
+                  <a href="mailto:hr@sysarcinfomatix.com">hr@sysarcinfomatix.com</a> <span>(HR)</span>
+                </div>
+              </li>
+            </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer_bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6">
+          <div class="footer_bottom_left">© 2025 SysArc Infomatix. All rights reserved.</div>
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6">
+          <div class="footer_bottom_right">
+            <ul>
+              <li>
+                <a href="customers-partners.html">Customers &amp; Partners</a>
+              </li>
+              <li>
+                <a href="privacy-policy.html">Privacy Policy</a>
+              </li>
+              <li>
+                <a href="terms-and-conditions.html">Terms of Use</a>
+              </li>
+              <li>
+                <a href="responsible-disclosure.html">Responsible disclosure</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /.main -->
+
+
+<!-- Modal Popup (Get Quote) -->
+<div class="modal fade" id="banner_demo1" tabindex="-1" aria-labelledby="sysarcQuoteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 530px; margin: 1.75rem auto;">
+    <div class="modal-content sysarc-quote-modal-content">
+      <button type="button" class="sysarc-quote-close-btn" data-bs-dismiss="modal" aria-label="Close">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 1L11 11M1 11L11 1" stroke="#455364" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="sysarc-quote-header">
+        Fields marked with an <span class="sysarc-req">*</span> are required
+      </div>
+      <form id="quoteModalForm" method="POST" action="mailer.php" novalidate>
+        <input type="hidden" name="form_type" value="quote">
+        <!-- Anti-Spam Honeypot -->
+        <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
+          <input type="text" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="sysarc-quote-grid">
+          <div class="sysarc-quote-field">
+            <label class="sysarc-quote-label" for="quote_first_name">FIRST NAME <span class="sysarc-req">*</span></label>
+            <input type="text" id="quote_first_name" name="first_name" class="sysarc-quote-input" required autocomplete="given-name">
+            <div class="sysarc-invalid-feedback">First name is required.</div>
+          </div>
+          <div class="sysarc-quote-field">
+            <label class="sysarc-quote-label" for="quote_last_name">LAST NAME <span class="sysarc-req">*</span></label>
+            <input type="text" id="quote_last_name" name="last_name" class="sysarc-quote-input" required autocomplete="family-name">
+            <div class="sysarc-invalid-feedback">Last name is required.</div>
+          </div>
+        </div>
+        <div class="sysarc-quote-grid">
+          <div class="sysarc-quote-field">
+            <label class="sysarc-quote-label" for="quote_email">EMAIL ADDRESS <span class="sysarc-req">*</span></label>
+            <input type="email" id="quote_email" name="email" class="sysarc-quote-input" required autocomplete="email">
+            <div class="sysarc-invalid-feedback">Valid email address is required.</div>
+          </div>
+          <div class="sysarc-quote-field">
+            <label class="sysarc-quote-label" for="quote_phone">PHONE NUMBER <span class="sysarc-req">*</span></label>
+            <input type="tel" id="quote_phone" name="phone" class="sysarc-quote-input" required autocomplete="tel">
+            <div class="sysarc-invalid-feedback">Valid phone number is required.</div>
+          </div>
+        </div>
+        <div class="sysarc-quote-field sysarc-full-width">
+          <label class="sysarc-quote-label" for="quote_company">COMPANY NAME <span class="sysarc-req">*</span></label>
+          <input type="text" id="quote_company" name="company" class="sysarc-quote-input" required autocomplete="organization">
+          <div class="sysarc-invalid-feedback">Company name is required.</div>
+        </div>
+        <div class="sysarc-quote-field sysarc-full-width" style="margin-top: 10px;">
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Blog Engine -->
+<script src="js/blog-engine.js"></script>
+
+<!-- Update breadcrumb title from page title once loaded -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // The blog-engine.js sets document.title — we sync the breadcrumb
+    var observer = new MutationObserver(function() {
+      var t = document.title.replace(' | SysArc Infomatix', '');
+      var bc = document.getElementById('breadcrumb-title');
+      if (bc && t && t !== 'Blog Article') {
+        bc.textContent = t.length > 60 ? t.substring(0, 57) + '...' : t;
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.querySelector('title'), { childList: true });
+  });
+</script>
+
+</body>
+</html>
