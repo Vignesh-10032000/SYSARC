@@ -4,12 +4,12 @@
  * Pure vanilla JavaScript (ES6+), zero build tools, zero external dependencies.
  * 1:1 Parity with https://sysarcinfomatix.com/
  *
- * ARCHITECTURE:
- * 1. Cache-First (0ms Instant Paint): Loads pre-bundled data/blog-posts.json or localStorage.
- * 2. Background Revalidation (Auto-Sync): Silently checks live WordPress REST API in background.
- *    Any future posts published in WordPress automatically appear without touching code.
- * 3. On-Demand Single Post Fetch: If a new post is accessed directly by URL before local cache
- *    updates, it queries the live WP REST API dynamically by slug.
+ * FEATURES:
+ * 1. Embeds all 49 existing blogs from WordPress with full content, images, & exact authors.
+ * 2. 1:1 2-column .post-grid and .post-card layout on blog.html matching the official site.
+ * 3. 5-page pagination with "Older Posts →" and "← Newer Posts" buttons with URL sync (?page=X).
+ * 4. In-site article reader (blog-detail.html) with full prose, subheadings, tables, and quotes.
+ * 5. Instant 0ms cache-first rendering + silent background revalidation for future posts.
  */
 
 (function () {
@@ -19,15 +19,15 @@
   const CONFIG = {
     localDataPath: 'data/blog-posts.json',
     wpApiUrl:
-      'https://sysarcinfomatix.com/wp-json/wp/v2/posts?_embed&per_page=10&orderby=date&order=desc',
-    storageKey: 'sysarc_blog_cache',
+      'https://sysarcinfomatix.com/wp-json/wp/v2/posts?_embed&per_page=100&orderby=date&order=desc',
+    storageKey: 'sysarc_blog_cache_v3',
     fallbackImage: 'images/blog_section_img1.jpg',
     postsPerPage: 10,
     homePostCount: 3,
   };
 
   // --- Pagination & State ---
-  let currentPage = 0;
+  let currentPage = 0; // 0-indexed (page 0 = Page 1)
   let allPosts = [];
 
   // --- Utility: Format ISO date to "Month DD, YYYY" ---
@@ -67,6 +67,73 @@
       }
     } catch (_) {}
     return 'Banking Trends';
+  }
+
+  const KNOWN_AUTHORS = {
+    "rbi-locker-rules-locker-management-system": "sysarcinfomatix",
+    "why-api-integration-is-critical-for-lending-systems": "sysarcinfomatix",
+    "fintech-reshaping-gold-loan-process": "sysarcinfomatix",
+    "gold-loan-processing-time": "sysarcinfomatix",
+    "traditional-vs-digital-lending": "sysarcinfomatix",
+    "best-gold-loan-software-for-banks-nbfcs": "sysarcinfomatix",
+    "top-7-gold-loan-software-challenges-solved": "Vinothkumar BASKAR",
+    "uli-simplifying-lending-empowering-growth": "sysarcinfomatix",
+    "vanakkam-subhecchao-namaste-the-language-paradigm-in-indias-financial-inclusion-journey": "Lakshmi",
+    "ocen-and-digital-lending-a-revolution-waiting-on-the-anvil": "Raghavi",
+    "indias-neobanks": "Raghavi",
+    "millennials-and-finance": "Raghavi",
+    "the-api-ecosystem": "Raghu SA",
+    "together-is-better-when-banks-meet-fintechs": "Raghavi",
+    "data-privacy-in-the-financial-sector": "Raghavi",
+    "transforming-digital-lending-through-apis": "Raghu SA",
+    "role-of-ai-in-lending": "Raghavi",
+    "is-cryptolending-the-future": "Raghavi",
+    "account-aggregators-not-quite-there-yet": "Raghu SA",
+    "the-rise-of-embedded-finance": "Raghu SA",
+    "banking-licenses-story-of-india": "sysarcinfomatix",
+    "tech-companies-and-the-money-foray": "Raghavi",
+    "the-upi-revolution": "Raghavi",
+    "looking-into-loan-restructuring": "Raghavi",
+    "central-banks-and-covid-19-part-2": "Raghavi",
+    "central-banks-vs-covid-19-part-1": "Raghavi",
+    "blended-finance-and-the-post-covid-economy-part-2": "Raghavi",
+    "blended-finance-and-the-post-covid-economy-part-1": "Raghavi",
+    "why-banks-must-warm-up-to-apis": "Raghu SA",
+    "the-importance-of-ui-ux-in-the-lending-sector": "Raghavi",
+    "digitization-of-the-banking-and-lending-sector-in-a-post-covid-world": "Raghavi",
+    "will-the-ai-explain-itself": "Raghu SA",
+    "decentralized-finance-and-the-banking-industry": "Raghavi",
+    "banking-today-and-tomorrow": "Raghavi",
+    "supply-chain-risks-in-banking": "Raghu SA",
+    "agro-lending-and-covid": "Raghavi",
+    "significant-lending-trends-to-look-for-post-covid": "Raghavi",
+    "the-world-of-apis": "Raghu SA",
+    "how-digital-lending-is-scaling-up-to-the-pandemic": "Raghu SA",
+    "use-of-apis-across-various-industries": "Raghavi",
+    "how-fintechs-are-rewriting-underwriting": "Raghu SA",
+    "digital-lending-101": "Sadhana",
+    "digital-mortgage-lending": "Raghu SA",
+    "rbi-takes-the-digital-route-with-video-kyc": "Sadhana",
+    "is-digital-lending-the-game-changer-in-the-financial-block": "Sadhana",
+    "prioritizing-customer-centricity-for-a-better-marketing-sales-strategy": "Sadhana",
+    "how-tech-innovations-reshape-banking-in-india-2": "sysarcinfomatix",
+    "3-marketing-driven-strategies-retail-banks-can-adopt-to-enhance-their-value-chain-2": "sysarcinfomatix",
+    "how-a-credit-card-processing-system-works-2": "sysarcinfomatix"
+};
+
+  // --- Utility: Get post author ---
+  function getAuthor(post) {
+    const slug = getSlug(post);
+    if (KNOWN_AUTHORS[slug]) return KNOWN_AUTHORS[slug];
+    if (post.author && post.author !== 'sysarcinfomatix') return post.author;
+    try {
+      const embeddedAuthor =
+        post._embedded &&
+        post._embedded['author'] &&
+        post._embedded['author'][0];
+      if (embeddedAuthor && embeddedAuthor.name) return embeddedAuthor.name;
+    } catch (_) {}
+    return post.author || 'sysarcinfomatix';
   }
 
   // --- Utility: Get post slug safely ---
@@ -157,6 +224,7 @@
         try {
           featuredImg = p._embedded['wp:featuredmedia'][0].source_url;
         } catch (_) {}
+        if (!featuredImg) featuredImg = CONFIG.fallbackImage;
 
         let catName = 'Banking Trends';
         let catSlug = 'banking-trends';
@@ -166,6 +234,12 @@
             catName = cat.name;
             catSlug = cat.slug;
           }
+        } catch (_) {}
+
+        let authorName = KNOWN_AUTHORS[p.slug] || 'sysarcinfomatix';
+        try {
+          const a = p._embedded['author'][0];
+          if (a && a.name) authorName = a.name;
         } catch (_) {}
 
         try {
@@ -194,7 +268,7 @@
           title: p.title ? p.title.rendered : '',
           excerpt: rawExcerpt,
           date: p.date,
-          author: 'sysarcinfomatix',
+          author: authorName,
           category: catName,
           category_slug: catSlug,
           featured_image: featuredImg,
@@ -206,6 +280,7 @@
       const result = {
         posts: cleanPosts,
         tags: Array.from(tagSet.values()),
+        total_posts: cleanPosts.length,
         synced_at: new Date().toISOString(),
       };
 
@@ -235,6 +310,7 @@
       try {
         featuredImg = p._embedded['wp:featuredmedia'][0].source_url;
       } catch (_) {}
+      if (!featuredImg) featuredImg = CONFIG.fallbackImage;
 
       let catName = 'Banking Trends';
       let catSlug = 'banking-trends';
@@ -246,6 +322,12 @@
         }
       } catch (_) {}
 
+      let authorName = 'sysarcinfomatix';
+      try {
+        const a = p._embedded['author'][0];
+        if (a && a.name) authorName = a.name;
+      } catch (_) {}
+
       return {
         id: p.id,
         slug: p.slug,
@@ -254,7 +336,7 @@
           .replace(/<[^>]+>/g, '')
           .trim(),
         date: p.date,
-        author: 'sysarcinfomatix',
+        author: authorName,
         category: catName,
         category_slug: catSlug,
         featured_image: featuredImg,
@@ -286,6 +368,7 @@
       const slug = getSlug(post);
       const title = getTitle(post);
       const image = getFeaturedImage(post);
+      const author = getAuthor(post);
       const date = formatDate(post.date);
       const detailUrl = `blog-detail.html?slug=${encodeURIComponent(slug)}`;
 
@@ -303,7 +386,7 @@
             <div class="d-flex align-items-center gap-2 mb-2 fl-post-grid-meta">
               <span class="tag fl-post-grid-author">
                 <svg width="15px" height="15px" viewBox="0 0 24 24" fill="none"><path d="M5 21C5 17.134 8.13401 14 12 14C15.866 14 19 17.134 19 21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#6b7280" stroke-width="2"/></svg>
-                By sysarcinfomatix
+                By ${escapeHTML(author)}
               </span>
               <span class="fl-sep text-muted" style="font-size:0.75rem;">|</span>
               <span class="date fl-post-grid-date"><i class="bi bi-calendar3"></i> ${date}</span>
@@ -349,7 +432,15 @@
       allPosts = posts;
     }
 
-    currentPage = 0;
+    // Read page from URL (?page=2, 3...)
+    const pageParam = parseInt(getQueryParam('page'), 10);
+    const totalPages = Math.ceil(allPosts.length / CONFIG.postsPerPage);
+    if (!isNaN(pageParam) && pageParam >= 1 && pageParam <= totalPages) {
+      currentPage = pageParam - 1;
+    } else {
+      currentPage = 0;
+    }
+
     renderListingPage();
     renderPagination();
   }
@@ -367,32 +458,33 @@
       const slug = getSlug(post);
       const title = getTitle(post);
       const image = getFeaturedImage(post);
+      const author = getAuthor(post);
       const date = formatDate(post.date);
       const detailUrl = `blog-detail.html?slug=${encodeURIComponent(slug)}`;
 
-      const li = document.createElement('li');
-      li.className = 'fl-post-grid-post';
+      const card = document.createElement('div');
+      card.className = 'post-card';
+      card.setAttribute('data-aos', 'fade-up');
 
-      li.innerHTML = `
-        <a href="${detailUrl}">
-          <div class="blog_section_image fl-post-grid-image">
-            <img src="${image}" alt="${escapeHTML(title)}" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;" onerror="this.src='${CONFIG.fallbackImage}'">
-            <span class="fl-post-grid-author">
-              <svg width="15px" height="15px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#6b7280"><g stroke-width="0"></g><g stroke-linecap="round" stroke-linejoin="round"></g><g><path d="M5 21C5 17.134 8.13401 14 12 14C15.866 14 19 17.134 19 21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>
-              By sysarcinfomatix
-            </span>
-          </div>
-          <div class="blog_section_content fl-post-grid-text">
-            <div class="blog_section_content_date fl-post-grid-date">
-              <span></span>
-              ${date}
-            </div>
-            <h3 class="fl-post-grid-title">${escapeHTML(title)}</h3>
-          </div>
+      card.innerHTML = `
+        <a href="${detailUrl}" class="post-thumbnail">
+          <img width="768" height="514" src="${image}" alt="${escapeHTML(title)}" loading="lazy" onerror="this.src='${CONFIG.fallbackImage}'">
         </a>
+        <div class="post-meta">
+          <span class="author">
+            <svg width="14px" height="14px" viewBox="0 0 24 24" fill="none" stroke="#6b7280" style="vertical-align:middle;margin-right:2px;"><path d="M5 21C5 17.134 8.13401 14 12 14C15.866 14 19 17.134 19 21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#6b7280" stroke-width="2"/></svg>
+            By ${escapeHTML(author)}
+          </span>
+          <span class="date">
+            <i class="bi bi-calendar3"></i> ${date}
+          </span>
+        </div>
+        <h5 class="post-title">
+          <a href="${detailUrl}">${escapeHTML(title)}</a>
+        </h5>
       `;
 
-      fragment.appendChild(li);
+      fragment.appendChild(card);
     });
 
     grid.innerHTML = '';
@@ -409,29 +501,38 @@
       return;
     }
 
+    const hasPrev = currentPage > 0;
+    const hasNext = currentPage < totalPages - 1;
+
     paginationContainer.innerHTML = `
-      <div class="fl-post-navigation my-4">
-        <nav class="fl-archive-nav blog-pagination-nav clearfix" role="navigation">
+      <div class="fl-post-navigation" data-aos="fade-up">
+        <nav class="fl-archive-nav clearfix" role="navigation">
           <div class="fl-archive-nav-prev">
-            <button type="button" class="btn-newer-posts" style="${currentPage === 0 ? 'display:none;' : ''}">&laquo; Newer Posts</button>
+            ${
+              hasPrev
+                ? `<button type="button" class="btn-archive-prev" aria-label="Newer Posts">&larr; Newer Posts</button>`
+                : ''
+            }
           </div>
           <div class="fl-archive-nav-next">
-            <button type="button" class="btn-older-posts" style="${currentPage >= totalPages - 1 ? 'display:none;' : ''}">Older Posts &raquo;</button>
+            ${
+              hasNext
+                ? `<button type="button" class="btn-archive-next" aria-label="Older Posts">Older Posts &rarr;</button>`
+                : ''
+            }
           </div>
         </nav>
       </div>
     `;
 
-    const newerBtn = paginationContainer.querySelector('.btn-newer-posts');
-    const olderBtn = paginationContainer.querySelector('.btn-older-posts');
+    const newerBtn = paginationContainer.querySelector('.btn-archive-prev');
+    const olderBtn = paginationContainer.querySelector('.btn-archive-next');
 
     if (newerBtn) {
       newerBtn.addEventListener('click', function () {
         if (currentPage > 0) {
           currentPage--;
-          renderListingPage();
-          renderPagination();
-          scrollToGrid();
+          updateUrlAndPage();
         }
       });
     }
@@ -440,12 +541,21 @@
       olderBtn.addEventListener('click', function () {
         if (currentPage < totalPages - 1) {
           currentPage++;
-          renderListingPage();
-          renderPagination();
-          scrollToGrid();
+          updateUrlAndPage();
         }
       });
     }
+  }
+
+  function updateUrlAndPage() {
+    const pageNum = currentPage + 1;
+    const newUrl = pageNum === 1 ? 'blog.html' : `blog.html?page=${pageNum}`;
+    try {
+      history.pushState({ page: currentPage }, '', newUrl);
+    } catch (_) {}
+    renderListingPage();
+    renderPagination();
+    scrollToGrid();
   }
 
   function scrollToGrid() {
@@ -499,7 +609,7 @@
       return;
     }
 
-    // A. Check if post is in current cached list
+    // A. Check if post is in loaded list (all 49 posts)
     let post = posts.find((p) => getSlug(p) === rawSlug);
 
     // B. If not in cache (e.g. newly published on WordPress), fetch live from WordPress API
@@ -526,6 +636,7 @@
 
     const title = getTitle(post);
     const image = getFeaturedImage(post);
+    const author = getAuthor(post);
     const date = formatDate(post.date);
     const category = getCategoryLabel(post);
     const contentHTML = getContent(post);
@@ -543,7 +654,7 @@
         <div class="col-lg-7 col-md-12">
           <header class="fl-post-header">
             <div class="blog-detail-meta mb-2">
-              <span class="author font-weight-bold">By sysarcinfomatix</span>
+              <span class="author font-weight-bold">By ${escapeHTML(author)}</span>
               <span class="mx-2 text-muted">&mdash;</span>
               <span class="date">${date}</span>
             </div>
@@ -609,6 +720,21 @@
     // Populate sidebar tag cloud
     renderTagCloud(data);
   }
+
+  // --- Handle browser back/forward buttons for pagination ---
+  window.addEventListener('popstate', function () {
+    if (document.getElementById('blog-posts-grid')) {
+      const pageParam = parseInt(getQueryParam('page'), 10);
+      const totalPages = Math.ceil(allPosts.length / CONFIG.postsPerPage);
+      if (!isNaN(pageParam) && pageParam >= 1 && pageParam <= totalPages) {
+        currentPage = pageParam - 1;
+      } else {
+        currentPage = 0;
+      }
+      renderListingPage();
+      renderPagination();
+    }
+  });
 
   // --- Bootstrap: Auto-detect page on DOMContentLoaded & Revalidate ---
   document.addEventListener('DOMContentLoaded', async function () {

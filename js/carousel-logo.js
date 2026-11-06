@@ -1,6 +1,7 @@
 (function () {
     const carousel = document.getElementById('logoCarousel');
     const track = document.getElementById('logosTrack');
+    if (!carousel || !track) return;
     const prevBtn = carousel.querySelector('.carousel-control-prev');
     const nextBtn = carousel.querySelector('.carousel-control-next');
 

@@ -7116,3 +7116,145 @@ width: 100%;
   background: #0E456E;
   color: #fff;
 }
+
+/* ============================================================
+   OFFICIAL BLOG PAGE & CARD 1:1 STYLES (.post-grid & .post-card)
+   ============================================================ */
+.post-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 30px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+@media (max-width: 768px) {
+  .post-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+}
+
+.post-card {
+  border: 1px solid #dadada;
+  background-color: #fff;
+  padding: 0;
+  position: relative;
+  box-shadow: 0 0 9px rgba(0,0,0,.1) !important;
+  transition: .3s;
+  overflow: hidden;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.post-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12) !important;
+}
+.post-card .post-thumbnail {
+  height: 233px;
+  width: 100%;
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+.post-card .post-thumbnail img {
+  width: 100%;
+  height: 233px;
+  object-fit: cover;
+  border-radius: 10px 10px 0 0;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.post-card:hover .post-thumbnail img {
+  transform: scale(1.03);
+}
+.post-card .post-meta {
+  padding: 15px 15px 5px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  position: relative;
+}
+.post-card .post-meta .author {
+  position: absolute;
+  top: -24px;
+  left: 15px;
+  background: #fff;
+  color: #1B1E2A;
+  padding: 5px 12px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border: 1px solid #eee;
+  z-index: 2;
+}
+.post-card .post-meta .date {
+  font-size: 0.85rem;
+  color: #777;
+  font-weight: 500;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.post-card .post-title {
+  padding: 0 15px;
+  margin-bottom: 20px !important;
+  font-size: 1.1rem;
+  margin-top: 8px;
+  line-height: 1.4;
+  font-weight: 600;
+  font-family: 'Ilisarniq', sans-serif;
+}
+.post-card .post-title a {
+  color: #3b4a5c;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.post-card .post-title a:hover {
+  color: var(--Raspberry, #5e1d46);
+}
+
+/* Pagination container and buttons */
+.fl-archive-nav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 20px !important;
+  padding: 35px 0 20px 0 !important;
+  width: 100% !important;
+}
+.fl-archive-nav .fl-archive-nav-next a,
+.fl-archive-nav .fl-archive-nav-prev a,
+.fl-archive-nav .fl-archive-nav-next button,
+.fl-archive-nav .fl-archive-nav-prev button {
+  padding: 8px 32px !important;
+  border: 1px solid #06416b !important;
+  border-radius: 43px !important;
+  color: #06416b !important;
+  background: transparent !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  transition: all .25s ease !important;
+  min-height: 42px !important;
+}
+.fl-archive-nav .fl-archive-nav-next a:hover,
+.fl-archive-nav .fl-archive-nav-prev a:hover,
+.fl-archive-nav .fl-archive-nav-next button:hover,
+.fl-archive-nav .fl-archive-nav-prev button:hover {
+  background: #06416b !important;
+  color: #fff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(6, 65, 107, 0.2) !important;
+}
