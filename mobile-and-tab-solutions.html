@@ -1082,8 +1082,7 @@ The improvement in turnaround time and customer experience has been immediate an
     const hp = form.querySelector('input[name="website"]');
 
     if (hp && hp.value.trim() !== "") {
-      if (statusBox) statusBox.innerHTML = '<div class="alert alert-success py-2 px-3 small">Thank you! Your quote request has been received.</div>';
-      form.reset();
+      window.location.href = "form-submission-success-page.html";
       return;
     }
 
@@ -1122,16 +1121,7 @@ The improvement in turnaround time and customer experience has been immediate an
     .then(r => r.json().catch(() => { throw new Error("Unexpected server response"); }))
     .then(data => {
       if (data.success) {
-        if (statusBox) statusBox.innerHTML = '<div class="alert alert-success py-2 px-3 small">' + (data.message || 'Thank you! Your quote request has been sent.') + '</div>';
-        form.reset();
-        setTimeout(function() {
-          const m = document.getElementById("banner_demo1");
-          if (m && typeof bootstrap !== "undefined" && bootstrap.Modal) {
-            const inst = bootstrap.Modal.getInstance(m);
-            if (inst) inst.hide();
-          }
-          if (statusBox) statusBox.innerHTML = "";
-        }, 2500);
+        window.location.href = "form-submission-success-page.html";
       } else {
         if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">' + (data.message || 'Error sending request.') + '</div>';
       }
