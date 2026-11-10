@@ -597,13 +597,14 @@ header{
     }
     
     .hero-slide .banner_left h1{
-      font-size: 1.8rem;
+      font-size: 2.8rem;
       margin-top:0px;
       line-height: 1.2;
-      margin-bottom: .5rem;
+      margin-bottom: .8rem;
       text-align: left;
       color: var(--bodycolor);
       font-weight: 500;
+      font-family: "Ilisarniq", sans-serif;
     }
     .hero-slide .banner_left h5{
       color: var(--bodycolor);
@@ -982,12 +983,24 @@ header{
     }
 
     .section-title { 
-      font-size: 26px;
+      font-size: 32px;
       color: var(--dark);
       margin-bottom:15px;
       padding-top:10px;
       font-weight: 400 !important;
       font-family: "Ilisarniq", sans-serif !important;
+      line-height: 1.25 !important;
+      letter-spacing: -0.02em !important;
+    }
+    .section-title h2 {
+      font-size: 32px;
+      color: var(--bodycolor);
+      line-height: 1.25 !important;
+      margin-top: 0 !important;
+      margin-bottom: 1rem !important;
+      letter-spacing: -0.02em !important;
+      font-family: "Ilisarniq", sans-serif !important;
+      font-weight: 400 !important;
     }
     .section-p-text{
       margin: 0;
@@ -1150,13 +1163,12 @@ header{
       background: url('../images/stats-band-bg.jpg') no-repeat center;
       background-size: cover;
       position: relative;
-      padding: 50px 0;
-      padding: 50px 0;
+      padding: 60px 0;
       width: 100%;
       color: #fff;
-      /* position: sticky; */
-      top: 10px;
-      z-index: -9;
+    }
+    .stats-band .experience-col {
+      flex: 1 0 0%;
     }
     .stat-item { text-align: center; }
     .stat-item .stat-num {
@@ -1190,9 +1202,9 @@ header{
     color: #fff;
     margin: 1.2rem 0 6px 0;
     line-height: 1.1;
-    font-family: "IBM Plex Sans", sans-serif;
+    font-family: "Ilisarniq", sans-serif;
     font-weight: 700;
-    font-size: 30;
+    font-size: 32px;
 }
 .our-growth .experience-card p {
     color: rgba(255, 255, 255, .7019607843);

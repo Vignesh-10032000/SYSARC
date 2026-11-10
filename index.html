@@ -5,7 +5,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sysarc Infomatix – World-Class Lending Solutions</title>
+  <title>SysArc Infomatix - Pioneer in Digital Lending Solutions</title>
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
   
   <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
@@ -100,7 +100,7 @@
           <div class="row ">
             <div class="col-lg-6 col-md-7">
               <div class="banner_left">
-                  <h1>The Next-Gen Al-Driven Digital Lending Suite</h1>
+                  <h1>The Next-Gen Al-Driven <br>Digital Lending Suite</h1>
                   <h5 class="mb-3">Future-Ready | Compliant | Scalable</h5>
                   <p>Enhancing, your customer experience with next generation lending solutions</p>
                   <div class="d-flex flex-wrap gap-2">
@@ -448,46 +448,44 @@
   <div class="our-growth">
     <div class="container">
       <div class="text-center">
-        <h3 class="our-growth-heading">
+        <h2 class="our-growth-heading" style="color:#fff; font-size: 32px; font-family:'Ilisarniq',sans-serif; margin-bottom:35px; font-weight:400;">
           Established and Growing
-        </h3>
+        </h2>
       </div>
-      <div class="row g-4 text-center">
-        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 ">
+      <div class="row g-4 text-center justify-content-center">
+        <div class="col-6 col-md-4 col-lg experience-col">
           <div class="experience-card">
-            <img src="images/experience.svg" alt="experience">
-            <h2 class="count" data-target="27">27</h2>
+            <img src="images/experience.svg" alt="28">
+            <h2 class="count" data-target="28" data-suffix="">28</h2>
             <p>Years of Expertise</p>
           </div>
         </div>
-        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 ">
+        <div class="col-6 col-md-4 col-lg experience-col">
           <div class="experience-card">
-            <img src="images/target-icon.svg" alt="target-icon">
-            <h2 class="count" data-target="2500">2500+</h2>
-            <p>Man Years</p>
+            <img src="images/happy-customer.svg" alt="55+">
+            <h2 class="count" data-target="55" data-suffix="+">55+</h2>
+            <p>Satisfied Customers</p>
           </div>
         </div>
-        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 ">
+        <div class="col-6 col-md-4 col-lg experience-col">
           <div class="experience-card">
-            <img src="images/implementations-icon.svg" alt="implementations-icon">
-            
-            <h2 class="count" data-target="350">350+</h2>
-            <p>Implementations</p>
-          </div>
-        </div>
-        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 ">
-          <div class="experience-card">
-            <img src="images/app-landed.svg" alt="app-landed">
-            <h2 class="count" data-target="300">300K+</h2>
+            <img src="images/app-landed.svg" alt="300k+">
+            <h2 class="count" data-target="300" data-suffix="k+">300k+</h2>
             <p>Applications Processed Daily</p>
           </div>
         </div>
-        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 ">
+        <div class="col-6 col-md-4 col-lg experience-col">
           <div class="experience-card">
-            <img src="images/happy-customer.svg" alt="happy-customer">
-            
-            <h2 class="count" data-target="2500">2500+</h2>
-            <p>Satisfied Customers</p>
+            <img src="images/implementations-icon.svg" alt="350+">
+            <h2 class="count" data-target="350" data-suffix="+">350+</h2>
+            <p>Implementations</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg experience-col">
+          <div class="experience-card">
+            <img src="images/target-icon.svg" alt="2500+">
+            <h2 class="count" data-target="2500" data-suffix="+">2500+</h2>
+            <p>Man Years</p>
           </div>
         </div>
       </div>
@@ -503,7 +501,8 @@
   <div class="container">
     <div class="text-center mb-5">
       <span class="section-label">Client Testimonials</span>
-      <h2 class="section-title">Our Customers Feedback</h2>
+      <h2 class="section-title">Client Testimonials</h2>
+      <p class="text-muted" style="font-size: 1rem; color: #6c757d; margin-top: 4px;">Trusted by Leading Banks & Financial Institutions</p>
     </div>
 
     <div id="testiCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
@@ -592,7 +591,7 @@
                     </div>
                     <div class="tl-info">
                       <div class="name">Program Head, Housing Finance Agency (USA)</div>
-                      <!-- <div class="role">Senior Executive, Leading Public Sector Bank</div> -->
+                      <div class="role">Housing Finance Agency (USA)</div>
                       <div class="rating">
                         <span class="filled starIcon"></span>
                         <span class="filled starIcon"></span>
@@ -634,7 +633,7 @@
                     </div>
                     <div class="tl-info">
                       <div class="name">Chief Risk Officer, Financial Institution</div>
-                      <!-- <div class="role">Senior Executive, Leading Public Sector Bank</div> -->
+                      <div class="role">Financial Institution</div>
                       <div class="rating">
                         <span class="filled starIcon"></span>
                         <span class="filled starIcon"></span>
@@ -1424,34 +1423,34 @@
 
 <script>
   AOS.init();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const counters = document.querySelectorAll(".count");
+
+    counters.forEach(counter => {
+      const target = Number(counter.dataset.target);
+      const suffix = counter.dataset.suffix !== undefined ? counter.dataset.suffix : "+";
+      let current = 1;
+
+      const duration = 2500; // 2.5 seconds
+      const increment = Math.max(1, (target - current) / (duration / 16));
+
+      const updateCounter = () => {
+        current += increment;
+
+        if (current < target) {
+          counter.textContent = Math.floor(current) + suffix;
+          requestAnimationFrame(updateCounter);
+        } else {
+          counter.textContent = target + suffix;
+        }
+      };
+
+      updateCounter();
+    });
+  });
 </script>
 </body>
 </html>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const counters = document.querySelectorAll(".count");
-
-  counters.forEach(counter => {
-    const target = Number(counter.dataset.target);
-    let current = 1;
-
-    const duration = 4000; // 4 seconds
-    const increment = (target - current) / (duration / 16);
-
-    const updateCounter = () => {
-      current += increment;
-
-      if (current < target) {
-        counter.textContent = Math.floor(current) + "+";
-        requestAnimationFrame(updateCounter);
-      } else {
-        counter.textContent = target + "+";
-      }
-    };
-
-    updateCounter();
-  });
-});
-</script>
 
 <!-- Button Trigger -->
