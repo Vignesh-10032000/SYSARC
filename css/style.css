@@ -1036,6 +1036,8 @@ header{
       color:var(--bodycolor);
       line-height:1.8;
       margin-bottom:16px;
+      text-align: justify;
+      text-justify: inter-word;
     }
 
     /* ============================================================
