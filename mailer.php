@@ -294,6 +294,45 @@ try {
         FILE_APPEND
     );
 
+    // Send automatic confirmation / acknowledgement to submitter
+    try {
+        $confirmMail = new PHPMailer(true);
+        $confirmMail->isSMTP();
+        $confirmMail->Host       = $smtpHost;
+        $confirmMail->SMTPAuth   = true;
+        $confirmMail->Username   = $smtpUser;
+        $confirmMail->Password   = $smtpPass;
+        $confirmMail->SMTPSecure = ($smtpPort === 465) ? PHPMailer::ENCRYPTION_SMTPS : PHPMailer::ENCRYPTION_STARTTLS;
+        $confirmMail->Port       = $smtpPort;
+        $confirmMail->Timeout    = 15;
+
+        $confirmMail->setFrom($smtpUser, $siteName);
+        $confirmMail->addAddress($email, $fullName);
+        $confirmMail->isHTML(false);
+        $confirmMail->Subject = "Thank you for contacting Sysarc Infomatix";
+        $confirmMail->Body    = "Dear {$firstName},\n\nThank you for reaching out to Sysarc Infomatix.\n\nWe have received your submission with the following details:\n"
+            . "Company: {$company}\n"
+            . "Phone: {$phone}\n\n"
+            . "Our team will review your inquiry and get in touch with you shortly.\n\n"
+            . "Best regards,\n"
+            . "Sysarc Infomatix Team\n"
+            . "https://sysarcinfomatix.com\n";
+
+        $confirmMail->send();
+
+        file_put_contents(
+            __DIR__ . '/mail.log',
+            date('Y-m-d H:i:s') . " | SMTP ACK SUCCESS | Sent confirmation to {$email}" . PHP_EOL,
+            FILE_APPEND
+        );
+    } catch (\Throwable $t) {
+        file_put_contents(
+            __DIR__ . '/mail.log',
+            date('Y-m-d H:i:s') . " | SMTP ACK NOTICE | " . $t->getMessage() . PHP_EOL,
+            FILE_APPEND
+        );
+    }
+
     // Success response
     if ($isAjax) {
         echo json_encode([
