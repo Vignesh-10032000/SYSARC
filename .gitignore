@@ -10,3 +10,14 @@ db_config.php
 
 # Node modules
 node_modules/
+
+# Local scratch and analysis artifacts
+scratch/
+__pycache__/
+*.pyc
+live_*.html
+wayback_urls.json
+wp_*.json
+snippet.txt
+cta_snippet.txt
+Untitled spreadsheet.xlsx

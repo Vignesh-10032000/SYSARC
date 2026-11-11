@@ -1,34 +1,62 @@
 # Apache / LiteSpeed Configuration for SysArc Website on Hostinger
 
-# Enable Rewrite Engine
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
 
-    # Handle trailing slash on virtual folders (e.g. /online-solution/)
+    # ===================================================================
+    # 1. Trailing Slash Normalization for Non-Directories (301)
+    # ===================================================================
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^(.+)/$ $1 [L,R=301]
 
-    # Map extensionless URLs to .html (e.g. /online-solution -> /online-solution.html)
+    # ===================================================================
+    # 2. WordPress Subpath & Legacy URL 301 Redirects
+    # ===================================================================
+    RewriteRule ^about-us/company/?$ company [NC,R=301,L]
+    RewriteRule ^about-us/customers-partners/?$ customers-partners [NC,R=301,L]
+    RewriteRule ^about-us/?$ company [NC,R=301,L]
+    RewriteRule ^about/?$ company [NC,R=301,L]
+    RewriteRule ^career/?$ careers [NC,R=301,L]
+    RewriteRule ^draft-career/?$ careers [NC,R=301,L]
+    RewriteRule ^governing-council/?$ management-team [NC,R=301,L]
+    RewriteRule ^register/?$ contact-us [NC,R=301,L]
+    RewriteRule ^test-page/?$ / [NC,R=301,L]
+    RewriteRule ^ews/?$ early-warning-system-ews [NC,R=301,L]
+    RewriteRule ^shishu-mudra-loan-automation/?$ loan-management-system [NC,R=301,L]
+    RewriteRule ^lms-social-program/?$ loan-management-system [NC,R=301,L]
+    RewriteRule ^key-ingredients-to-reduce-npa/?$ npa-management-solution [NC,R=301,L]
+    RewriteRule ^connectperfect/?$ https://connectperfect.io/ [NC,R=301,L]
+
+    # Legacy Duplicate Filename Redirects -> Canonical Slugs (301)
+    RewriteRule ^digital_lending_platform--Online(\.html)?$ online-solution [NC,R=301,L]
+    RewriteRule ^loan_monitoring_solutions--credit-monitoring(\.html)?$ npa-and-credit-monitoring [NC,R=301,L]
+    RewriteRule ^standard--loan-management-system(\.html)?$ loan-management-system [NC,R=301,L]
+    RewriteRule ^lendperfect-los-corporate-msme-2/?$ lendperfect-los-corporate-msme [NC,R=301,L]
+    RewriteRule ^lendperfect\ los\ corporate\ msme(\.html)?$ lendperfect-los-corporate-msme [NC,R=301,L]
+
+    # Hyphenated aliases for static templates
+    RewriteRule ^qa-testing/?$ qa_testing.html [NC,L]
+    RewriteRule ^services-channel-sales/?$ services_channel_sales.html [NC,L]
+
+    # ===================================================================
+    # 3. Blog Routes & Direct WordPress Blog Slugs
+    # ===================================================================
+    RewriteRule ^blog/?$ blog.html [NC,L]
+    RewriteRule ^blog/page/([0-9]+)/?$ blog.html?page=$1 [NC,L,QSA]
+    RewriteRule ^blog/([a-zA-Z0-9_-]+)/?$ blog-detail.html?slug=$1 [NC,L,QSA]
+
+    # 49 Exact WordPress Blog Slugs -> In-Site Reader blog-detail.html
+    RewriteRule ^(rbi-locker-rules-locker-management-system|why-api-integration-is-critical-for-lending-systems|fintech-reshaping-gold-loan-process|gold-loan-processing-time|traditional-vs-digital-lending|best-gold-loan-software-for-banks-nbfcs|top-7-gold-loan-software-challenges-solved|uli-simplifying-lending-empowering-growth|vanakkam-subhecchao-namaste-the-language-paradigm-in-indias-financial-inclusion-journey|ocen-and-digital-lending-a-revolution-waiting-on-the-anvil|indias-neobanks|millennials-and-finance|the-api-ecosystem|together-is-better-when-banks-meet-fintechs|data-privacy-in-the-financial-sector|transforming-digital-lending-through-apis|role-of-ai-in-lending|is-cryptolending-the-future|account-aggregators-not-quite-there-yet|the-rise-of-embedded-finance|banking-licenses-story-of-india|tech-companies-and-the-money-foray|the-upi-revolution|looking-into-loan-restructuring|central-banks-and-covid-19-part-2|central-banks-vs-covid-19-part-1|blended-finance-and-the-post-covid-economy-part-2|blended-finance-and-the-post-covid-economy-part-1|why-banks-must-warm-up-to-apis|the-importance-of-ui-ux-in-the-lending-sector|digitization-of-the-banking-and-lending-sector-in-a-post-covid-world|will-the-ai-explain-itself|decentralized-finance-and-the-banking-industry|banking-today-and-tomorrow|supply-chain-risks-in-banking|agro-lending-and-covid|significant-lending-trends-to-look-for-post-covid|the-world-of-apis|how-digital-lending-is-scaling-up-to-the-pandemic|use-of-apis-across-various-industries|how-fintechs-are-rewriting-underwriting|digital-lending-101|digital-mortgage-lending|rbi-takes-the-digital-route-with-video-kyc|is-digital-lending-the-game-changer-in-the-financial-block|prioritizing-customer-centricity-for-a-better-marketing-sales-strategy|how-tech-innovations-reshape-banking-in-india-2|3-marketing-driven-strategies-retail-banks-can-adopt-to-enhance-their-value-chain-2|how-a-credit-card-processing-system-works-2)/?$ blog-detail.html?slug=$1 [NC,L,QSA]
+
+    # ===================================================================
+    # 4. Map extensionless URLs to .html (e.g. /company -> /company.html)
+    # ===================================================================
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME}.html -f
     RewriteRule ^([^\.]+)$ $1.html [NC,L]
-
-    # Support aliases
-    RewriteRule ^online-solution/?$ digital_lending_platform--Online.html [NC,L]
-    RewriteRule ^digital_lending_platform--Online/?$ digital_lending_platform--Online.html [NC,L]
-    RewriteRule ^lendperfect-los-corporate-msme/?$ lendperfect-los-corporate-msme.html [NC,L]
-    RewriteRule ^lendperfect\ los\ corporate\ msme/?$ lendperfect-los-corporate-msme.html [NC,L]
-
-    # Blog detail clean permalink: /blog/<slug> -> blog-detail.html?slug=<slug>
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-        # Blog routes
-    RewriteRule ^blog/?$ blog.html [NC,L]
-    RewriteRule ^blog/page/([0-9]+)/?$ blog.html?page=$1 [NC,L,QSA]
-    RewriteRule ^blog/([a-zA-Z0-9_-]+)/?$ blog-detail.html?slug=$1 [QSA,L]
 </IfModule>
 
 # Enable MultiViews fallback

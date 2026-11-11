@@ -2,7 +2,7 @@
    SINGLE SOURCE OF TRUTH — edit only this object
    ═══════════════════════════════════════════════ */
 const MENU_DATA = {
-  brand: { label: '<span>loan</span>perfect', href: '#' },
+  brand: { label: '<span>loan</span>perfect', href: 'index.html' },
 
   items: [
     { id: 'home', label: 'Home', href: 'index.html' },
@@ -43,7 +43,7 @@ const MENU_DATA = {
           links: [{ label: 'API BUS', href: 'https://connectperfect.io/' }]
         },
         { id: 'dealer', label: 'Dealerperfect',           plain: true, href: 'coming-soon.html', labelHtml: 'Dealer<em>perfect</em>' },
-        { id: 'fund',   label: 'FUNDperfect (MCA) SAFE',  plain: true, href: 'fundperfect.html', labelHtml: 'FUND<em>perfect</em> (MCA) SAFE' },
+        { id: 'fund',   label: 'FUNDperfect (MCA)',       plain: true, href: 'fundperfect.html', labelHtml: 'FUND<em>perfect</em> (MCA)' },
         { id: 'safe',   label: 'SAFE',                    plain: true, href: 'safe.html' },
       ]
     },
@@ -64,8 +64,8 @@ const MENU_DATA = {
       id: 'resources',
       label: 'Resources',
       links: [
-        { label: 'Blog',         href: 'https://sysarcinfomatix.com/blog/' },
-        { label: 'Case Studies', href: 'https://sysarcinfomatix.com/case-studies/' },
+        { label: 'Blog',         href: 'blog.html' },
+        { label: 'Case Studies', href: 'case-studies.html' },
         { label: 'Webinars',     href: 'webinars.html' },
       ]
     },
