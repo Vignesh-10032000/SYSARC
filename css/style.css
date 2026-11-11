@@ -6343,18 +6343,18 @@ width: 100%;
   justify-content: center;
   transition: all .2s ease;
   flex-shrink: 0;
-  background: #fff;
+  background: linear-gradient(rgb(255, 255, 255) 0%, rgb(245, 246, 247) 100%);
   z-index: 99;
   padding: 0;
-  margin: 6px 0;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  margin: 0;
+  box-shadow: none;
 }
 .sliders-stage .arrow-btn:hover,
 .sliders-stage .arrow-btn:focus,
 .sliders-stage .arrow-btn:active {
-  background: #1c1e2b;
-  color: #fff;
-  border-color: #1c1e2b;
+  background: #1c1e2b !important;
+  color: #fff !important;
+  border-color: #1c1e2b !important;
 }
 .sliders-stage .arrow-btn:focus-visible {
   outline: none;
@@ -6366,26 +6366,27 @@ width: 100%;
   justify-content: center;
   width: 100%;
   height: 100%;
+  font-style: normal;
 }
 .sliders-stage .arrow-btn .fa-angle-up::before {
   content: "";
   display: block;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-top: 2px solid currentColor;
   border-left: 2px solid currentColor;
   transform: rotate(45deg);
-  margin-top: 3px;
+  margin-top: 2px;
 }
 .sliders-stage .arrow-btn .fa-angle-down::before {
   content: "";
   display: block;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-bottom: 2px solid currentColor;
   border-right: 2px solid currentColor;
   transform: rotate(45deg);
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 .sliders-stage .slider-viewport {
   position: relative;
