@@ -7011,14 +7011,15 @@ width: 100%;
 }
 .blog-detail-category {
   display: inline-block;
-  background: #E85B24;
-  color: #fff;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 4px 14px;
+  background: rgba(238, 211, 227, 0.45);
+  border: 1px solid rgba(221, 177, 203, 0.4);
+  color: #622149;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 2px 12px 4px 12px;
   border-radius: 20px;
+  text-decoration: none;
   margin-bottom: 0;
 }
 .blog-detail-featured-img {

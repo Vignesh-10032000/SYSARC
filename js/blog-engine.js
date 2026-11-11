@@ -660,10 +660,9 @@
       <div class="row align-items-center mb-5 blog-detail-hero">
         <div class="col-lg-7 col-md-12">
           <header class="fl-post-header">
-            <div class="blog-detail-meta mb-2">
-              <span class="author font-weight-bold">By ${escapeHTML(author)}</span>
-              <span class="mx-2 text-muted">&mdash;</span>
-              <span class="date">${date}</span>
+            <div class="blog-detail-meta mb-2 d-flex align-items-center gap-3">
+              <span class="author d-inline-flex align-items-center"><i class="bi bi-person me-1"></i>By ${escapeHTML(author)}</span>
+              <span class="date d-inline-flex align-items-center"><i class="bi bi-calendar3 me-1"></i>${date}</span>
             </div>
             <h1 class="fl-post-title blog-detail-title mb-3">${escapeHTML(title)}</h1>
             <span class="blog-detail-category">${escapeHTML(category)}</span>
