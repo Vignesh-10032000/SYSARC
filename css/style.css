@@ -5377,3 +5377,73 @@ width: 100%;
     font-size: 1rem;
   }
 }
+
+
+/* ═══════════════════════════════════════════════
+   SOCIAL MEDIA ICONS (1:1 SysArc WordPress Match)
+   ═══════════════════════════════════════════════ */
+.socialMediaLink {
+  padding-top: 1.25rem;
+}
+.socialMediaLink h6 {
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 16px;
+  margin-bottom: 12px !important;
+  line-height: 1.3;
+}
+.socialMediaLink .linksGroup,
+.socialMediaLink .social_links_group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.socialMediaLink .linksGroup br {
+  display: none;
+}
+.socialMediaLink .linksGroup a,
+.socialMediaLink .social_links_group a,
+.social_icon {
+  width: 28px !important;
+  height: 28px !important;
+  display: inline-block !important;
+  font-size: 0px !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  opacity: 0.75;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: 100% 100% !important;
+  transition: transform 0.35s ease-in-out, opacity 0.3s ease-in-out !important;
+  text-decoration: none !important;
+  border: none !important;
+  outline: none !important;
+}
+.socialMediaLink .linksGroup a:hover,
+.socialMediaLink .social_links_group a:hover,
+.social_icon:hover {
+  transform: rotate(360deg) !important;
+  opacity: 1 !important;
+}
+
+/* Background SVGs directly matching WordPress theme */
+.socialMediaLink .linksGroup a.hdrsocial1,
+.social_links_group .social_fb,
+.social_fb {
+  background-image: url('../images/facebook-icon.svg') !important;
+}
+.socialMediaLink .linksGroup a.hdrsocial2,
+.social_links_group .social_tw,
+.social_tw {
+  background-image: url('../images/x-icon.svg') !important;
+}
+.socialMediaLink .linksGroup a.hdrsocial3,
+.social_links_group .social_li,
+.social_li {
+  background-image: url('../images/linkdin-icon.svg') !important;
+}
+.socialMediaLink .linksGroup a.hdrsocial4,
+.social_links_group .social_ig,
+.social_ig {
+  background-image: url('../images/instagram-icon.svg') !important;
+}
