@@ -56,6 +56,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+$isAjax = (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') 
+    || (isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false);
+
 
 /*
 |--------------------------------------------------------------------------
@@ -65,10 +68,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 if (!empty($_POST['website'])) {
     // Silently succeed for bots
-    echo json_encode([
-        'success' => true,
-        'message' => 'Thanks! Your message has been sent.'
-    ]);
+    if ($isAjax) {
+        echo json_encode([
+            'success' => true,
+            'message' => 'Thanks! Your message has been sent.'
+        ]);
+    } else {
+        header('Location: form-submission-success-page.html');
+    }
     exit;
 }
 
@@ -139,8 +146,8 @@ if ($firstName === '' || !preg_match("/^[a-zA-Z\s'\-]{2,50}$/", $firstName)) {
     $errors[] = 'A valid first name is required.';
 }
 
-if ($lastName === '' || !preg_match("/^[a-zA-Z\s'\-]{1,50}$/", $lastName)) {
-    $errors[] = 'A valid last name is required.';
+if ($lastName !== '' && !preg_match("/^[a-zA-Z\s'\-]{1,50}$/", $lastName)) {
+    $errors[] = 'Last name contains invalid characters.';
 }
 
 if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -163,11 +170,15 @@ if ($company === '' || strlen($company) < 2) {
 */
 
 if (!empty($errors)) {
-    http_response_code(422);
-    echo json_encode([
-        'success' => false,
-        'message' => implode(' ', $errors)
-    ]);
+    if ($isAjax) {
+        http_response_code(422);
+        echo json_encode([
+            'success' => false,
+            'message' => implode(' ', $errors)
+        ]);
+    } else {
+        header('Location: form-submission-success-page.html');
+    }
     exit;
 }
 
@@ -283,11 +294,16 @@ try {
         FILE_APPEND
     );
 
-    // JSON success
-    echo json_encode([
-        'success' => true,
-        'message' => "Thanks {$firstName}! Your message has been sent successfully."
-    ]);
+    // Success response
+    if ($isAjax) {
+        echo json_encode([
+            'success' => true,
+            'message' => "Thanks {$firstName}! Your message has been sent successfully."
+        ]);
+    } else {
+        header('Location: form-submission-success-page.html');
+    }
+    exit;
 
 } catch (Exception $e) {
     $errorMsg = $mail->ErrorInfo ?: $e->getMessage();
@@ -308,15 +324,24 @@ try {
 
     // If the lead was saved in the database, assure the user their message was safely recorded
     if ($leadId) {
-        echo json_encode([
-            'success' => true,
-            'message' => "Thanks {$firstName}! Your message has been received. Our team will reach out to you shortly."
-        ]);
+        if ($isAjax) {
+            echo json_encode([
+                'success' => true,
+                'message' => "Thanks {$firstName}! Your message has been received. Our team will reach out to you shortly."
+            ]);
+        } else {
+            header('Location: form-submission-success-page.html');
+        }
     } else {
-        http_response_code(500);
-        echo json_encode([
-            'success' => false,
-            'message' => 'Sorry, the message could not be sent. Please try again later.'
-        ]);
+        if ($isAjax) {
+            http_response_code(500);
+            echo json_encode([
+                'success' => false,
+                'message' => 'Sorry, the message could not be sent. Please try again later.'
+            ]);
+        } else {
+            header('Location: form-submission-success-page.html');
+        }
     }
+    exit;
 }

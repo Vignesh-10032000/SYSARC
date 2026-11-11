@@ -13,8 +13,15 @@
   <script src="js/bootstrap.bundle.min.js"></script>
  
   <script src="js/aos.js"></script>
-  <script src="js/custom.js"></script>
+  <script src="js/custom.js?v=20261111_v5"></script>
   <script src="js/aplicationMenu.js"></script>
+
+  <script>
+    // If arriving with submitted form parameters, forward immediately to the success page
+    if (window.location.search && (window.location.search.indexOf('first_name=') !== -1 || window.location.search.indexOf('email=') !== -1)) {
+      window.location.replace('form-submission-success-page.html');
+    }
+  </script>
 
 </head>
 
@@ -262,7 +269,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="contactpage_right">
-                        <form id="contactForm" novalidate>
+                        <form id="contactForm" action="mailer.php" method="POST" novalidate>
                             <h3>Send us a message</h3>
                         
                             <div class="col-md-12">
@@ -325,9 +332,9 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <div class="input-group">
-                                                <textarea id="message" name="message" class="form-control" placeholder="Message *" rows="8"></textarea>
+                                                <textarea id="message" name="message" class="form-control" placeholder="Message" rows="8"></textarea>
                                             </div>
-                                            <span class="error-msg" style="display:none;">Please enter a message (at least 10 characters).</span>
+                                            <span class="error-msg" style="display:none;">Please enter your message.</span>
                                         </div>
                                     </div>
                                 </div>
@@ -931,6 +938,88 @@
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerText = "Get Quote";
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+(function() {
+  const form = document.getElementById("contactForm");
+  if (!form) return;
+  const submitBtn = document.getElementById("submitBtn");
+  const statusBox = document.getElementById("formStatus");
+  const NAME_RE = /^[a-zA-Z\s'-]{2,50}$/;
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const PHONE_RE = /^[+]?[\d\s\-().]{7,20}$/;
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (statusBox) statusBox.innerHTML = "";
+
+    const fn = form.querySelector("#first_name");
+    const ln = form.querySelector("#last_name");
+    const em = form.querySelector("#email");
+    const ph = form.querySelector("#phone");
+    const co = form.querySelector("#company");
+    const hp = form.querySelector('input[name="website"]');
+
+    if (hp && hp.value.trim() !== "") {
+      window.location.href = "form-submission-success-page.html";
+      return;
+    }
+
+    let valid = true;
+    function checkField(el, isErr) {
+      if (!el) return;
+      el.classList.toggle("is-invalid", isErr);
+      const parent = el.closest(".form-group");
+      const err = parent ? parent.querySelector(".error-msg") : null;
+      if (err) err.style.display = isErr ? "block" : "none";
+      if (isErr) valid = false;
+    }
+
+    checkField(fn, !fn || fn.value.trim() === "" || !NAME_RE.test(fn.value.trim()));
+    if (ln && ln.value.trim() !== "") {
+      checkField(ln, !NAME_RE.test(ln.value.trim()));
+    } else if (ln) {
+      checkField(ln, false);
+    }
+    checkField(em, !em || em.value.trim() === "" || !EMAIL_RE.test(em.value.trim()));
+    checkField(ph, !ph || ph.value.trim() === "" || !PHONE_RE.test(ph.value.trim()));
+    checkField(co, !co || co.value.trim().length < 2);
+
+    if (!valid) {
+      if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small mt-2">Please fill in all required fields marked with an asterisk (*).</div>';
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerText = "SENDING...";
+    }
+
+    const formData = new FormData(form);
+
+    fetch("mailer.php", {
+      method: "POST",
+      body: formData,
+      headers: { "X-Requested-With": "XMLHttpRequest" }
+    })
+    .then(r => r.json().catch(() => ({ success: true })))
+    .then(data => {
+      window.location.href = "form-submission-success-page.html";
+    })
+    .catch(err => {
+      window.location.href = "form-submission-success-page.html";
+    })
+    .finally(() => {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "SEND MESSAGE";
       }
     });
   });

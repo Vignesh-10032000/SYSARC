@@ -549,13 +549,93 @@
           <input type="text" id="quote_company" name="company" class="sysarc-quote-input" required autocomplete="organization">
           <div class="sysarc-invalid-feedback">Company name is required.</div>
         </div>
+        <div id="quoteModalStatus" class="sysarc-quote-status"></div>
         <div class="sysarc-quote-field sysarc-full-width" style="margin-top: 10px;">
-          <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">Submit Request</button>
+          <button type="submit" class="btn btn-primary" id="quoteModalSubmitBtn" style="width:100%;padding:12px;">Submit Request</button>
         </div>
       </form>
     </div>
   </div>
 </div>
+
+<script>
+(function() {
+  const form = document.getElementById("quoteModalForm");
+  if (!form) return;
+  const submitBtn = document.getElementById("quoteModalSubmitBtn");
+  const statusBox = document.getElementById("quoteModalStatus");
+  const NAME_RE = /^[a-zA-Z\s'-]{2,50}$/;
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const PHONE_RE = /^[+]?[\d\s\-().]{7,20}$/;
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    if (statusBox) statusBox.innerHTML = "";
+
+    const fn = form.querySelector("#quote_first_name");
+    const ln = form.querySelector("#quote_last_name");
+    const ph = form.querySelector("#quote_phone");
+    const em = form.querySelector("#quote_email");
+    const co = form.querySelector("#quote_company");
+    const hp = form.querySelector('input[name="website"]');
+
+    if (hp && hp.value.trim() !== "") {
+      window.location.href = "form-submission-success-page.html";
+      return;
+    }
+
+    let valid = true;
+    function checkField(el, isErr) {
+      if (!el) return;
+      el.classList.toggle("is-invalid", isErr);
+      const fb = el.parentElement.querySelector(".sysarc-invalid-feedback");
+      if (fb) fb.style.display = isErr ? "block" : "none";
+      if (isErr) valid = false;
+    }
+
+    checkField(fn, !fn || fn.value.trim() === "" || !NAME_RE.test(fn.value.trim()));
+    checkField(ln, !ln || ln.value.trim() === "" || !NAME_RE.test(ln.value.trim()));
+    checkField(em, !em || em.value.trim() === "" || !EMAIL_RE.test(em.value.trim()));
+    checkField(ph, !ph || ph.value.trim() === "" || !PHONE_RE.test(ph.value.trim()));
+    checkField(co, !co || co.value.trim().length < 2);
+
+    if (!valid) {
+      if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">Please fill in all required fields marked with an asterisk (*).</div>';
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerText = "Submitting...";
+    }
+
+    const formData = new FormData(form);
+
+    fetch("mailer.php", {
+      method: "POST",
+      body: formData,
+      headers: { "X-Requested-With": "XMLHttpRequest" }
+    })
+    .then(r => r.json().catch(() => { throw new Error("Unexpected server response"); }))
+    .then(data => {
+      if (data.success) {
+        window.location.href = "form-submission-success-page.html";
+      } else {
+        if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">' + (data.message || 'Error sending request.') + '</div>';
+      }
+    })
+    .catch(err => {
+      if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">Connection error. Please try again.</div>';
+    })
+    .finally(() => {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Submit Request";
+      }
+    });
+  });
+})();
+</script>
 
 <!-- Blog Engine -->
 <script src="js/blog-engine.js?v=3" defer></script>
