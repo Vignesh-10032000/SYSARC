@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Key ingredients to reduce NPA | Webinars | SysArc Infomatix</title>
+  <meta name="description" content="Discover effective strategies and tools that help financial institutions minimize Non-Performing Assets and improve loan portfolio health.">
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="css/style.css?v=20261111_v7">
+  <link rel="stylesheet" type="text/css" href="css/header_menu.css">
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/aos.js"></script>
+  <script src="js/custom.js" defer></script>
+  <script src="js/aplicationMenu.js"></script>
+
+  <style>
+    .webinarDetailBanner {
+      position: relative;
+      background-color: #172b4d;
+      background-image: url('images/Webinar-Banner-scaled.jpg');
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      padding: 110px 0 95px 0;
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .webinarDetailBanner::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(90deg, rgba(91, 38, 76, 0.88) 0%, rgba(15, 61, 104, 0.88) 100%);
+      z-index: 1;
+    }
+    .webinarDetailBanner .container {
+      position: relative;
+      z-index: 3;
+    }
+    .webinar-hero-title {
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.5px;
+    }
+    .webinar-hero-para {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 600px;
+      margin-bottom: 1.5rem;
+    }
+    .webinar-reg-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2.2rem 2.2rem 2.4rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+      color: #2c3e50;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .webinar-reg-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+    }
+    .webinar-reg-card p.sub {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin-bottom: 1.4rem;
+    }
+    .webinar-field-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 0.35rem;
+    }
+    .webinar-field-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #1e293b;
+      background: #ffffff;
+      margin-bottom: 1.1rem;
+    }
+    .btn-watch-now {
+      background: #0f3d68;
+      color: #ffffff !important;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(15, 61, 104, 0.25);
+    }
+    .btn-watch-now:hover {
+      background: #5b264c;
+      transform: translateY(-1px);
+    }
+    .webinarDetailPage {
+      padding: 60px 0 40px 0;
+      background: #ffffff;
+    }
+    .webinarTopSec {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2.2rem 2.5rem;
+      border: 1px solid rgba(151, 157, 170, 0.2);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      margin-bottom: 3.5rem;
+    }
+    .webinarTopSec p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #334155;
+      margin-bottom: 1.25rem;
+    }
+    .webinarTopSec h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f3d68;
+      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .webinarTopSec ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .webinarTopSec ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+      color: #475569;
+    }
+    .webinarTopSec ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #0f3d68;
+      font-weight: 700;
+    }
+    .teamSecondarySec {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: flex-start !important;
+      padding: 1.5rem !important;
+      border-radius: 1rem !important;
+      box-shadow: 10px 10px 25px rgba(0, 0, 0, 0.06) !important;
+      background-color: #ffffff !important;
+      margin-bottom: 2.25rem !important;
+      border: 1px solid rgba(151, 157, 170, 0.19) !important;
+      justify-content: space-between !important;
+      transition: transform 0.25s ease;
+    }
+    .teamSecondarySec:hover {
+      transform: translateY(-2px);
+    }
+    .teamSecondarySec .teamPicSec {
+      width: 280px !important;
+      min-width: 280px !important;
+      padding: 0 35px 0 0 !important;
+      flex-shrink: 0 !important;
+    }
+    .teamSecondarySec .teamPicSec img {
+      border-radius: 12px !important;
+      width: 100% !important;
+      max-width: 245px !important;
+      height: auto !important;
+      display: block !important;
+    }
+    .teamSecondarySec .teamDataSec {
+      flex: 1 1 auto !important;
+      background: #fafafb !important;
+      border-radius: 10px !important;
+      padding: 1.25rem 2rem 1.8rem 2rem !important;
+    }
+    .teamSecondarySec .teamDataSec h4 {
+      color: #0f3d68;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .teamSecondarySec .teamDataSec p {
+      color: #475569;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 0.75rem;
+    }
+    @media (max-width: 991px) {
+      .teamSecondarySec {
+        flex-direction: column !important;
+      }
+      .teamSecondarySec .teamPicSec {
+        width: 100% !important;
+        margin-bottom: 1.5rem !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="main">
+
+<header>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-xl d-flex align-items-center justify-content-between">
+      <a class="navbar-brand header_logo" href="index.html">
+        <img src="images/sysarcnewlogo.jpg" alt="sysarcnewlogo">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div>
+        <nav id="mainNav">
+          <div class="nav-inner">
+            <ul class="nav-list" id="desktopNav"></ul>
+            <div class="nav-cta-wrap" id="desktopCta"></div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+          <div class="mob-menu" id="mobileNav"></div>
+        </nav>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Banner -->
+<section class="webinarDetailBanner">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <h1 class="webinar-hero-title">Key Ingredient to Reduce NPA</h1>
+        <p class="webinar-hero-para">Discover effective strategies and tools that help financial institutions minimize Non-Performing Assets and improve loan portfolio health.</p>
+        <div class="d-flex align-items-center gap-4 text-white">
+          <span><i class="bi bi-calendar3 me-2"></i>12th June, 2020</span>
+          <span><i class="bi bi-clock me-2"></i>30 Minutes</span>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="webinar-reg-card">
+          <h3>Register to watch the video</h3>
+          <p class="sub">Fill out the quick form below to unlock the full recorded session.</p>
+          <form onsubmit="event.preventDefault(); alert('Thank you for registering! The webinar recording link has been sent to your email.');">
+            <label class="webinar-field-label">Full Name</label>
+            <input type="text" class="webinar-field-input" placeholder="Enter your full name" required>
+            <label class="webinar-field-label">Work Email</label>
+            <input type="email" class="webinar-field-input" placeholder="Enter your work email" required>
+            <button type="submit" class="btn-watch-now">Watch Now</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Content & Speakers -->
+<section class="webinarDetailPage">
+  <div class="container">
+    <div class="webinarTopSec">
+      <p><strong>NPA -</strong> an occurrence every lender is quite familiar with, strives to avoid but invariably experiences despite the best safeguards instituted against it. Kailash discusses the concept in easy-to-understand terms and suggests simple guidelines to adhere to for minimizing NPA.</p>
+      <p>Presenting our webinar on NPAs conducted by Shweta Mainale and our SME - Kailash Pai.</p>
+      <h4>Key Takeaways:</h4>
+      <ul>
+        <li>NPA fundamentals</li>
+        <li>Implications of NPA in a system</li>
+        <li>Measures to prevent and control NPA</li>
+        <li>Various recovery measures</li>
+      </ul>
+    </div>
+
+    <div class="section-title mb-4">
+      <h2><span>Speakers</span> &amp; Session <span>Moderator</span></h2>
+    </div>
+
+    <!-- Speaker: Kailash Pai -->
+    <div class="teamSecondarySec">
+      <div class="teamPicSec">
+        <img src="images/kailash_speaker.jpg" alt="Mr. Kailash Pai">
+      </div>
+      <div class="teamDataSec">
+        <h4>Speaker: Mr. Kailash Pai</h4>
+        <p>Kailash Pai, an ardent finance professional with a solid educational background (Chartered Accountant) has worked his way up the ladder in his professional career.</p>
+        <p>Hailing from a family of financial experts, Kailash began his journey at SysArc as a Business Analyst for LMS solution and collection systems.</p>
+        <p>His thorough professionalism and astute working style paved way for him to climb up the ladder as Product Manager for LMS platform.</p>
+      </div>
+    </div>
+
+    <!-- Moderator: Shweta Mainale -->
+    <div class="teamSecondarySec">
+      <div class="teamPicSec">
+        <img src="images/shweta_moderator.jpg" alt="Ms. Shweta Mainale">
+      </div>
+      <div class="teamDataSec">
+        <h4>Moderator: Ms. Shweta Mainale</h4>
+        <p>Shweta is a B.Tech, MBA graduate with specialization in Finance and Operations.</p>
+        <p>She has nearly 6 years of working experience with IT companies - Accenture, Wipro and SysArc working predominantly in financial domain.</p>
+        <p>She helms the position of Project Manager with SysArc for the past 1 year effectively addressing customer needs to ensure customer delight and satisfaction in the first place.</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="webinars.html" class="btn btn-outline-primary px-4 py-2" style="border-radius:30px;font-weight:600;">← Back to Webinar Series</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer_top">
+    <div class="container">
+      <div class="footer_top_inner">
+        <div class="footer_top_left">
+          <div class="footer_top_left_text">
+            <div class="footer_top_logo">
+              <img src="images/sysarc_footer_logo.jpg" alt="sysarc_footer_logo">
+            </div>
+            <p>SysArc Infomatix provides smart digital lending solutions that automate processes, digitize workflows, and connect you with modern FinTech services.</p>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#banner_demo1">Get Quote</button>
+          </div>
+          <div class="socialMediaLink">
+            <h5>Connect on social network</h5>
+            <ul>
+              <li><a href="https://www.facebook.com/SysArcInfomatix/"><img src="images/facebook-icon.svg" alt="facebook"></a></li>
+              <li><a href="https://twitter.com/Sysarcinfomatix"><img src="images/x-icon.svg" alt="twitter"></a></li>
+              <li><a href="https://www.linkedin.com/company/sysarc-infomatix"><img src="images/linkedin-icon.svg" alt="linkedin"></a></li>
+              <li><a href="https://www.instagram.com/sysarcinfomatix/"><img src="images/instagram-icon.svg" alt="instagram"></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer_top_center">
+          <div class="row">
+            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4">
+              <div class="footer_center">
+                <h6>Company</h6>
+                <ul>
+                  <li>
+                    <a href="company.html">About Us</a>
+                  </li>
+                  <li>
+                    <a href="management-team.html">Management Team</a>
+                  </li>
+                  <li>
+                    <a href="careers.html">Career</a>
+                  </li>
+                  <li>
+                    <a href="https://sysarcinfomatix.com/blog/">Blog</a>
+                  </li>
+                  <li>
+                    <a href="case-studies.html">Case Studies</a>
+                  </li>
+                  <li>
+                    <a href="webinars.html">Webinars</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4">
+              <div class="footer_center">
+                <h6>Our Products</h6>
+                <ul>
+                  <li>
+                    <a href="lendperfect-suite.html">LEND<em>perfect</em> Suite</a>
+                  </li>
+                  <li>
+                    <a href="fundperfect.html">FUND<em>perfect</em></a>
+                  </li>
+                  <li>
+                    <a href="https://connectperfect.io/">CONNECT<em>perfect</em></a>
+                  </li>
+                  <li>
+                    <a href="isoperfect.html">ISO<em>perfect</em></a>
+                  </li>
+                  <li>
+                    <a href="safe.html">SAFE</a>
+                  </li>
+                  <li>
+                    <a href="papl.html">PAPL</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4">
+              <div class="footer_center">
+                <h6>Our Solutions</h6>
+                <ul>
+                  <li>
+                    <a href="lendperfect-loan-origination-software.html">Loan Origination</a>
+                  </li>
+                  <li>
+                    <a href="loan-management-system.html">Loan Management</a>
+                  </li>
+                  <li>
+                    <a href="safe.html">Locker Management</a>
+                  </li>
+                  <li>
+                    <a href="online-solution.html">Online & Mobility Solution</a>
+                  </li>
+                  <li>
+                    <a href="fundperfect.html">Merchant Cash Advance</a>
+                  </li>
+                  <li>
+                    <a href="https://connectperfect.io">API Bus</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer_top_right">
+          <h6>For Business</h6>
+          <div class="footer_top_right_flex">
+            <div class="footer_top_right_box">
+              <label>Phone</label>
+              <ul>
+                <li><div class="footer_L"><img src="images/phone-icon-red.svg" alt="phone"></div><div class="footer_R"><a href="tel:+917200369162">+91-7200369162 </a><span>(Sales)</span></div></li>
+                <li><div class="footer_L"><img src="images/phone-icon-red.svg" alt="phone"></div><div class="footer_R"><a href="tel:+918939071313">+91-8939071313</a> <span>(HR)</span></div></li>
+              </ul>
+            </div>
+            <div class="footer_top_right_box">
+              <label>Email</label>
+              <ul>
+                <li><div class="footer_L"><img src="images/email-icon-blue.svg" alt="email"></div><div class="footer_R"><a href="mailto:sales@sysarcinfomatix.com">sales@sysarcinfomatix.com</a><span>(Sales)</span></div></li>
+                <li><div class="footer_L"><img src="images/email-icon-blue.svg" alt="email"></div><div class="footer_R"><a href="mailto:hr@sysarcinfomatix.com">hr@sysarcinfomatix.com</a><span>(HR)</span></div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer_bottom">
+        <div class="container d-md-flex justify-content-between">
+          <p>© <span id="year"></span> SysArc Infomatix. All rights reserved.</p>
+          <ul>
+            <li><a href="customers-partners.html">Customers &amp; Partners</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms of Use</a></li>
+            <li><a href="responsible-disclosure.html">Responsible disclosure</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

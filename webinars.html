@@ -3,24 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sysarc Infomatix – Webinars</title>
+  <title>Digital Lending Webinars | Banking &amp; FinTech Insights - SysArc Infomatix</title>
+  <meta name="description" content="Explore SysArc's expert-led webinars covering digital lending, NPA reduction, POS lending, and FinTech innovations. Watch on-demand sessions.">
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
   
   <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
   <link rel="stylesheet" type="text/css" href="css/style.css">
   <link rel="stylesheet" type="text/css" href="css/header_menu.css">
-   
 
   <script src="js/bootstrap.bundle.min.js"></script>
- 
   <script src="js/aos.js"></script>
-  <script src="js/custom.js"></script>
+  <script src="js/custom.js" defer></script>
   <script src="js/aplicationMenu.js"></script>
-
 </head>
 <body>
-
-
 
 <div class="main">
 
@@ -41,42 +37,34 @@
     </button>
 
     <!-- MAIN NAV -->
-    <!-- <div class="collapse navbar-collapse justify-content-end" id="mainNav"> -->
-      <div class="">
-        <nav id="mainNav">
-          <div class="nav-inner">
-            <!-- Brand -->
-            <!-- <a class="brand" href="#"><span>loan</span>perfect</a> -->
+    <div class="">
+      <nav id="mainNav">
+        <div class="nav-inner">
+          <!-- Desktop nav list (rendered by JS) -->
+          <ul class="nav-list" id="desktopNav"></ul>
 
-            <!-- Desktop nav list (rendered by JS) -->
-            <ul class="nav-list" id="desktopNav"></ul>
+          <!-- Desktop CTA (rendered by JS) -->
+          <div class="nav-cta-wrap" id="desktopCta"></div>
 
-            <!-- Desktop CTA (rendered by JS) -->
-            <div class="nav-cta-wrap" id="desktopCta"></div>
+          <!-- Hamburger (mobile) -->
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
 
-            <!-- Hamburger (mobile) -->
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-              <span></span>
-              <span></span>
-              <span></span>
-            </button>
-          </div>
-
-          <!-- Mobile menu (rendered by JS) -->
-          <div class="mob-menu" id="mobileNav"></div>
-        </nav>
-     
+        <!-- Mobile menu (rendered by JS) -->
+        <div class="mob-menu" id="mobileNav"></div>
+      </nav>
     </div><!-- /navbar-collapse -->
   </div>
 </nav>
 </header>
 
-<!-- AOS Animation JS -->
-
 <!-- ================================================================
       Sub Page Banner Start
 ================================================================ -->
-
 <section class="subpage_banner">
     <div class="banner_content">
         <h1>Webinar Series</h1>
@@ -84,40 +72,37 @@
     </div>
     <div class="subpage_banner_bottom"></div>
 </section>
-
-
-
 <!-- ================================================================
       Sub Page Banner End
 ================================================================ -->
 
-<section id="loanProducts" class="loanProducts_section">
+<section id="loanProducts" class="loanProducts_section" style="padding: 60px 0 80px;">
   <div class="container">
-    <div class="">
-      <p class="sec-sub">In light of the economic and market climate, SysArc as a responsible organization/thought-leader aims to create financial awareness and literacy amidst turbulent times. As a token of our support to the BFSI/lending community, we would like to commence a webinar series to shed light on the financial, banking themes that requires meticulous planning and strategy.</p>
-      <p>We hope these webinars will influence many more financial/banking professionals and imbibe in them the knowledge necessary to take swift, meaningful decisions going forward.</p>
-      <p>We are in this together, let us help each other move mountains.</p>
+    <div class="text-center mx-auto" style="max-width: 980px; margin-bottom: 4rem;">
+      <p class="sec-sub" style="font-size: 1.05rem; line-height: 1.7; color: #4a5568; margin-bottom: 1.25rem;">In light of the economic and market climate, SysArc as a responsible organization/thought-leader aims to create financial awareness and literacy amidst turbulent times. As a token of our support to the BFSI/lending community, we would like to commence a webinar series to shed light on the financial, banking themes that requires meticulous planning and strategy.</p>
+      <p style="font-size: 1.05rem; line-height: 1.7; color: #4a5568; margin-bottom: 1.25rem;">We hope these webinars will influence many more financial/banking professionals and imbibe in them the knowledge necessary to take swift, meaningful decisions going forward.</p>
+      <p style="font-size: 1.05rem; line-height: 1.7; color: #4a5568; font-weight: 500;">We are in this together, let us help each other move mountains.</p>
     </div>
 
     <ul class="webinars_list">
         <li>
             <div class="webinars_list_left">
-                <img src="images/webinars_1.jpg" alt="webinars">
+                <img src="images/webinar_npa_finance.jpg" alt="Key ingredients to reduce NPA">
             </div>
             <div class="webinars_list_right">
                 <h2>Key ingredients to reduce NPA</h2>
                 <h5><strong>Date:</strong> 12th June, 2020</h5>
                 <h5><strong>Duration:</strong> 30 minutes</h5>
                 <p><strong>NPA -</strong> an occurrence every lender is quite familiar with, strives to avoid but invariably experiences despite the best safeguards instituted against it. Kailash discusses the concept in easy-to-understand terms and suggests simple guidelines to adhere to for minimizing NPA.</p>
-                <a href="webinars.html" target="_self" class="fl-button" role="button">
-							<span class="fl-button-text">Know More</span>
-					</a>
+                <a href="key-ingredients-to-reduce-npa.html" target="_self" class="fl-button" role="button">
+                    <span class="fl-button-text">Know More</span>
+                </a>
             </div>
         </li>
 
-         <li>
+        <li>
             <div class="webinars_list_left">
-                <img src="images/webinars_1.jpg" alt="webinars">
+                <img src="images/webinar_pos_mca.jpg" alt="Merchant Cash Advance - POS Based Lending">
             </div>
             <div class="webinars_list_right">
                 <h2>Merchant Cash Advance - POS Based Lending</h2>
@@ -153,16 +138,16 @@
             <h5>Connect on social network</h5>
             <ul class="">
               <li>
-                <a href="https://www.facebook.com/SysArcInfomatix/"><img src="images/facebook-icon.svg" alt="facebook-icon"></a>
+                <a href="https://www.facebook.com/SysArcInfomatix/" target="_blank" rel="noopener"><img src="images/facebook-icon.svg" alt="facebook-icon"></a>
               </li>
               <li>
-                <a href="https://twitter.com/Sysarcinfomatix"><img src="images/x-icon.svg" alt="x-icon"></a>
+                <a href="https://twitter.com/Sysarcinfomatix" target="_blank" rel="noopener"><img src="images/x-icon.svg" alt="x-icon"></a>
               </li>
               <li>
-                <a href="https://www.linkedin.com/company/sysarc-infomatix"><img src="images/linkedin-icon.svg" alt="linkedin-icon"></a>
+                <a href="https://www.linkedin.com/company/sysarc-infomatix" target="_blank" rel="noopener"><img src="images/linkedin-icon.svg" alt="linkedin-icon"></a>
               </li>
               <li>
-                <a href="https://www.instagram.com/sysarcinfomatix/"><img src="images/instagram-icon.svg" alt="instagram-icon"></a>
+                <a href="https://www.instagram.com/sysarcinfomatix/" target="_blank" rel="noopener"><img src="images/instagram-icon.svg" alt="instagram-icon"></a>
               </li>
             </ul>
           </div>
@@ -174,7 +159,7 @@
                 <h6>Company</h6>
                 <ul>
                   <li>
-                    <a href="company.html">About US</a>
+                    <a href="company.html">About Us</a>
                   </li>
                   <li>
                     <a href="management-team.html">Management Team</a>
@@ -189,7 +174,7 @@
                     <a href="case-studies.html">Case Studies</a>
                   </li>
                   <li>
-                    <a href="contact-us.html">Contact Us</a>
+                    <a href="webinars.html">Webinars</a>
                   </li>
                 </ul>
               </div>
@@ -221,7 +206,7 @@
             </div>
             <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4">
               <div class="footer_center">
-                <h6>Company</h6>
+                <h6>Our Solutions</h6>
                 <ul>
                   <li>
                     <a href="lendperfect-loan-origination-software.html">Loan Origination</a>
@@ -248,464 +233,126 @@
         </div>
         <div class="footer_top_right">
           <h6>For Business</h6>
-          <div class="footer_top_right_flex">
-            <div class="footer_top_right_box">
-            <label for="">Phone</label>
-            <ul>
-              <li>
-                <div class="footer_L">
-                  <img src="images/phone-icon-red.svg" alt="phone-icon-red">
-                </div>
-                <div class="footer_R">
-                  <a href="tel:+917200369162">+91-7200369162 </a><span>(Sales)</span>
-                </div>
-              </li>
-              <li>
-                <div class="footer_L">
-                  <img src="images/phone-icon-red.svg" alt="phone-icon-red">
-                </div>
-                <div class="footer_R">
-                  <a href="tel:+918939071313">+91-8939071313</a> <span>(HR)</span>
-                </div>
-              </li>
-            </ul>
+          <div class="footer_top_right_main">
+            <label>Phone</label>
+            <div class="footer_top_right_text">
+              <div class="footer_top_right_text_icon">
+                <img src="images/phone-icon-red.svg" alt="phone-icon-red">
+              </div>
+              <div class="footer_top_right_text_link">
+                <a href="tel:+917200369162">+91-7200369162 (Sales)</a>
+              </div>
             </div>
-            <div class="footer_top_right_box">
-            <label for="">Email</label>
-            <ul>
-              <li>
-                <div class="footer_L">
-                  <img src="images/phone-icon-red.svg" alt="phone-icon-red">
-                </div>
-                <div class="footer_R">
-                  <a href="mailto:sales@sysarcinfomatix.com">sales@sysarcinfomatix.com</a> <span>(Sales)</span>
-                </div>
-              </li>
-              <li>
-                <div class="footer_L">
-                  <img src="images/phone-icon-red.svg" alt="phone-icon-red">
-                </div>
-                <div class="footer_R">
-                  <a href="mailto:hr@sysarcinfomatix.com">hr@sysarcinfomatix.com</a> <span>(HR)</span>
-                </div>
-              </li>
-            </ul>
+            <div class="footer_top_right_text">
+              <div class="footer_top_right_text_icon">
+                <img src="images/phone-icon-red.svg" alt="phone-icon-red">
+              </div>
+              <div class="footer_top_right_text_link">
+                <a href="tel:+918939071313">+91-8939071313 (HR)</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer_top_right_main">
+            <label>Email</label>
+            <div class="footer_top_right_text">
+              <div class="footer_top_right_text_icon">
+                <img src="images/email-icon-blue.svg" alt="email-icon-blue">
+              </div>
+              <div class="footer_top_right_text_link">
+                <a href="mailto:sales@sysarcinfomatix.com">sales@sysarcinfomatix.com (Sales)</a>
+              </div>
+            </div>
+            <div class="footer_top_right_text">
+              <div class="footer_top_right_text_icon">
+                <img src="images/email-icon-blue.svg" alt="email-icon-blue">
+              </div>
+              <div class="footer_top_right_text_link">
+                <a href="mailto:hr@sysarcinfomatix.com">hr@sysarcinfomatix.com (HR)</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
+
   <div class="footer_bottom">
     <div class="container">
-      <div class="row">
-        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6">
-          <div class="footer_bottom_left">© 2025 SysArc Infomatix. All rights reserved.</div>
+      <div class="footer_bottom_inner">
+        <div class="footer_bottom_left">
+          <p>© 2026 SysArc Infomatix. All rights reserved.</p>
         </div>
-        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6">
-          <div class="footer_bottom_right">
-            <ul>
-              <li>
-                <a href="customers-partners.html">Customers & Partners</a>
-              </li>
-              <li>
-                <a href="privacy-policy.html">Privacy Policy</a>
-              </li>
-              <li>
-                <a href="terms-and-conditions.html">Terms of Use</a>
-              </li>
-              <li>
-                <a href="responsible-disclosure.html">Responsible disclosure</a>
-              </li>
-            </ul>
-          </div>
+        <div class="footer_bottom_right">
+          <ul>
+            <li>
+              <a href="customers-partners.html">Customers & Partners</a>
+            </li>
+            <li>
+              <a href="privacy-policy.html">Privacy Policy</a>
+            </li>
+            <li>
+              <a href="terms-and-conditions.html">Terms of Use</a>
+            </li>
+            <li>
+              <a href="responsible-disclosure.html">Responsible disclosure</a>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
   </div>
 </footer>
-</div>
 
-
-<!-- Modal Popup -->
-<div class="modal fade" id="banner_demo1" tabindex="-1" aria-labelledby="sysarcQuoteModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered" style="max-width: 530px; margin: 1.75rem auto;">
-    <div class="modal-content sysarc-quote-modal-content">
-      <button type="button" class="sysarc-quote-close-btn" data-bs-dismiss="modal" aria-label="Close">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M1 1L11 11M1 11L11 1" stroke="#455364" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-      </button>
-      
-      <div class="sysarc-quote-header">
-        Fields marked with an <span class="sysarc-req">*</span> are required
+<!-- Modal -->
+<div class="modal fade" id="banner_demo1" tabindex="-1" aria-labelledby="banner_demo1Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="banner_demo1Label">Get In Touch</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      
-      <form id="quoteModalForm" method="POST" action="mailer.php" novalidate>
-        <input type="hidden" name="form_type" value="quote">
-        <!-- Anti-Spam Honeypot -->
-        <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
-          <input type="text" name="website" tabindex="-1" autocomplete="off">
-        </div>
-
-        <div class="sysarc-quote-grid">
-          <div class="sysarc-quote-field">
-            <label class="sysarc-quote-label" for="quote_first_name">FIRST NAME <span class="sysarc-req">*</span></label>
-            <input type="text" id="quote_first_name" name="first_name" class="sysarc-quote-input" required autocomplete="given-name">
-            <div class="sysarc-invalid-feedback">First name is required.</div>
+      <div class="modal-body">
+        <form id="getInTouchForm" method="POST" action="contact_form_handler.php">
+          <div class="form_box">
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="form-group mb-3">
+                  <input type="text" name="name" class="form-control" placeholder="Name *" required>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group mb-3">
+                  <input type="text" name="organization" class="form-control" placeholder="Organization *" required>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group mb-3">
+                  <input type="email" name="email" class="form-control" placeholder="Email Address *" required>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group mb-3">
+                  <input type="tel" name="phone" class="form-control" placeholder="Phone Number *" required>
+                </div>
+              </div>
+              <div class="col-sm-12">
+                <div class="form-group mb-3">
+                  <textarea name="message" class="form-control" rows="4" placeholder="Briefly describe what you are looking for *" required></textarea>
+                </div>
+              </div>
+              <div class="col-sm-12 text-center">
+                <button type="submit" class="btn btn-primary px-5">Submit</button>
+              </div>
+            </div>
           </div>
-          
-          <div class="sysarc-quote-field">
-            <label class="sysarc-quote-label" for="quote_last_name">LAST NAME <span class="sysarc-req">*</span></label>
-            <input type="text" id="quote_last_name" name="last_name" class="sysarc-quote-input" required autocomplete="family-name">
-            <div class="sysarc-invalid-feedback">Last name is required.</div>
-          </div>
-        </div>
-
-        <div class="sysarc-quote-grid">
-          <div class="sysarc-quote-field">
-            <label class="sysarc-quote-label" for="quote_email">EMAIL ADDRESS <span class="sysarc-req">*</span></label>
-            <input type="email" id="quote_email" name="email" class="sysarc-quote-input" required autocomplete="email">
-            <div class="sysarc-invalid-feedback">Valid email address is required.</div>
-          </div>
-          
-          <div class="sysarc-quote-field">
-            <label class="sysarc-quote-label" for="quote_phone">PHONE NUMBER <span class="sysarc-req">*</span></label>
-            <input type="tel" id="quote_phone" name="phone" class="sysarc-quote-input" required autocomplete="tel">
-            <div class="sysarc-invalid-feedback">Valid phone number is required.</div>
-          </div>
-        </div>
-
-        <div class="sysarc-quote-field sysarc-full-width">
-          <label class="sysarc-quote-label" for="quote_company">COMPANY NAME <span class="sysarc-req">*</span></label>
-          <input type="text" id="quote_company" name="company" class="sysarc-quote-input" required autocomplete="organization">
-          <div class="sysarc-invalid-feedback">Company name is required.</div>
-        </div>
-
-        <!-- 3-Column Product & Service Checkboxes -->
-        <div class="sysarc-quote-checkbox-cols">
-          <div class="sysarc-check-col">
-            <div class="sysarc-col-heading">LENDperfect</div>
-            <label class="sysarc-check-option">
-              <input type="checkbox" name="lendperfect[]" value="LOS">
-              <span>LOS</span>
-            </label>
-            <label class="sysarc-check-option">
-              <input type="checkbox" name="lendperfect[]" value="LMS">
-              <span>LMS</span>
-            </label>
-            <label class="sysarc-check-option">
-              <input type="checkbox" name="lendperfect[]" value="NPA & Monitoring">
-              <span>NPA &amp; Monitoring</span>
-            </label>
-            <label class="sysarc-check-option">
-              <input type="checkbox" name="lendperfect[]" value="Online & Tab">
-              <span>Online &amp; Tab</span>
-            </label>
-          </div>
-
-          <div class="sysarc-check-col">
-            <div class="sysarc-col-heading">Other Products</div>
-            <label class="sysarc-check-option">
-              <input type="checkbox" name="other_products[]" value="FUNDperfect">
-              <span><strong>FUND</strong><i>perfect</i></span>
-            </label>
-            <label class="sysarc-check-option">
-              <input type="checkbox" name="other_products[]" value="CONNECTperfect">
-              <span><strong>CONNECT</strong><i>perfect</i></span>
-            </label>
-            <label class="sysarc-check-option">
-              <input type="checkbox" name="other_products[]" value="SAFE">
-              <span>SAFE</span>
-            </label>
-            <label class="sysarc-check-option">
-              <input type="checkbox" name="other_products[]" value="CCPS">
-              <span>CCPS</span>
-            </label>
-          </div>
-
-          <div class="sysarc-check-col">
-            <div class="sysarc-col-heading">Services</div>
-            <label class="sysarc-check-option">
-              <input type="checkbox" name="services[]" value="QA & Testing">
-              <span>QA &amp;amp; Testing</span>
-            </label>
-            <label class="sysarc-check-option">
-              <input type="checkbox" name="services[]" value="Channel Sales">
-              <span>Channel Sales</span>
-            </label>
-          </div>
-        </div>
-
-        <div id="quoteModalStatus" class="sysarc-quote-status" role="status" aria-live="polite"></div>
-
-        <div class="sysarc-quote-btn-wrap">
-          <button type="submit" id="quoteModalSubmitBtn" class="sysarc-quote-submit-btn">Get Quote</button>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
   </div>
 </div>
 
-<style>
-.sysarc-quote-modal-content {
-  background-color: #ffffff !important;
-  border-radius: 16px !important;
-  border: none !important;
-  padding: 24px 28px 22px !important;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.18) !important;
-  position: relative !important;
-  font-family: inherit;
-}
-.sysarc-quote-close-btn {
-  position: absolute !important;
-  top: 16px !important;
-  right: 18px !important;
-  width: 30px !important;
-  height: 30px !important;
-  border-radius: 50% !important;
-  border: 1px solid #455364 !important;
-  background: transparent !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  cursor: pointer !important;
-  padding: 0 !important;
-  transition: all 0.2s ease !important;
-  z-index: 10 !important;
-}
-.sysarc-quote-close-btn:hover {
-  background-color: #f1f5f9 !important;
-  border-color: #1e293b !important;
-}
-.sysarc-quote-header {
-  color: #5e1d46 !important;
-  font-size: 16px !important;
-  font-weight: 600 !important;
-  margin-bottom: 16px !important;
-  padding-right: 32px !important;
-  line-height: 1.3 !important;
-}
-.sysarc-req {
-  color: #d32f2f !important;
-  font-weight: 700 !important;
-}
-.sysarc-quote-grid {
-  display: flex !important;
-  gap: 14px !important;
-  margin-bottom: 8px !important;
-}
-.sysarc-quote-field {
-  flex: 1 1 50% !important;
-  margin-bottom: 8px !important;
-}
-.sysarc-full-width {
-  flex: 1 1 100% !important;
-  width: 100% !important;
-}
-.sysarc-quote-label {
-  display: block !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  color: #3b4a5c !important;
-  margin-bottom: 5px !important;
-  letter-spacing: 0.5px !important;
-  text-transform: uppercase !important;
-}
-.sysarc-quote-input {
-  width: 100% !important;
-  height: 38px !important;
-  background-color: #f7f7f7 !important;
-  border: 1px solid #c4c4c4 !important;
-  border-radius: 4px !important;
-  padding: 6px 12px !important;
-  font-size: 14px !important;
-  color: #212529 !important;
-  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
-  box-sizing: border-box !important;
-}
-.sysarc-quote-input:focus {
-  border-color: #5e1d46 !important;
-  background-color: #ffffff !important;
-  box-shadow: 0 0 0 2px rgba(94, 29, 70, 0.15) !important;
-  outline: none !important;
-}
-.sysarc-quote-input.is-invalid {
-  border-color: #dc2626 !important;
-  background-color: #fef2f2 !important;
-}
-.sysarc-invalid-feedback {
-  display: none;
-  color: #dc2626 !important;
-  font-size: 11px !important;
-  margin-top: 3px !important;
-  font-weight: 500 !important;
-}
-.sysarc-quote-checkbox-cols {
-  display: flex !important;
-  justify-content: space-between !important;
-  gap: 12px !important;
-  margin-top: 12px !important;
-  margin-bottom: 14px !important;
-}
-.sysarc-check-col {
-  flex: 1 1 33.33% !important;
-}
-.sysarc-col-heading {
-  font-size: 14px !important;
-  font-weight: 700 !important;
-  color: #3b4a5c !important;
-  margin-bottom: 8px !important;
-}
-.sysarc-check-option {
-  display: flex !important;
-  align-items: center !important;
-  margin-bottom: 7px !important;
-  cursor: pointer !important;
-  font-size: 13px !important;
-  color: #3b4a5c !important;
-  line-height: 1.3 !important;
-}
-.sysarc-check-option input[type="checkbox"] {
-  width: 16px !important;
-  height: 16px !important;
-  margin-right: 8px !important;
-  accent-color: #5e1d46 !important;
-  cursor: pointer !important;
-  border-radius: 3px !important;
-  flex-shrink: 0 !important;
-}
-.sysarc-check-option span {
-  user-select: none !important;
-}
-.sysarc-quote-btn-wrap {
-  text-align: center !important;
-  margin-top: 6px !important;
-}
-.sysarc-quote-submit-btn {
-  background-color: #5e1d46 !important;
-  color: #ffffff !important;
-  border: none !important;
-  border-radius: 100px !important;
-  font-size: 15px !important;
-  font-weight: 600 !important;
-  padding: 10px 42px !important;
-  cursor: pointer !important;
-  box-shadow: 0 4px 12px rgba(94, 29, 70, 0.25) !important;
-  transition: all 0.2s ease !important;
-  display: inline-block !important;
-}
-.sysarc-quote-submit-btn:hover {
-  background-color: #491536 !important;
-  box-shadow: 0 6px 16px rgba(94, 29, 70, 0.35) !important;
-  transform: translateY(-1px) !important;
-}
-.sysarc-quote-submit-btn:disabled {
-  opacity: 0.7 !important;
-  cursor: not-allowed !important;
-  transform: none !important;
-}
-.sysarc-quote-status .alert {
-  padding: 8px 12px !important;
-  font-size: 12px !important;
-  border-radius: 6px !important;
-  margin-bottom: 10px !important;
-}
-@media (max-width: 576px) {
-  .sysarc-quote-grid {
-    flex-direction: column !important;
-    gap: 0 !important;
-    margin-bottom: 0 !important;
-  }
-  .sysarc-quote-checkbox-cols {
-    flex-direction: column !important;
-    gap: 12px !important;
-  }
-}
-</style>
+</div><!-- /main -->
 
-<script>
-(function() {
-  const form = document.getElementById("quoteModalForm");
-  if (!form) return;
-  const submitBtn = document.getElementById("quoteModalSubmitBtn");
-  const statusBox = document.getElementById("quoteModalStatus");
-  const NAME_RE = /^[a-zA-Z\s'-]{2,50}$/;
-  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const PHONE_RE = /^[+]?[\d\s\-().]{7,20}$/;
-
-  form.addEventListener("submit", function(e) {
-    e.preventDefault();
-    if (statusBox) statusBox.innerHTML = "";
-
-    const fn = form.querySelector("#quote_first_name");
-    const ln = form.querySelector("#quote_last_name");
-    const ph = form.querySelector("#quote_phone");
-    const em = form.querySelector("#quote_email");
-    const co = form.querySelector("#quote_company");
-    const hp = form.querySelector('input[name="website"]');
-
-    if (hp && hp.value.trim() !== "") {
-      window.location.href = "form-submission-success-page.html";
-      return;
-    }
-
-    let valid = true;
-    function checkField(el, isErr) {
-      if (!el) return;
-      el.classList.toggle("is-invalid", isErr);
-      const fb = el.parentElement.querySelector(".sysarc-invalid-feedback");
-      if (fb) fb.style.display = isErr ? "block" : "none";
-      if (isErr) valid = false;
-    }
-
-    checkField(fn, !fn || fn.value.trim() === "" || !NAME_RE.test(fn.value.trim()));
-    checkField(ln, !ln || ln.value.trim() === "" || !NAME_RE.test(ln.value.trim()));
-    checkField(em, !em || em.value.trim() === "" || !EMAIL_RE.test(em.value.trim()));
-    checkField(ph, !ph || ph.value.trim() === "" || !PHONE_RE.test(ph.value.trim()));
-    checkField(co, !co || co.value.trim().length < 2);
-
-    if (!valid) {
-      if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">Please fill in all required fields marked with an asterisk (*).</div>';
-      return;
-    }
-
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.innerText = "Submitting...";
-    }
-
-    const formData = new FormData(form);
-
-    fetch("mailer.php", {
-      method: "POST",
-      body: formData,
-      headers: { "X-Requested-With": "XMLHttpRequest" }
-    })
-    .then(r => r.json().catch(() => { throw new Error("Unexpected server response"); }))
-    .then(data => {
-      if (data.success) {
-        window.location.href = "form-submission-success-page.html";
-      } else {
-        if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">' + (data.message || 'Error sending request.') + '</div>';
-      }
-    })
-    .catch(err => {
-      if (statusBox) statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">Connection error. Please try again.</div>';
-    })
-    .finally(() => {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerText = "Get Quote";
-      }
-    });
-  });
-})();
-</script>
-
-<!-- Bootstrap 5 JS -->
- <script src="js/carousel-logo.js"></script>
-
-<script>
-  AOS.init();
-</script>
+</body>
+</html>

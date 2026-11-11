@@ -3366,17 +3366,26 @@ width: 220px;
 /************ case-studies page End **********/
 
 /************ Webinars page Start **********/
-.webinars_list{}
+.webinars_list{
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
 .webinars_list li{
-      border-radius: 1.5rem;
-    background-color: #fff8fc;
-    padding: 2.5rem;
-    position: sticky;
-    top: 90px;
-    border: 3px solid #f9eef4;
-    margin-bottom: 4rem;
-    display: flex;
-    gap: 10px;
+  border-radius: 1.5rem;
+  background-color: #fff8fc;
+  padding: 2.5rem;
+  border: 3px solid #f9eef4;
+  margin-bottom: 3.5rem;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.webinars_list li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
 }
 .webinars_list li:nth-child(even){
   background-color: #ecf0f2;
@@ -3384,67 +3393,112 @@ width: 220px;
 }
 
 .webinars_list_left{
-width: 33.33%;
-height: 280px;
-background: #fff;
-    padding: 10px;
-    box-shadow: 0 1px 4px rgba(66, 66, 66, .06), 0 10px 20px rgba(66, 66, 66, .1);
-    border-radius: 8px;
-    transition: all .2s ease-in-out;
-    position: relative;
+  width: 35%;
+  height: 270px;
+  background: #fff;
+  padding: 10px;
+  box-shadow: 0 1px 4px rgba(66, 66, 66, .06), 0 10px 20px rgba(66, 66, 66, .1);
+  border-radius: 8px;
+  transition: all .2s ease-in-out;
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 .webinars_list_left img{
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
 }
 
 .webinars_list_right{
-  width: 66.66%;
-  padding-left: 2rem;
+  width: 65%;
+  padding-left: 1rem;
 }
 .webinars_list_right h2{
-      color: var(--bodycolor);
-    margin-top: -5px;
-    line-height: 1.3;
-    font-size: 2rem;
+  color: var(--bodycolor, #3b4a5c);
+  margin-top: 0;
+  line-height: 1.3;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  font-family: 'Ilisarniq', 'Poppins', sans-serif;
 }
 .webinars_list_right h5{
-  color: var(--Raspberry);
-    font-weight: 600;
-    margin-bottom: 10px;
+  color: var(--Raspberry, #5e1d46);
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
 }
 .webinars_list_right h5 strong{
-  color: var(--bodycolor);
-   font-weight: 600;
+  color: var(--bodycolor, #3b4a5c);
+  font-weight: 600;
 }
 .webinars_list_right p{
-  color: #7a7878;
-  font-size: 14px;
+  color: #555e68;
+  font-size: 14.5px;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
 }
 .webinars_list_right a.fl-button{
-  background-color: var(--Raspberry);
+  background-color: var(--Raspberry, #5e1d46);
   color: #fff;
-  min-width: 160px;
+  min-width: 150px;
   text-align: center;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   display: inline-block;
-  padding: 9px 6px;
-  border-radius: 20px;
-  margin-top:10px
+  padding: 9px 24px;
+  border-radius: 100px;
+  margin-top: 4px;
+  text-decoration: none;
+  transition: all 0.25s ease;
 }
 .webinars_list_right a.fl-button:hover{
-      background-color: var(--Raspberry-hv) !important;
-    color: #fff;
-    animation: wobble .7s ease-in-out both;
-}
-@keyframes wobble {
-    0% {transform: rotate(0deg) translateZ(0)}
-    25% {transform: rotate(3deg) translateZ(0)}
-    50% {transform: rotate(-2deg) translateZ(0)}
-    75% {transform: rotate(1deg) translateZ(0)}
-    100% {transform: rotate(0deg) translateZ(0)}
+  background-color: var(--Raspberry-hv, #471534) !important;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(94, 29, 70, 0.28);
 }
 
+@media (max-width: 991.98px) {
+  .webinars_list li {
+    padding: 2rem;
+    gap: 1.5rem;
+  }
+  .webinars_list_left {
+    width: 40%;
+    height: 250px;
+  }
+  .webinars_list_right {
+    width: 60%;
+    padding-left: 0.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .webinars_list li {
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .webinars_list_left {
+    width: 100%;
+    height: 220px;
+  }
+  .webinars_list_right {
+    width: 100%;
+    padding-left: 0;
+  }
+  .webinars_list_right h2 {
+    font-size: 1.4rem;
+  }
+}
 /************ Webinars page End **********/
 
 

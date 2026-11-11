@@ -26,7 +26,10 @@
     RewriteRule ^ews/?$ early-warning-system-ews [NC,R=301,L]
     RewriteRule ^shishu-mudra-loan-automation/?$ loan-management-system [NC,R=301,L]
     RewriteRule ^lms-social-program/?$ loan-management-system [NC,R=301,L]
-    RewriteRule ^key-ingredients-to-reduce-npa/?$ npa-management-solution [NC,R=301,L]
+    # Webinar Canonical Routes
+    RewriteRule ^webinars/?$ webinars.html [NC,L]
+    RewriteRule ^key-ingredients-to-reduce-npa/?$ key-ingredients-to-reduce-npa.html [NC,L]
+    RewriteRule ^mca-pos-based-lending/?$ mca-pos-based-lending.html [NC,L]
     RewriteRule ^connectperfect/?$ https://connectperfect.io/ [NC,R=301,L]
 
     # Legacy Duplicate Filename Redirects -> Canonical Slugs (301)
