@@ -666,7 +666,7 @@
               <span class="date">${date}</span>
             </div>
             <h1 class="fl-post-title blog-detail-title mb-3">${escapeHTML(title)}</h1>
-            <span class="blog-detail-category badge">${escapeHTML(category)}</span>
+            <span class="blog-detail-category">${escapeHTML(category)}</span>
           </header>
         </div>
         <div class="col-lg-5 col-md-12 mt-4 mt-lg-0">

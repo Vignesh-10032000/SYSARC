@@ -806,7 +806,7 @@ header{
       animation: spinBadges 40s linear infinite;
       z-index: 99;
   }
-  .badge {
+  .badge-orbit .badge {
     position: absolute;
     white-space: nowrap;
     animation: keepUpright 40s linear infinite;
@@ -818,7 +818,7 @@ header{
     border:1px solid var(--primary);
     color: #333;
 }
-.badge b{
+.badge-orbit .badge b{
    color:var(--primary);
 }
 @keyframes spinBadges {
