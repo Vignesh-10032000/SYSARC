@@ -64,7 +64,7 @@ const MENU_DATA = {
       id: 'resources',
       label: 'Resources',
       links: [
-        { label: 'Blog',         href: 'blog.html' },
+        { label: 'Blog',         href: 'https://sysarcinfomatix.com/blog/' },
         { label: 'Case Studies', href: 'case-studies.html' },
         { label: 'Webinars',     href: 'webinars.html' },
       ]

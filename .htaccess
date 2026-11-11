@@ -41,14 +41,15 @@
     RewriteRule ^services-channel-sales/?$ services_channel_sales.html [NC,L]
 
     # ===================================================================
-    # 3. Blog Routes & Direct WordPress Blog Slugs
+    # 3. Blog Routes -> 301 Direct to Official WordPress Blog
     # ===================================================================
-    RewriteRule ^blog/?$ blog.html [NC,L]
-    RewriteRule ^blog/page/([0-9]+)/?$ blog.html?page=$1 [NC,L,QSA]
-    RewriteRule ^blog/([a-zA-Z0-9_-]+)/?$ blog-detail.html?slug=$1 [NC,L,QSA]
+    RewriteRule ^blog(\.html)?/?$ https://sysarcinfomatix.com/blog/ [R=301,L]
+    RewriteRule ^blog-detail(\.html)?/?$ https://sysarcinfomatix.com/blog/ [R=301,L]
+    RewriteRule ^blog/page/([0-9]+)/?$ https://sysarcinfomatix.com/blog/page/$1/ [R=301,L]
+    RewriteRule ^blog/([a-zA-Z0-9_-]+)/?$ https://sysarcinfomatix.com/$1/ [R=301,L]
 
-    # 50 Exact WordPress Blog Slugs -> In-Site Reader blog-detail.html
-    RewriteRule ^(rbi-gold-loan-rules-lender-system-checklist|rbi-locker-rules-locker-management-system|why-api-integration-is-critical-for-lending-systems|fintech-reshaping-gold-loan-process|gold-loan-processing-time|traditional-vs-digital-lending|best-gold-loan-software-for-banks-nbfcs|top-7-gold-loan-software-challenges-solved|uli-simplifying-lending-empowering-growth|vanakkam-subhecchao-namaste-the-language-paradigm-in-indias-financial-inclusion-journey|ocen-and-digital-lending-a-revolution-waiting-on-the-anvil|indias-neobanks|millennials-and-finance|the-api-ecosystem|together-is-better-when-banks-meet-fintechs|data-privacy-in-the-financial-sector|transforming-digital-lending-through-apis|role-of-ai-in-lending|is-cryptolending-the-future|account-aggregators-not-quite-there-yet|the-rise-of-embedded-finance|banking-licenses-story-of-india|tech-companies-and-the-money-foray|the-upi-revolution|looking-into-loan-restructuring|central-banks-and-covid-19-part-2|central-banks-vs-covid-19-part-1|blended-finance-and-the-post-covid-economy-part-2|blended-finance-and-the-post-covid-economy-part-1|why-banks-must-warm-up-to-apis|the-importance-of-ui-ux-in-the-lending-sector|digitization-of-the-banking-and-lending-sector-in-a-post-covid-world|will-the-ai-explain-itself|decentralized-finance-and-the-banking-industry|banking-today-and-tomorrow|supply-chain-risks-in-banking|agro-lending-and-covid|significant-lending-trends-to-look-for-post-covid|the-world-of-apis|how-digital-lending-is-scaling-up-to-the-pandemic|use-of-apis-across-various-industries|how-fintechs-are-rewriting-underwriting|digital-lending-101|digital-mortgage-lending|rbi-takes-the-digital-route-with-video-kyc|is-digital-lending-the-game-changer-in-the-financial-block|prioritizing-customer-centricity-for-a-better-marketing-sales-strategy|how-tech-innovations-reshape-banking-in-india-2|3-marketing-driven-strategies-retail-banks-can-adopt-to-enhance-their-value-chain-2|how-a-credit-card-processing-system-works-2)/?$ blog-detail.html?slug=$1 [NC,L,QSA]
+    # 50 Exact WordPress Blog Slugs -> 301 Direct to WordPress
+    RewriteRule ^(rbi-gold-loan-rules-lender-system-checklist|rbi-locker-rules-locker-management-system|why-api-integration-is-critical-for-lending-systems|fintech-reshaping-gold-loan-process|gold-loan-processing-time|traditional-vs-digital-lending|best-gold-loan-software-for-banks-nbfcs|top-7-gold-loan-software-challenges-solved|uli-simplifying-lending-empowering-growth|vanakkam-subhecchao-namaste-the-language-paradigm-in-indias-financial-inclusion-journey|ocen-and-digital-lending-a-revolution-waiting-on-the-anvil|indias-neobanks|millennials-and-finance|the-api-ecosystem|together-is-better-when-banks-meet-fintechs|data-privacy-in-the-financial-sector|transforming-digital-lending-through-apis|role-of-ai-in-lending|is-cryptolending-the-future|account-aggregators-not-quite-there-yet|the-rise-of-embedded-finance|banking-licenses-story-of-india|tech-companies-and-the-money-foray|the-upi-revolution|looking-into-loan-restructuring|central-banks-and-covid-19-part-2|central-banks-vs-covid-19-part-1|blended-finance-and-the-post-covid-economy-part-2|blended-finance-and-the-post-covid-economy-part-1|why-banks-must-warm-up-to-apis|the-importance-of-ui-ux-in-the-lending-sector|digitization-of-the-banking-and-lending-sector-in-a-post-covid-world|will-the-ai-explain-itself|decentralized-finance-and-the-banking-industry|banking-today-and-tomorrow|supply-chain-risks-in-banking|agro-lending-and-covid|significant-lending-trends-to-look-for-post-covid|the-world-of-apis|how-digital-lending-is-scaling-up-to-the-pandemic|use-of-apis-across-various-industries|how-fintechs-are-rewriting-underwriting|digital-lending-101|digital-mortgage-lending|rbi-takes-the-digital-route-with-video-kyc|is-digital-lending-the-game-changer-in-the-financial-block|prioritizing-customer-centricity-for-a-better-marketing-sales-strategy|how-tech-innovations-reshape-banking-in-india-2|3-marketing-driven-strategies-retail-banks-can-adopt-to-enhance-their-value-chain-2|how-a-credit-card-processing-system-works-2)/?$ https://sysarcinfomatix.com/$1/ [R=301,L]
 
     # ===================================================================
     # 4. Map extensionless URLs to .html (e.g. /company -> /company.html)
@@ -59,12 +60,12 @@
     RewriteRule ^([^\.]+)$ $1.html [NC,L]
 
     # ===================================================================
-    # 5. Fallback for Dynamic & Future WordPress Blog Slugs -> blog-detail
+    # 5. Fallback for Unknown Slugs -> Direct to WordPress
     # ===================================================================
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{DOCUMENT_ROOT}/$1.html !-f
-    RewriteRule ^([a-zA-Z0-9_-]+)/?$ blog-detail.html?slug=$1 [NC,L,QSA]
+    RewriteRule ^([a-zA-Z0-9_-]+)/?$ https://sysarcinfomatix.com/$1/ [R=301,L]
 </IfModule>
 
 # Enable MultiViews fallback

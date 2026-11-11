@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Blog Article | SysArc Infomatix</title>
+  <script>
+    (function() {
+      var slug = new URLSearchParams(window.location.search).get('slug');
+      var target = slug ? ('https://sysarcinfomatix.com/' + encodeURIComponent(slug) + '/') : 'https://sysarcinfomatix.com/blog/';
+      window.location.replace(target);
+    })();
+  </script>
   <meta name="description" content="Read the latest insights, updates, and ideas from SysArc Infomatix on digital lending and financial technology.">
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
 
@@ -656,7 +663,7 @@
                   <li><a href="company.html">About US</a></li>
                   <li><a href="management-team.html">Management Team</a></li>
                   <li><a href="careers.html">Career</a></li>
-                  <li><a href="blog.html">Blog</a></li>
+                  <li><a href="https://sysarcinfomatix.com/blog/">Blog</a></li>
                   <li><a href="case-studies.html">Case Studies</a></li>
                   <li><a href="contact-us.html">Contact Us</a></li>
                 </ul>

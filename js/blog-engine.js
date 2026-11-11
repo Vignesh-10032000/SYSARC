@@ -173,8 +173,8 @@
     '/management-team': 'management-team.html',
     '/case-studies/': 'case-studies.html',
     '/case-studies': 'case-studies.html',
-    '/blog/': 'blog.html',
-    '/blog': 'blog.html',
+    '/blog/': 'https://sysarcinfomatix.com/blog/',
+    '/blog': 'https://sysarcinfomatix.com/blog/',
     '/lendperfect-suite/': 'lendperfect-suite.html',
     '/lendperfect-suite': 'lendperfect-suite.html',
     '/lendperfect-loan-origination-software/': 'lendperfect-loan-origination-software.html',
@@ -215,16 +215,14 @@
         const pathNoSlash = path.replace(/\/+$/, '');
         if (CORE_PAGE_MAP[pathNoSlash]) return `href="${CORE_PAGE_MAP[pathNoSlash]}"`;
         if (path.includes('/category/')) {
-          const cat = path.split('/category/')[1].replace(/^\/?blog\/?/, '').replace(/\/.*$/, '');
-          return `href="blog.html?category=${encodeURIComponent(cat)}"`;
+          return `href="https://sysarcinfomatix.com${path}"`;
         }
         if (path.includes('/tag/')) {
-          const tag = path.split('/tag/')[1].replace(/\/.*$/, '');
-          return `href="blog.html?tag=${encodeURIComponent(tag)}"`;
+          return `href="https://sysarcinfomatix.com${path}"`;
         }
         const slug = pathNoSlash.replace(/^\/+/, '');
         if (slug) {
-          return `href="blog-detail.html?slug=${encodeURIComponent(slug)}"`;
+          return `href="https://sysarcinfomatix.com/${encodeURIComponent(slug)}/"`;
         }
       } catch (e) {}
       return match;
@@ -445,7 +443,7 @@
       const image = getFeaturedImage(post);
       const author = getAuthor(post);
       const date = formatDate(post.date);
-      const detailUrl = `blog-detail.html?slug=${encodeURIComponent(slug)}`;
+      const detailUrl = `https://sysarcinfomatix.com/${encodeURIComponent(slug)}/`;
 
       const col = document.createElement('div');
       col.className = 'col-sm-6 col-md-6 col-lg-4 col-xl-4 fl-post-grid-post';
@@ -535,7 +533,7 @@
       const image = getFeaturedImage(post);
       const author = getAuthor(post);
       const date = formatDate(post.date);
-      const detailUrl = `blog-detail.html?slug=${encodeURIComponent(slug)}`;
+      const detailUrl = `https://sysarcinfomatix.com/${encodeURIComponent(slug)}/`;
 
       const card = document.createElement('div');
       card.className = 'post-card';
@@ -685,7 +683,7 @@
         <div class="text-center py-5">
           <h3>No article specified</h3>
           <p class="text-muted">Please select an article from our blog.</p>
-          <a href="blog.html" class="btn btn-primary mt-2">View All Posts</a>
+          <a href="https://sysarcinfomatix.com/blog/" class="btn btn-primary mt-2">View All Posts</a>
         </div>
       `;
       return;
@@ -710,7 +708,7 @@
         <div class="text-center py-5">
           <h3>Article Not Found</h3>
           <p class="text-muted">The requested article could not be located on the blog.</p>
-          <a href="blog.html" class="btn btn-primary mt-2">View All Posts</a>
+          <a href="https://sysarcinfomatix.com/blog/" class="btn btn-primary mt-2">View All Posts</a>
         </div>
       `;
       return;
