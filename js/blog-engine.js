@@ -17,10 +17,10 @@
 
   // --- Configuration ---
   const CONFIG = {
-    localDataPath: 'data/blog-posts.json?v=20261106_all49',
+    localDataPath: 'data/blog-posts.json?v=20261111_all50',
     wpApiUrl:
       'https://sysarcinfomatix.com/wp-json/wp/v2/posts?_embed&per_page=100&orderby=date&order=desc',
-    storageKey: 'sysarc_blog_cache_v5',
+    storageKey: 'sysarc_blog_cache_v6',
     fallbackImage: 'images/blog_section_img1.jpg',
     postsPerPage: 10,
     homePostCount: 3,
