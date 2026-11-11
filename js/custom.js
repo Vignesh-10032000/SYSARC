@@ -281,3 +281,163 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+/* ========================================================
+   Vertical Stage Sliders (.sliders-stage)
+   Infinite auto-scrolling with up/down arrow navigation
+   ======================================================== */
+(function () {
+  'use strict';
+
+  const CONFIG = {
+    autoSpeedPx:    0.55,
+    manualPx:       160,
+    manualDuration: 480,
+    resumeDelay:    900,
+    easeOut: t => 1 - Math.pow(1 - t, 4),
+  };
+
+  function createSlider(trackEl, direction) {
+    const origCards = Array.from(trackEl.children);
+    if (!origCards.length) return null;
+
+    function measureSetHeight() {
+      const GAP = parseFloat(getComputedStyle(trackEl).gap) || 0;
+      let setH  = 0;
+      origCards.forEach(c => { setH += c.getBoundingClientRect().height + GAP; });
+      return setH;
+    }
+
+    const viewport = trackEl.closest('.slider-viewport');
+    if (!viewport) return null;
+    const viewportH  = viewport.offsetHeight || 500;
+    const singleSetH = measureSetHeight() || 400;
+    const minFill    = viewportH * 8;
+    const copies     = Math.max(10, Math.ceil(minFill / singleSetH));
+
+    // Rebuild track with enough copies to never visibly jerk
+    trackEl.innerHTML = '';
+    for (let i = 0; i < copies; i++) {
+      origCards.forEach(c => {
+        const clone = c.cloneNode(true);
+        if (i > 0) clone.setAttribute('aria-hidden', 'true');
+        trackEl.appendChild(clone);
+      });
+    }
+
+    const setHeight = singleSetH;
+    const totalH    = setHeight * copies;
+
+    let offset     = -setHeight * Math.floor(copies / 2);
+    let raf        = null;
+    let paused     = false;
+    let manualLock = false;
+    let resumeTimer= null;
+    let manualAnim = null;
+
+    function clamp() {
+      if (offset <= -(totalH - setHeight)) offset += setHeight * Math.floor(copies / 2);
+      if (offset >= -setHeight)            offset -= setHeight * Math.floor(copies / 2);
+    }
+
+    function applyTransform(y) {
+      trackEl.style.transform = `translate3d(0, ${y}px, 0)`;
+    }
+
+    function tick() {
+      if (!paused && !manualLock) {
+        offset += direction * CONFIG.autoSpeedPx;
+        clamp();
+        applyTransform(offset);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    function manualScroll(dir) {
+      if (manualAnim) cancelAnimationFrame(manualAnim);
+      manualLock = true;
+      clearTimeout(resumeTimer);
+
+      const startOffset = offset;
+      const target      = startOffset + dir * CONFIG.manualPx;
+      const startTime   = performance.now();
+
+      function animFrame(now) {
+        const elapsed = now - startTime;
+        const t       = Math.min(elapsed / CONFIG.manualDuration, 1);
+        offset        = startOffset + (target - startOffset) * CONFIG.easeOut(t);
+        clamp();
+        applyTransform(offset);
+
+        if (t < 1) {
+          manualAnim = requestAnimationFrame(animFrame);
+        } else {
+          manualAnim = null;
+          resumeTimer = setTimeout(() => { manualLock = false; }, CONFIG.resumeDelay);
+        }
+      }
+
+      manualAnim = requestAnimationFrame(animFrame);
+    }
+
+    applyTransform(offset);
+    raf = requestAnimationFrame(tick);
+
+    return {
+      manualScroll,
+      pauseAuto()  { paused = true;  },
+      resumeAuto() { paused = false; },
+    };
+  }
+
+  function initStage(stage) {
+    const unitMap = new Map();
+    const isTouchDevice = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+    stage.querySelectorAll('.slider-unit').forEach((unit, i) => {
+      const track = unit.querySelector('.slider-track');
+      const vp    = unit.querySelector('.slider-viewport');
+      if (!track || !vp) return;
+
+      // Even-index unit scrolls UP, odd scrolls DOWN
+      const dir    = (i % 2 === 0) ? -1 : +1;
+      const slider = createSlider(track, dir);
+      if (!slider) return;
+
+      // Desktop: pause on hover
+      vp.addEventListener('mouseenter', () => { if (!isTouchDevice()) slider.pauseAuto(); });
+      vp.addEventListener('mouseleave', () => { if (!isTouchDevice()) slider.resumeAuto(); });
+
+      // Mobile: pause on tap (not on arrow buttons)
+      vp.addEventListener('click', e => {
+        if (!isTouchDevice()) return;
+        if (e.target.closest('.arrow-btn')) return;
+        slider._touchPaused ? slider.resumeAuto() : slider.pauseAuto();
+        slider._touchPaused = !slider._touchPaused;
+      });
+
+      unitMap.set(unit, slider);
+    });
+
+    // Arrow buttons scoped to this stage only
+    stage.querySelectorAll('.arrow-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const unit   = btn.closest('.slider-unit');
+        const slider = unitMap.get(unit);
+        if (!slider) return;
+        slider.manualScroll(parseInt(btn.dataset.dir, 10));
+      });
+    });
+  }
+
+  function initAllStages() {
+    document.querySelectorAll('.sliders-stage').forEach(initStage);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAllStages);
+  } else {
+    initAllStages();
+  }
+})();
+

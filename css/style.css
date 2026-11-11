@@ -6049,3 +6049,442 @@ width: 100%;
     padding: 3.5% 4.5% 3.5% 4.5%;
   }
 }
+
+/* ================================================================
+   SAFE PAGE PARITY STYLES (1:1 with SysArc Official Live /safe/ Page)
+   ================================================================ */
+
+/* 1. SAFE HERO BANNER */
+.innerPageHero.safeBanner {
+  position: relative !important;
+  overflow: hidden !important;
+  background-color: #052a48 !important;
+  background-image: url('../images/locker-banner.jpg') !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+  background-size: cover !important;
+  min-height: 480px !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 60px 0 85px 0 !important;
+}
+.innerPageHero.safeBanner:before {
+  content: "" !important;
+  background: url("../images/hero_bg_strip.svg") no-repeat center top !important;
+  position: absolute !important;
+  bottom: 15px !important;
+  width: 380px !important;
+  left: 0 !important;
+  height: 500px !important;
+  z-index: 9 !important;
+  pointer-events: none !important;
+}
+.innerPageHero.safeBanner::after {
+  content: "" !important;
+  background: url("../images/white-wave-bg.svg") no-repeat top center !important;
+  background-size: 105% !important;
+  position: absolute !important;
+  bottom: -3px !important;
+  width: 100% !important;
+  left: 0 !important;
+  height: 4.5rem !important;
+  transform: rotate(180deg) !important;
+  z-index: 10 !important;
+  pointer-events: none !important;
+}
+.innerPageHero.safeBanner .hero-content {
+  position: relative !important;
+  z-index: 12 !important;
+  max-width: 620px !important;
+}
+.innerPageHero.safeBanner h1 {
+  color: #ffffff !important;
+  font-size: 2.65rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  margin-bottom: 1rem !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  letter-spacing: -0.3px !important;
+}
+.innerPageHero.safeBanner p {
+  color: #ffffff !important;
+  font-size: 1.1rem !important;
+  line-height: 1.6 !important;
+  font-weight: 300 !important;
+  margin-bottom: 1.75rem !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  max-width: 580px !important;
+}
+.innerPageHero.safeBanner .bannerBtnOuter .btn,
+.innerPageHero.safeBanner .btn-hero-primary {
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  background-color: var(--Raspberry, #5e1d46) !important;
+  color: #ffffff !important;
+  border-radius: 100px !important;
+  padding: 0.65rem 1.85rem !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 15px rgba(94, 29, 70, 0.4) !important;
+  text-decoration: none !important;
+}
+.innerPageHero.safeBanner .bannerBtnOuter .btn:hover,
+.innerPageHero.safeBanner .btn-hero-primary:hover {
+  background-color: var(--Raspberry-hv, #471133) !important;
+  border-color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  color: #ffffff !important;
+}
+
+/* 2. SAFE LOCKER MANAGEMENT SYSTEM INTRO & SLIDER */
+.loanManageSystem.safeSliderBtmSpace {
+  padding-bottom: 70px !important;
+}
+.loanManageSystem.safeSliderBtmSpace .section-title h2 {
+  font-size: 2.25rem !important;
+  font-weight: 400 !important;
+  color: var(--bodycolor, #333333) !important;
+  margin-bottom: 1rem !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+.loanManageSystem.safeSliderBtmSpace .section-title h2 strong.primaryText {
+  color: var(--Raspberry, #5e1d46) !important;
+  font-weight: 700 !important;
+}
+.loanManageSystem.safeSliderBtmSpace .section-title p {
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+  color: #555555 !important;
+  max-width: 960px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.safe-carousel-container {
+  max-width: 1050px !important;
+  margin: 35px auto 0 auto !important;
+  position: relative !important;
+}
+.safe-carousel-inner {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18) !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+.safe-carousel-inner .carousel-item {
+  transition: transform 0.6s ease-in-out !important;
+}
+.safe-carousel-inner img {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+}
+.safe-carousel-container .carousel-control-prev,
+.safe-carousel-container .carousel-control-next {
+  width: 44px !important;
+  height: 44px !important;
+  background-color: #1e293b !important;
+  border-radius: 50% !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  opacity: 0.9 !important;
+  transition: all 0.25s ease !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 15 !important;
+}
+.safe-carousel-container .carousel-control-prev {
+  left: -22px !important;
+}
+.safe-carousel-container .carousel-control-next {
+  right: -22px !important;
+}
+.safe-carousel-container .carousel-control-prev:hover,
+.safe-carousel-container .carousel-control-next:hover {
+  opacity: 1 !important;
+  background-color: var(--Raspberry, #5e1d46) !important;
+  transform: translateY(-50%) scale(1.08) !important;
+}
+
+@media (max-width: 991px) {
+  .innerPageHero.safeBanner {
+    min-height: 420px !important;
+    padding: 50px 0 70px 0 !important;
+    background-position: 70% center !important;
+  }
+  .innerPageHero.safeBanner h1 {
+    font-size: 2.2rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .innerPageHero.safeBanner {
+    min-height: 380px !important;
+    padding: 45px 0 60px 0 !important;
+    background-position: center !important;
+  }
+  .innerPageHero.safeBanner:before {
+    display: none !important;
+  }
+  .innerPageHero.safeBanner::after {
+    height: 3.5rem !important;
+  }
+  .innerPageHero.safeBanner h1 {
+    font-size: 1.85rem !important;
+    text-align: center !important;
+  }
+  .innerPageHero.safeBanner p {
+    font-size: 1rem !important;
+    text-align: center !important;
+  }
+  .innerPageHero.safeBanner .bannerBtnOuter {
+    text-align: center !important;
+  }
+  .safe-carousel-container .carousel-control-prev {
+    left: 8px !important;
+  }
+  .safe-carousel-container .carousel-control-next {
+    right: 8px !important;
+  }
+}
+
+/* ========================================================
+   Feature Highlights Vertical Slider Section (.highlightFeatureSec)
+   ======================================================== */
+.highlightFeatureSec {
+  background: linear-gradient(180deg, #F0F0F0 0%, #F9F9F9 100%);
+  position: relative;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+.highlightFeatureSec::before {
+  content: "";
+  background: url("../images/white-wave-bg.svg") no-repeat top center;
+  background-size: 103%;
+  position: absolute;
+  top: -1px;
+  width: 100%;
+  left: 0;
+  height: 56px;
+  transform: rotate(360deg);
+  z-index: 0;
+}
+.highlightFeatureSec .container {
+  position: relative;
+  z-index: 2;
+}
+.highlightFeatureSec .section-title {
+  padding-top: 40px;
+  padding-right: 1rem;
+}
+.highlightFeatureSec .section-title h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem) !important;
+  line-height: 1.25 !important;
+  color: var(--AzureBlue, #0E456E);
+  margin-bottom: 15px !important;
+  font-weight: 500 !important;
+}
+.highlightFeatureSec .section-title h2 span {
+  color: var(--Raspberry, #5e1d46);
+}
+.highlightFeatureSec .section-title p {
+  text-align: justify !important;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  line-height: 1.65 !important;
+  color: var(--bodycolor, #3B4A5C);
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+.highlightFeatureSec .section-title p .perfectTxt {
+  color: var(--Raspberry, #5e1d46);
+  font-style: italic;
+  font-weight: 600;
+}
+.highlightFeatureSec .section-title img {
+  max-height: 380px;
+  margin-top: 10px;
+  max-width: 100%;
+  width: auto;
+  display: block;
+}
+.highlightFeatureSec .highlightSlider {
+  position: relative;
+  margin-top: 2rem;
+}
+.sliders-stage {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  width: 100%;
+}
+.sliders-stage .slider-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 50%;
+  position: relative;
+}
+.sliders-stage .arrow-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #020617;
+  border: 1px solid #d3d4d4;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s ease;
+  flex-shrink: 0;
+  background: #fff;
+  z-index: 99;
+  padding: 0;
+  margin: 6px 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+.sliders-stage .arrow-btn:hover,
+.sliders-stage .arrow-btn:focus,
+.sliders-stage .arrow-btn:active {
+  background: #1c1e2b;
+  color: #fff;
+  border-color: #1c1e2b;
+}
+.sliders-stage .arrow-btn:focus-visible {
+  outline: none;
+}
+.sliders-stage .arrow-btn .fa,
+.sliders-stage .arrow-btn i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.sliders-stage .arrow-btn .fa-angle-up::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: 3px;
+}
+.sliders-stage .arrow-btn .fa-angle-down::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-bottom: 3px;
+}
+.sliders-stage .slider-viewport {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+}
+.sliders-stage .slider-viewport::before,
+.sliders-stage .slider-viewport::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 60px;
+  z-index: 10;
+  pointer-events: none;
+}
+.sliders-stage .slider-viewport::before {
+  top: 0;
+  background: linear-gradient(to bottom, #f1f1f1 0%, transparent 100%);
+}
+.sliders-stage .slider-viewport::after {
+  bottom: 0;
+  background: linear-gradient(to top, #f9f9f9 0%, transparent 100%);
+}
+.sliders-stage .slider-viewport .slider-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+.productCard {
+  background-color: #fff;
+  border: 1px solid #e6e6e6;
+  padding: 25px;
+  margin: .7rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  border-radius: 20px;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+.productCard::after {
+  content: "";
+  width: 127px;
+  height: 3px;
+  background: var(--Raspberry, #5e1d46);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  border-radius: 7px;
+}
+.productCard p {
+  text-align: center;
+  line-height: 1.3;
+  margin: 0;
+  font-weight: 400;
+  color: var(--bodycolor, #3B4A5C);
+  font-size: 0.9375rem;
+}
+.productCard p strong {
+  font-weight: 400;
+}
+.productCard .icon {
+  background: #f5e4ee;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.productCard .icon img {
+  max-height: 40px;
+  max-width: 40px;
+}
+@media screen and (max-width: 991px) {
+  .sliders-stage {
+    gap: 1rem;
+  }
+}
+@media screen and (max-width: 767px) {
+  .sliders-stage {
+    flex-direction: column;
+  }
+  .sliders-stage .slider-unit {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+
