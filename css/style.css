@@ -5447,3 +5447,475 @@ width: 100%;
 .social_ig {
   background-image: url('../images/instagram-icon.svg') !important;
 }
+
+
+/* ================================================================
+   PAPL PAGE PARITY STYLES (1:1 with SysArc Official Live Site)
+   ================================================================ */
+
+/* 1. HERO BANNER */
+.innerPageHero.loanManagementBanner {
+  position: relative;
+  overflow: hidden;
+  background-color: #0c1a30;
+  background-image: url('../images/loan_management_bg.jpg');
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-attachment: scroll;
+  background-size: cover;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  padding: 100px 0 100px 0;
+}
+.innerPageHero.loanManagementBanner:before {
+  content: "";
+  background: url("../images/hero_bg_strip.svg") no-repeat center top;
+  position: absolute;
+  bottom: 15px;
+  width: 380px;
+  left: 0;
+  height: 500px;
+  z-index: 9;
+  pointer-events: none;
+}
+.innerPageHero.loanManagementBanner::after {
+  content: "";
+  background: url("../images/white-wave-bg.svg") no-repeat top center;
+  background-size: 105% !important;
+  position: absolute;
+  bottom: -3px;
+  width: 100%;
+  left: 0;
+  height: 4rem;
+  transform: rotate(180deg);
+  z-index: 10;
+  pointer-events: none;
+}
+.innerPageHero.loanManagementBanner .hero-content {
+  position: relative;
+  z-index: 12;
+  max-width: 720px;
+}
+.innerPageHero.loanManagementBanner h1 {
+  color: #ffffff !important;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 1.25rem !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+.innerPageHero.loanManagementBanner p {
+  color: #ffffff !important;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 2rem;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+.innerPageHero.loanManagementBanner .bannerBtnOuter .btn,
+.innerPageHero.loanManagementBanner .btn-hero-primary {
+  border: none;
+  background-color: var(--Raspberry) !important;
+  color: #ffffff !important;
+  border-radius: 100px;
+  padding: 0.6rem 1.6rem 0.75rem 1.6rem;
+  font-size: 1rem !important;
+  font-weight: 500;
+  min-width: 150px;
+  display: inline-block;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(169, 20, 88, 0.3);
+  text-decoration: none;
+}
+.innerPageHero.loanManagementBanner .bannerBtnOuter .btn:hover,
+.innerPageHero.loanManagementBanner .btn-hero-primary:hover {
+  background-color: var(--Raspberry-hv) !important;
+  transform: translateY(-2px);
+  color: #ffffff !important;
+}
+
+/* 2. PRE-APPROVED PERSONAL LOAN SECTION */
+.loanManageSystem.paplAppSec {
+  background: linear-gradient(160deg, #ffffff, #ffffff, #ffffff, #ECEFFD, #FDEEEF);
+  padding: 60px 0 120px;
+  position: relative;
+}
+.loanManageSystem.paplAppSec::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  background: url("../images/white-wave-bg.svg");
+  width: 100%;
+  height: 4.5rem;
+  background-size: 103%;
+  background-repeat: no-repeat;
+  transform: rotate(180deg);
+  z-index: 5;
+  pointer-events: none;
+}
+.paplAppSec .section-title h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--bodycolor);
+  margin-bottom: 1.25rem;
+}
+.paplAppSec .section-title p {
+  color: var(--bodycolor);
+  line-height: 1.65;
+  font-size: 0.9375rem;
+  text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+.paplAppSec .papl-photo-wrap {
+  text-align: center;
+}
+.paplAppSec .papl-photo-wrap img {
+  max-height: 420px;
+  width: auto;
+  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.08));
+}
+.paplAppSec .btn-hero-primary {
+  border: none;
+  background-color: var(--Raspberry) !important;
+  color: #ffffff !important;
+  border-radius: 100px;
+  padding: 0.6rem 1.6rem 0.75rem 1.6rem;
+  font-size: 1rem !important;
+  font-weight: 500;
+  min-width: 150px;
+  display: inline-block;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(169, 20, 88, 0.3);
+  text-decoration: none;
+}
+.paplAppSec .btn-hero-primary:hover {
+  background-color: var(--Raspberry-hv) !important;
+  transform: translateY(-2px);
+  color: #ffffff !important;
+}
+
+/* 3. BUSINESS BENEFITS SECTION */
+.bussinessBenefitsSec.loanManagementBenefits {
+  padding: 40px 0 70px;
+  background-color: #ffffff;
+  position: relative;
+  z-index: 6;
+}
+.bussinessBenefitsSec .section-title {
+  max-width: 750px;
+  margin: 0 auto;
+  padding-bottom: 2rem;
+}
+.bussinessBenefitsSec .section-title h2 {
+  margin-bottom: 8px !important;
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+.bussinessBenefitsSec .section-title h2 span {
+  color: var(--Raspberry);
+}
+.bussinessBenefitsSec .section-title p {
+  line-height: 1.45;
+  font-size: 0.9375rem;
+  color: #666;
+}
+.primary-badge {
+  border: 1px solid #c47caa;
+  background: #fae1f1;
+  color: var(--bodycolor);
+  border-radius: 100px;
+  padding: 0.4rem 0.9rem 0.55rem 0.9rem;
+  font-weight: 500;
+  font-size: 0.813rem;
+  display: inline-block;
+  margin-bottom: 0.8rem;
+}
+.bussinessBenefitsSec .businessCard {
+  box-shadow: 7px 8px rgba(229, 232, 250, 0.7);
+  border: 2px solid #dee1f3;
+  padding: 24px 20px;
+  border-radius: 12px;
+  height: 100%;
+  cursor: pointer;
+  background-color: #ffffff;
+  transition: all 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+}
+.bussinessBenefitsSec .businessCard:hover {
+  background-color: rgba(237, 239, 251, 0.44);
+  transform: translateY(-5px);
+}
+.bussinessBenefitsSec .businessCard .icon {
+  width: 60px;
+  height: 60px;
+  animation: rotate 1.5s ease-in-out infinite both;
+  border: 1px solid #e2e5f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.bussinessBenefitsSec .businessCard .icon img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.bussinessBenefitsSec .businessCard p {
+  margin: 0;
+  max-width: 400px;
+  color: var(--bodycolor);
+  padding-top: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: left !important;
+}
+
+/* 4. MIDDLE CTA RIBBON BANNER */
+.contentPanel_banner_section {
+  padding: 30px 0;
+  overflow: hidden;
+}
+.contactCta {
+  height: 100%;
+  -webkit-mask-image: url("../images/image_mask.svg");
+  mask-image: url("../images/image_mask.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  min-width: 100%;
+  object-fit: cover;
+  object-position: center center;
+  width: 100%;
+  background: linear-gradient(90deg, rgb(15, 61, 104) 0%, rgb(91, 38, 76) 100%);
+  padding: 35px 20px 45px 20px;
+  position: relative;
+}
+.contactCta::before {
+  background: url("../images/cta-right-bg.png");
+  right: 0;
+  content: "";
+  position: absolute;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  top: 0;
+  bottom: 0;
+  width: 300px;
+  pointer-events: none;
+}
+.contactCta::after {
+  background: url("../images/cta-left-bg.svg");
+  left: 0;
+  content: "";
+  position: absolute;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  top: 0;
+  bottom: 0;
+  width: 300px;
+  pointer-events: none;
+}
+.contactCta .fl-cta-wrap {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+.contactCta .fl-cta-wrap .fl-cta-title {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+.contactCta .btn-contact-cta {
+  display: inline-block;
+  border: 1px solid #ffffff !important;
+  background-color: var(--Raspberry) !important;
+  color: #ffffff !important;
+  border-radius: 100px;
+  padding: 0.55rem 1.6rem 0.65rem 1.6rem !important;
+  font-size: 1rem !important;
+  min-width: 150px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+}
+.contactCta .btn-contact-cta:hover {
+  background-color: var(--Raspberry-hv) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+/* 5. IN THE NEWS SECTION */
+.companiesNews {
+  background: linear-gradient(180deg, #FFFFFF, #f9f9f9);
+  padding: 60px 0 70px;
+}
+.companiesNews .section-title {
+  padding-bottom: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.companiesNews .section-title h2 {
+  margin-bottom: 8px !important;
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+.companiesNews .section-title h2 span {
+  color: var(--Raspberry);
+}
+.companiesNews .section-title p {
+  font-size: 0.9375rem;
+  color: #666;
+  line-height: 1.45;
+}
+.companiesNews .newsColWrapper {
+  display: flex;
+  align-items: center;
+  max-width: 950px;
+  margin: 0 auto;
+  position: relative;
+}
+.companiesNews .newsColWrapper .newsImgSec {
+  border: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+  height: 250px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+.companiesNews .newsColWrapper .newsImgSec img {
+  width: 100%;
+  max-width: 220px;
+  object-fit: contain;
+}
+.companiesNews .newsColWrapper .newsDataSec {
+  background: #f4f8fd;
+  border: 1px solid #e5eff9;
+  padding: 2rem 2.25rem;
+  flex: 1;
+  width: 55%;
+  height: 250px;
+  position: relative;
+  z-index: 10;
+  margin-left: -40px;
+  margin-top: 40px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+.companiesNews .newsColWrapper .newsDataSec a {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+.companiesNews .newsColWrapper .newsDataSec img {
+  max-width: 240px;
+  height: 56px;
+  margin-bottom: 1rem;
+  background: #ffffff;
+  padding: 8px 14px;
+  width: auto;
+  border-radius: 8px;
+  object-fit: contain;
+  border: 1px solid #eef2f7;
+}
+.companiesNews .newsColWrapper .newsDataSec h3 {
+  font-size: 1.1rem !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  letter-spacing: -0.3px;
+  color: var(--bodycolor);
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+.companiesNews .newsColWrapper .newsDataSec p {
+  color: var(--Raspberry);
+  margin-top: auto;
+  text-decoration: underline;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.companiesNews .btn-hero-primary {
+  border: none;
+  background-color: var(--Raspberry) !important;
+  color: #ffffff !important;
+  border-radius: 100px;
+  padding: 0.6rem 1.6rem 0.75rem 1.6rem;
+  font-size: 1rem !important;
+  font-weight: 500;
+  min-width: 150px;
+  display: inline-block;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(169, 20, 88, 0.3);
+  text-decoration: none;
+}
+.companiesNews .btn-hero-primary:hover {
+  background-color: var(--Raspberry-hv) !important;
+  transform: translateY(-2px);
+  color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+  .innerPageHero.loanManagementBanner {
+    min-height: 440px;
+    padding: 80px 0 60px;
+  }
+  .innerPageHero.loanManagementBanner:before {
+    display: none;
+  }
+  .innerPageHero.loanManagementBanner h1 {
+    font-size: 1.85rem;
+  }
+  .innerPageHero.loanManagementBanner p {
+    font-size: 1rem;
+  }
+  .loanManageSystem.paplAppSec {
+    padding: 40px 0 80px;
+  }
+  .paplAppSec .papl-photo-wrap img {
+    max-height: 300px;
+    margin-top: 20px;
+  }
+  .companiesNews .newsColWrapper {
+    flex-direction: column;
+    align-items: center;
+    padding: 0 15px;
+  }
+  .companiesNews .newsColWrapper .newsImgSec {
+    width: 100%;
+    height: 180px;
+  }
+  .companiesNews .newsColWrapper .newsDataSec {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 15px;
+    height: auto;
+    padding: 1.25rem;
+  }
+  .contactCta::before,
+  .contactCta::after {
+    display: none;
+  }
+}
