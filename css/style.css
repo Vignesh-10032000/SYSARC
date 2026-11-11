@@ -1367,14 +1367,61 @@ header{
     }
     .testi-card .stars { display: none !important; }
 
-    /* General card text justification for retail and subpages */
+    /* ============================================================
+       SITE-WIDE CONTENT & CARD JUSTIFICATION (High-Legibility Rules)
+       Enforces clean, balanced, justified typography across cards,
+       features, testimonials, intros, and content sections.
+       ============================================================ */
+    .why_left_content,
+    .whyChooseUsCard_right p,
+    .sol-card p,
+    .businessCard_list li p,
+    .Benefits_text,
+    .Benefits_list li p,
+    .vmvCard_body p,
+    .vmvCard p,
+    .profile-content p,
+    .modal_teamDataSec .profile-content p,
+    .blog-card p,
+    .blog-card-body p,
+    .blog-card-desc,
+    .case_study_section p,
+    .case_study_box p,
+    .ewsBusinessImpact_section p,
+    .ewsBusinessImpact_right p,
+    .ewsProductHighlight p,
+    .functions_cards_viewport p,
+    .functions_card_text,
+    .vs-body p,
+    .webinars_list li p,
+    .careers_section p,
+    .job_description p,
+    .life_at_sysarc p,
     .retail_los_right p,
+    .loanProducts_box p,
+    .featureHighlights_card p,
+    .cloudCard p,
+    .darkCard p,
+    .cardBlue p,
+    .cardRed p,
     .highlight-section .section-desc,
     .highlight_accordion .accordion-body p,
     .loanProducts_section .sec-sub,
-    .featureHighlights_section .sec-sub {
+    .featureHighlights_section .sec-sub,
+    .section-desc,
+    .sec-sub,
+    .subpage_banner_content_para,
+    .policy_content p,
+    .policy_section p,
+    .fl-accordion-content,
+    .fl-accordion-content p,
+    .faqSecLight .fl-accordion-content,
+    .section-intro,
+    .management_right,
+    .fl-cta-text-content,
+    .webinar-hero-para {
       text-align: justify !important;
-      text-justify: inter-word;
+      text-justify: inter-word !important;
       -webkit-hyphens: auto;
       hyphens: auto;
       line-height: 1.65;
