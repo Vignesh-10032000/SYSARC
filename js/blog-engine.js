@@ -17,10 +17,10 @@
 
   // --- Configuration ---
   const CONFIG = {
-    localDataPath: 'data/blog-posts.json?v=20261111_all50',
+    localDataPath: 'data/blog-posts.json?v=20261111_v7',
     wpApiUrl:
       'https://sysarcinfomatix.com/wp-json/wp/v2/posts?_embed&per_page=100&orderby=date&order=desc',
-    storageKey: 'sysarc_blog_cache_v6',
+    storageKey: 'sysarc_blog_cache_v7',
     fallbackImage: 'images/blog_section_img1.jpg',
     postsPerPage: 10,
     homePostCount: 3,
@@ -158,13 +158,88 @@
     return 'Untitled';
   }
 
+  // --- Core Page Link Map for Rewriting WP URLs ---
+  const CORE_PAGE_MAP = {
+    '/': 'index.html',
+    '/about-us/': 'company.html',
+    '/about-us': 'company.html',
+    '/company/': 'company.html',
+    '/company': 'company.html',
+    '/contact-us/': 'contact-us.html',
+    '/contact-us': 'contact-us.html',
+    '/careers/': 'careers.html',
+    '/careers': 'careers.html',
+    '/management-team/': 'management-team.html',
+    '/management-team': 'management-team.html',
+    '/case-studies/': 'case-studies.html',
+    '/case-studies': 'case-studies.html',
+    '/blog/': 'blog.html',
+    '/blog': 'blog.html',
+    '/lendperfect-suite/': 'lendperfect-suite.html',
+    '/lendperfect-suite': 'lendperfect-suite.html',
+    '/lendperfect-loan-origination-software/': 'lendperfect-loan-origination-software.html',
+    '/lendperfect-loan-origination-software': 'lendperfect-loan-origination-software.html',
+    '/lendperfect-los-agri/': 'lendperfect-los-agri.html',
+    '/lendperfect-los-agri': 'lendperfect-los-agri.html',
+    '/lendperfect-los-retail/': 'lendperfect-los-retail.html',
+    '/lendperfect-los-retail': 'lendperfect-los-retail.html',
+    '/lendperfect-los-msme/': 'lendperfect-los-msme.html',
+    '/lendperfect-los-msme': 'lendperfect-los-msme.html',
+    '/loan-management-system/': 'loan-management-system.html',
+    '/loan-management-system': 'loan-management-system.html',
+    '/fundperfect/': 'fundperfect.html',
+    '/fundperfect': 'fundperfect.html',
+    '/isoperfect/': 'isoperfect.html',
+    '/isoperfect': 'isoperfect.html',
+    '/safe/': 'safe.html',
+    '/safe': 'safe.html',
+    '/papl/': 'papl.html',
+    '/papl': 'papl.html',
+    '/online-solution/': 'online-solution.html',
+    '/online-solution': 'online-solution.html',
+    '/mobile-and-tab-solutions/': 'mobile-and-tab-solutions.html',
+    '/mobile-and-tab-solutions': 'mobile-and-tab-solutions.html',
+    '/npa-and-credit-monitoring/': 'npa-and-credit-monitoring.html',
+    '/npa-and-credit-monitoring': 'npa-and-credit-monitoring.html',
+    '/connectperfect/': 'https://connectperfect.io/',
+    '/connectperfect': 'https://connectperfect.io/'
+  };
+
+  function sanitizeInternalLinks(html) {
+    if (!html) return '';
+    return html.replace(/href=["'](https?:\/\/sysarcinfomatix\.com[^\s"']*)["']/gi, function (match, fullUrl) {
+      try {
+        const u = new URL(fullUrl);
+        const path = u.pathname;
+        if (CORE_PAGE_MAP[path]) return `href="${CORE_PAGE_MAP[path]}"`;
+        const pathNoSlash = path.replace(/\/+$/, '');
+        if (CORE_PAGE_MAP[pathNoSlash]) return `href="${CORE_PAGE_MAP[pathNoSlash]}"`;
+        if (path.includes('/category/')) {
+          const cat = path.split('/category/')[1].replace(/^\/?blog\/?/, '').replace(/\/.*$/, '');
+          return `href="blog.html?category=${encodeURIComponent(cat)}"`;
+        }
+        if (path.includes('/tag/')) {
+          const tag = path.split('/tag/')[1].replace(/\/.*$/, '');
+          return `href="blog.html?tag=${encodeURIComponent(tag)}"`;
+        }
+        const slug = pathNoSlash.replace(/^\/+/, '');
+        if (slug) {
+          return `href="blog-detail.html?slug=${encodeURIComponent(slug)}"`;
+        }
+      } catch (e) {}
+      return match;
+    });
+  }
+
   // --- Utility: Get content HTML string ---
   function getContent(post) {
+    let raw = '';
     if (post.content && typeof post.content === 'object') {
-      return post.content.rendered || '';
+      raw = post.content.rendered || '';
+    } else if (typeof post.content === 'string') {
+      raw = post.content;
     }
-    if (typeof post.content === 'string') return post.content;
-    return '';
+    return sanitizeInternalLinks(raw);
   }
 
   // --- Utility: Read URL query param ---
@@ -646,6 +721,7 @@
     const author = getAuthor(post);
     const date = formatDate(post.date);
     const category = getCategoryLabel(post);
+    const categorySlug = encodeURIComponent((category || '').toLowerCase().replace(/\s+/g, '-'));
     const contentHTML = getContent(post);
 
     // Update document title and breadcrumb
@@ -656,65 +732,77 @@
     }
 
     container.innerHTML = `
-      <!-- Hero Split Header (2 cols) -->
-      <div class="row align-items-center mb-5 blog-detail-hero">
-        <div class="col-lg-7 col-md-12">
-          <header class="fl-post-header">
-            <div class="blog-detail-meta mb-2 d-flex align-items-center gap-3">
-              <span class="author d-inline-flex align-items-center"><i class="bi bi-person me-1"></i>By ${escapeHTML(author)}</span>
-              <span class="date d-inline-flex align-items-center"><i class="bi bi-calendar3 me-1"></i>${date}</span>
+      <!-- 1. Hero Banner Row (2 cols) matching official Beaver Builder theme -->
+      <div class="blog-hero blog-details">
+        <div class="container">
+          <div class="fl-post">
+            <div class="row align-items-center">
+              <div class="col-lg-6">
+                <header class="fl-post-header" role="banner" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1000">
+                  <div class="post-meta" data-aos="fade-up" data-aos-delay="0" data-aos-duration="1000">
+                    <span class="author">By ${escapeHTML(author)}</span>
+                    <span class="line"></span>
+                    <span class="date">${date}</span>
+                  </div>
+                  <h1 class="fl-post-title" itemprop="headline" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1000">
+                    ${escapeHTML(title)}
+                  </h1>
+                  <div class="fl-post-meta fl-post-meta-bottom">
+                    <div class="fl-post-cats-tags">
+                      Posted in <a href="blog.html?category=${categorySlug}" rel="category tag">${escapeHTML(category)}</a>
+                    </div>
+                  </div>
+                </header>
+              </div>
+
+              <div class="col-lg-6 blogDetailImgOrder" data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000">
+                <div class="fl-post-image-beside-wrap">
+                  <div class="fl-post-image-beside p-0">
+                    <div class="fl-post-thumb">
+                      <img src="${image}" class="attachment-large size-large wp-post-image" alt="${escapeHTML(title)}" onerror="this.src='${CONFIG.fallbackImage}'" />
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <h1 class="fl-post-title blog-detail-title mb-3">${escapeHTML(title)}</h1>
-            <span class="blog-detail-category">${escapeHTML(category)}</span>
-          </header>
-        </div>
-        <div class="col-lg-5 col-md-12 mt-4 mt-lg-0">
-          <div class="fl-post-image text-center">
-            <img src="${image}" class="blog-detail-featured-img img-fluid" alt="${escapeHTML(title)}" onerror="this.src='${CONFIG.fallbackImage}'">
           </div>
         </div>
       </div>
 
-      <!-- Article Reader (8 cols) + Sticky Sidebar (4 cols) -->
-      <div class="row">
-        <!-- 8-column Reader -->
-        <div class="col-lg-8 col-md-12">
-          <article class="blog-detail-body fl-post-content fl-post-content-beside clearfix">
-            ${contentHTML}
-          </article>
-        </div>
+      <!-- 2. Main Article Content & Sidebar matching official 8-col / 4-col grid -->
+      <div class="container blog_container">
+        <div class="row">
+          <!-- 8-column Article Reader -->
+          <div class="fl-content fl-content-left col-md-8 col-md-12 col-lg-8">
+            <div class="fl-post-content clearfix" itemprop="text">
+              ${contentHTML}
+            </div>
+          </div>
 
-        <!-- 4-column Sidebar -->
-        <div class="col-lg-4 col-md-12 mt-5 mt-lg-0">
-          <div class="blog-detail-sidebar fl-sidebar fl-sidebar-right fl-sidebar-display-desktop">
-            <!-- Widget 1: Subscribe (order -1 matching live site) -->
-            <aside id="wp_subscribe-3" class="fl-widget wp_subscribe mb-4">
-              <div id="wp-subscribe" class="wp-subscribe-wrap wp-subscribe wp-subscribe-1 post_subscribe">
+          <!-- 4-column Official Sidebar -->
+          <div class="fl-sidebar fl-sidebar-right fl-sidebar-display-desktop col-lg-4" itemscope="itemscope" itemtype="https://schema.org/WPSideBar">
+            <!-- Widget 1: Official Subscribe Form -->
+            <aside id="wp_subscribe-3" class="fl-widget wp_subscribe">
+              <div id="wp-subscribe" class="wp-subscribe-wrap wp-subscribe wp-subscribe-1">
                 <h4 class="title">Subscribe to our Blog</h4>
                 <p class="text">Subscribe to our mailing list and get interesting stuff and updates to your email inbox.</p>
-                <form onsubmit="return false;" class="wp-subscribe-form" id="wp-subscribe-form-detail">
-                  <div class="form-group mb-2">
-                    <input class="form-control regular-text name-field" type="text" name="name" placeholder="Enter your name here" required>
+                <form action="#" method="post" class="wp-subscribe-form wp-subscribe-mailchimp" id="wp-subscribe-form-1" onsubmit="return false;">
+                  <input class="regular-text name-field" type="text" name="name" placeholder="Enter your name here" title="Enter your name here" required>
+                  <input class="regular-text email-field" type="email" name="email" placeholder="Enter your email here" title="Enter your email here" required>
+                  <div class="wps-consent-wrapper">
+                    <label for="consent-field">
+                      <input class="consent-field" id="consent-field" type="checkbox" name="consent" required>
+                      I consent to my submitted data being collected via this form*
+                    </label>
                   </div>
-                  <div class="form-group mb-2">
-                    <input class="form-control regular-text email-field" type="email" name="email" placeholder="Enter your email here" required>
-                  </div>
-                  <div class="form-group mb-2">
-                    <div class="form-check-flex d-flex align-items-center gap-2">
-                      <input type="checkbox" id="gdpr-detail" required>
-                      <label for="gdpr-detail" style="font-size:0.75rem;margin:0;">I consent to my submitted data being collected via this form*</label>
-                    </div>
-                  </div>
-                  <div>
-                    <button class="btn btn-primary btn-post_subscribe" type="submit">Sign Up</button>
-                  </div>
-                  <p style="font-size:0.75rem;color:#888;margin-top:8px;">We respect your privacy and take protecting it seriously.</p>
+                  <input class="submit" type="submit" name="submit" value="Sign Up Now">
                 </form>
+                <p class="footer-text">we respect your privacy and take protecting it seriously</p>
               </div>
             </aside>
 
-            <!-- Widget 2: Tag Cloud -->
-            <aside id="tag_cloud-2" class="fl-widget widget_tag_cloud mb-4">
+            <!-- Widget 2: Official Tag Cloud -->
+            <aside id="tag_cloud-2" class="fl-widget widget_tag_cloud">
               <h4 class="fl-widget-title">Tags</h4>
               <div class="tagcloud" data-role="tag-cloud"></div>
             </aside>
