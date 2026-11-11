@@ -411,49 +411,98 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 }
 
 /* --------------------------------------------------------------------------
-   5. CONTACT CTA (.contactCtaRow)
+   5. CONTACT CTA RIBBON BANNER (.contentPanel_banner_section / .contactCta)
+   1:1 Exact Match with Live Reference Site (sysarcinfomatix.com/online-solution/)
    -------------------------------------------------------------------------- */
-.contactCtaRow {
-  background: linear-gradient(90deg, #042945 0%, #06416B 100%);
-  padding: 38px 0;
-  color: #ffffff;
+.contentPanel_banner_section {
+  padding: 30px 0;
+  overflow: hidden;
 }
 
-.contactCtaRow .fl-cta-wrap {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
+.contactCta {
+  height: 100%;
+  -webkit-mask-image: url("../images/image_mask.svg");
+  mask-image: url("../images/image_mask.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  min-width: 100%;
+  object-fit: cover;
+  object-position: center center;
+  width: 100%;
+  background: linear-gradient(90deg, rgb(15, 61, 104) 0%, rgb(91, 38, 76) 100%);
+  padding: 35px 20px 45px 20px;
+  position: relative;
 }
 
-.contactCtaRow .fl-cta-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin: 0;
-  font-family: 'Ilisarniq', sans-serif !important;
+.contactCta::before {
+  background: url("../images/cta-right-bg.png");
+  right: 0;
+  content: "";
+  position: absolute;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  top: 0;
+  bottom: 0;
+  width: 300px;
+  pointer-events: none;
 }
 
-.contactCtaRow .btn-contactUs {
-  display: inline-block;
-  background-color: var(--sysarc-raspberry) !important;
+.contactCta::after {
+  background: url("../images/cta-left-bg.svg");
+  left: 0;
+  content: "";
+  position: absolute;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  top: 0;
+  bottom: 0;
+  width: 300px;
+  pointer-events: none;
+}
+
+.contactCta .fl-cta-wrap {
+  display: flex !important;
+  width: 100%;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  position: relative;
+  z-index: 10;
+}
+
+.contactCta .fl-cta-title {
   color: #ffffff !important;
-  padding: 12px 34px;
-  border-radius: 30px;
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.5rem !important;
+  letter-spacing: -0.01em;
   font-family: 'Ilisarniq', sans-serif !important;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(209, 32, 83, 0.3);
-  border: none;
+  text-align: center !important;
 }
 
-.contactCtaRow .btn-contactUs:hover {
-  background-color: #b51744 !important;
+.contactCta .btn-contact-cta {
+  display: inline-block !important;
+  border: 1px solid #ffffff !important;
+  background-color: var(--Raspberry, #5e1d46) !important;
+  color: #ffffff !important;
+  border-radius: 100px !important;
+  padding: 0.55rem 1.6rem 0.65rem 1.6rem !important;
+  font-size: 1rem !important;
+  min-width: 150px;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease-in-out;
+  box-shadow: none !important;
+}
+
+.contactCta .btn-contact-cta:hover {
+  background-color: var(--Raspberry-hv, #8D4471) !important;
+  color: #ffffff !important;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(209, 32, 83, 0.45);
 }
 
 /* --------------------------------------------------------------------------
@@ -754,12 +803,12 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   .faqSecLight h2 {
     font-size: 1.65rem;
   }
-  .contactCtaRow .fl-cta-wrap {
-    flex-direction: column;
-    text-align: center;
+  .contactCta .fl-cta-title {
+    font-size: 1.25rem !important;
   }
-  .contactCtaRow .fl-cta-title {
-    font-size: 1.25rem;
+  .contactCta::before,
+  .contactCta::after {
+    display: none;
   }
   .caseStudy .section-title .row {
     text-align: center !important;
