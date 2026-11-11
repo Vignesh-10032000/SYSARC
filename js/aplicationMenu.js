@@ -44,7 +44,7 @@ const MENU_DATA = {
         },
         { id: 'dealer', label: 'Dealerperfect',           plain: true, href: 'coming-soon.html', labelHtml: 'Dealer<em>perfect</em>' },
         { id: 'fund',   label: 'FUNDperfect (MCA)',       plain: true, href: 'fundperfect.html', labelHtml: 'FUND<em>perfect</em> (MCA)' },
-        { id: 'safe',   label: 'SAFE',                    plain: true, href: 'safe.html' },
+        // { id: 'safe',   label: 'SAFE',                    plain: true, href: 'safe.html' },
       ]
     },
 
