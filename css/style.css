@@ -5463,10 +5463,10 @@ width: 100%;
   background-position: right center;
   background-attachment: scroll;
   background-size: cover;
-  min-height: 520px;
+  min-height: 295px;
   display: flex;
   align-items: center;
-  padding: 100px 0 100px 0;
+  padding: 30px 0 45px 0;
 }
 .innerPageHero.loanManagementBanner:before {
   content: "";
@@ -5495,23 +5495,24 @@ width: 100%;
 .innerPageHero.loanManagementBanner .hero-content {
   position: relative;
   z-index: 12;
-  max-width: 720px;
+  max-width: 680px;
 }
 .innerPageHero.loanManagementBanner h1 {
   color: #ffffff !important;
-  font-size: 2.5rem;
+  font-size: 2.15rem;
   font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: 1.25rem !important;
+  line-height: 1.2;
+  margin-bottom: 0.75rem !important;
   font-family: 'Ilisarniq', sans-serif !important;
 }
 .innerPageHero.loanManagementBanner p {
   color: #ffffff !important;
-  font-size: 1.125rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.5;
   font-weight: 300;
-  margin-bottom: 2rem;
+  margin-bottom: 1.15rem;
   font-family: 'Ilisarniq', sans-serif !important;
+  max-width: 580px;
 }
 .innerPageHero.loanManagementBanner .bannerBtnOuter .btn,
 .innerPageHero.loanManagementBanner .btn-hero-primary {
@@ -5519,8 +5520,8 @@ width: 100%;
   background-color: var(--Raspberry) !important;
   color: #ffffff !important;
   border-radius: 100px;
-  padding: 0.6rem 1.6rem 0.75rem 1.6rem;
-  font-size: 1rem !important;
+  padding: 0.55rem 1.6rem 0.65rem 1.6rem;
+  font-size: 0.95rem !important;
   font-weight: 500;
   min-width: 150px;
   display: inline-block;
@@ -5533,6 +5534,123 @@ width: 100%;
   background-color: var(--Raspberry-hv) !important;
   transform: translateY(-2px);
   color: #ffffff !important;
+}
+
+/* 2. LOAN MANAGEMENT SYSTEM SECTION */
+.loanManageSystem {
+  background: linear-gradient(160deg, #ffffff, #ffffff, #ffffff, #ECEFFD, #FDEEEF);
+  padding: 25px 0 100px;
+  position: relative;
+}
+.loanManageSystem::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  background: url("../images/white-wave-bg.svg");
+  width: 100%;
+  height: 4.5rem;
+  background-size: 103%;
+  background-repeat: no-repeat;
+  transform: rotate(180deg);
+  z-index: 5;
+  pointer-events: none;
+}
+.loanManageSystem .section-title h2 {
+  font-size: 2.25rem;
+  font-weight: 400;
+  color: var(--bodycolor);
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+.loanManageSystem .section-title h2 strong {
+  font-weight: 700 !important;
+}
+.primaryText,
+.loanManageSystem .section-title h2 .primaryText {
+  color: var(--Raspberry, #5e1d46) !important;
+}
+.perfectTxt,
+.loanManageSystem .section-title h2 .perfectTxt {
+  font-style: italic;
+  font-weight: 400 !important;
+  color: var(--Raspberry, #5e1d46) !important;
+}
+
+/* Tablet Device Mockup & Carousel */
+.tabletSlider {
+  margin: 15px auto 0 auto;
+  max-width: 680px;
+}
+.tabletSlider .tablet-mockup-wrapper {
+  background: url("../images/tablet-img.png") no-repeat center;
+  background-size: 100% 100%;
+  padding: 4% 5% 4.2% 5%;
+  max-width: 656px;
+  margin: 0 auto;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.12));
+}
+.tabletSlider .carousel {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.tabletSlider .carousel-inner img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+.tabletSlider .carousel-control-prev,
+.tabletSlider .carousel-control-next {
+  width: 38px;
+  height: 38px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  opacity: 0.85;
+  margin: 0 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+  border: none;
+}
+.tabletSlider .carousel-control-prev:hover,
+.tabletSlider .carousel-control-next:hover {
+  opacity: 1;
+  background-color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+}
+.tabletSlider .carousel-control-prev-icon,
+.tabletSlider .carousel-control-next-icon {
+  filter: invert(1);
+  width: 16px;
+  height: 16px;
+}
+.productScreensData {
+  padding-top: 15px;
+}
+.productScreensData p {
+  text-align: justify;
+  text-justify: inter-word;
+  line-height: 1.65;
+  color: var(--bodycolor);
+  font-size: 0.9375rem;
+}
+.productScreensData p strong {
+  font-weight: 700;
+  color: var(--bodycolor);
+}
+.productScreensData p .perfectTxt {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--Raspberry, #5e1d46);
+}
+.lmsFundImg .dataBtmImg {
+  max-width: 240px !important;
+  margin-top: 15px;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.08));
 }
 
 /* 2. PRE-APPROVED PERSONAL LOAN SECTION */
@@ -5917,5 +6035,17 @@ width: 100%;
   .contactCta::before,
   .contactCta::after {
     display: none;
+  }
+  .tabletSlider .carousel-inner img {
+    height: 240px;
+  }
+}
+
+@media (max-width: 576px) {
+  .tabletSlider .carousel-inner img {
+    height: 180px;
+  }
+  .tabletSlider .tablet-mockup-wrapper {
+    padding: 3.5% 4.5% 3.5% 4.5%;
   }
 }
