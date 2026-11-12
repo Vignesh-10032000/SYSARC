@@ -2721,6 +2721,31 @@ height: 100%;
   padding:50px 0px;
   background: linear-gradient(180deg, #FFFFFF, #F9F9F9);
 }
+.highlight-section .retail-demo-link {
+  display: inline-block;
+  min-width: 165px;
+  margin-top: 10px;
+  padding: 0.5rem 0.6rem 0.75rem;
+  border: none;
+  border-radius: 100px;
+  background-color: var(--AzureBlue);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.25s linear;
+}
+.highlight-section .retail-demo-link:hover,
+.highlight-section .retail-demo-link:focus {
+  background-color: var(--AzureBlue-hv);
+  color: #fff;
+}
+.highlight-section .retail-demo-link:focus-visible {
+  outline: 2px solid var(--AzureBlue);
+  outline-offset: 3px;
+}
 .highlight_left{
   position: sticky;
   top: 100px;
