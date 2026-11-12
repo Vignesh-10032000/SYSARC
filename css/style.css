@@ -7871,3 +7871,233 @@ width: 100%;
 .innerPageHero h1 span.perfectTxt {
   color: #ffffff !important;
 }
+
+/* ==========================================================================
+   ISOperfect Page Styles (Hero Banner & Main Phone Section)
+   ========================================================================== */
+.innerPageHero.isoperfectBanner {
+  background-color: #0c1a30 !important;
+  background-image: url('../images/iso-banner.jpg') !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+  background-attachment: scroll !important;
+  background-size: cover !important;
+  min-height: 500px !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+  padding: 60px 0 65px 0 !important;
+  overflow: hidden;
+}
+
+.innerPageHero.isoperfectBanner::before {
+  content: "";
+  background: url("../images/hero_bg_strip.svg") no-repeat center top;
+  position: absolute;
+  bottom: 15px;
+  width: 380px;
+  left: 0;
+  height: 500px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.innerPageHero.isoperfectBanner::after {
+  content: "";
+  background: url("../images/white-wave-bg.svg") no-repeat top center;
+  background-size: 105% !important;
+  position: absolute;
+  bottom: -3px;
+  width: 100%;
+  left: 0;
+  height: 4rem;
+  transform: rotate(180deg);
+  z-index: 9;
+  pointer-events: none;
+}
+
+.innerPageHero.isoperfectBanner .hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.isoperfectBanner h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem) !important;
+  font-weight: 400 !important;
+  color: #ffffff !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 1.5rem !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  max-width: 700px;
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.isoperfectBanner h1 em,
+.innerPageHero.isoperfectBanner h1 span,
+.innerPageHero.isoperfectBanner h1 .perfectTxt,
+.innerPageHero h1 .perfectTxt {
+  font-style: italic !important;
+  color: #ffffff !important;
+  font-weight: 400 !important;
+}
+
+.innerPageHero.isoperfectBanner p {
+  color: #ffffff !important;
+  font-size: 1.125rem !important;
+  font-weight: 300 !important;
+  line-height: 1.6 !important;
+  margin-bottom: 25px !important;
+  max-width: 600px !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.isoperfectBanner .btn-hero-primary,
+.innerPageHero.isoperfectBanner .fl-button {
+  font-size: 1rem !important;
+  line-height: 20px !important;
+  padding: 8px 16px 11.2px !important;
+  border: 1px solid #ffffff !important;
+  background-color: var(--sysarc-plum, #5e1d46) !important;
+  color: #ffffff !important;
+  border-radius: 100px !important;
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 400 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  transition: all 0.3s ease;
+  min-width: 150px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.isoperfectBanner .btn-hero-primary:hover,
+.innerPageHero.isoperfectBanner .fl-button:hover {
+  background-color: var(--sysarc-plum-hv, #8d4471) !important;
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   ISOperfect Main Section (.isoPerefectMainSec)
+   -------------------------------------------------------------------------- */
+.isoPerefectMainSec {
+  padding: 10px 0 30px 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%);
+  position: relative;
+}
+
+.isoPerefectMainSec .phone-col {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.isoPerefectMainSec .phone-wrapper {
+  text-align: center;
+  width: 100%;
+  max-width: 386px;
+}
+
+.isoPerefectMainSec .iso-phone-img,
+.isoPerefectMainSec .phone-wrapper img {
+  width: 386px;
+  max-width: 100%;
+  height: 700px;
+  max-height: 700px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.isoPerefectMainSec .content-col {
+  padding-top: 40px;
+}
+
+.isoPerefectMainSec .section-title h2 {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 400 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  color: var(--bodycolor);
+  margin-bottom: 16px !important;
+}
+
+.isoPerefectMainSec .section-title h2 .primaryText,
+.isoPerefectMainSec .primaryText {
+  color: var(--Raspberry);
+  font-weight: 700;
+}
+
+.isoPerefectMainSec .section-title h2 .perfectTxt,
+.isoPerefectMainSec .perfectTxt {
+  color: var(--Raspberry);
+  font-style: italic;
+}
+
+.isoPerefectMainSec p {
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+  font-family: 'Ilisarniq', sans-serif !important;
+  color: var(--bodycolor);
+  text-align: justify;
+  margin-bottom: 10px;
+}
+
+.isoPerefectMainSec h4 {
+  font-size: 1.3rem;
+  line-height: 1.4;
+  font-weight: 400 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  color: var(--bodycolor);
+  margin-top: 24px !important;
+  margin-bottom: 15px !important;
+}
+
+.isoPerefectMainSec ul {
+  padding-left: 32px;
+  margin-bottom: 15px;
+  list-style-type: disc;
+}
+
+.isoPerefectMainSec ul li {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--bodycolor);
+  font-family: 'Ilisarniq', sans-serif !important;
+  margin-top: 8px;
+}
+
+@media screen and (max-width: 991px) {
+  .isoPerefectMainSec .content-col {
+    padding-top: 0px;
+  }
+  .innerPageHero.isoperfectBanner {
+    min-height: 400px !important;
+    padding: 40px 0 60px 0 !important;
+  }
+  .innerPageHero.isoperfectBanner h1 {
+    font-size: 1.8rem !important;
+    text-align: center;
+  }
+  .innerPageHero.isoperfectBanner p {
+    text-align: center;
+    margin: 0 auto 20px auto !important;
+  }
+  .innerPageHero.isoperfectBanner .bannerBtnOuter {
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .isoPerefectMainSec .phone-col {
+    display: none !important;
+  }
+  .isoPerefectMainSec {
+    padding: 20px 0 30px 0;
+  }
+}
