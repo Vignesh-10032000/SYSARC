@@ -806,7 +806,7 @@ header{
       animation: spinBadges 40s linear infinite;
       z-index: 99;
   }
-  .badge {
+  .badge-orbit .badge {
     position: absolute;
     white-space: nowrap;
     animation: keepUpright 40s linear infinite;
@@ -818,7 +818,7 @@ header{
     border:1px solid var(--primary);
     color: #333;
 }
-.badge b{
+.badge-orbit .badge b{
    color:var(--primary);
 }
 @keyframes spinBadges {
@@ -8552,5 +8552,231 @@ width: 100%;
   }
   .losBenefitsVector {
     padding-top: 24px !important;
+  }
+}
+
+/* ==========================================================================
+   Global Primary Badge Fix (Prevent unwanted orbiting / floating)
+   ========================================================================== */
+.primary-badge,
+.badge.primary-badge {
+  display: inline-block !important;
+  position: static !important;
+  animation: none !important;
+  transform: none !important;
+  padding: 6.4px 12.8px 9.6px !important;
+  margin-bottom: 12.8px !important;
+  background: rgb(250, 225, 241) !important;
+  border: 1px solid rgb(196, 124, 170) !important;
+  border-radius: 100px !important;
+  color: rgb(59, 74, 92) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   Loan Management System Page Styles (Hero Banner & Tablet Section)
+   ========================================================================== */
+.innerPageHero.loanManagementBanner {
+  background-color: #0c1a30 !important;
+  background-image: url('../images/loan_management_bg.jpg') !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+  background-attachment: scroll !important;
+  background-size: cover !important;
+  min-height: 500px !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+  padding: 60px 0 65px 0 !important;
+  overflow: hidden;
+}
+
+.innerPageHero.loanManagementBanner::before {
+  content: "";
+  background: url("../images/hero_bg_strip.svg") no-repeat center top;
+  position: absolute;
+  bottom: 15px;
+  width: 380px;
+  left: 0;
+  height: 500px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.innerPageHero.loanManagementBanner::after {
+  content: "";
+  background: url("../images/white-wave-bg.svg") no-repeat top center;
+  background-size: 105% !important;
+  position: absolute;
+  bottom: -3px;
+  width: 100%;
+  left: 0;
+  height: 4rem;
+  transform: rotate(180deg);
+  z-index: 9;
+  pointer-events: none;
+}
+
+.innerPageHero.loanManagementBanner .hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.loanManagementBanner h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem) !important;
+  font-weight: 400 !important;
+  color: #ffffff !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 1.5rem !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  max-width: 900px;
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.loanManagementBanner h1 em,
+.innerPageHero.loanManagementBanner h1 span,
+.innerPageHero.loanManagementBanner h1 .perfectTxt {
+  font-style: italic !important;
+  color: #ffffff !important;
+  font-weight: 400 !important;
+}
+
+.innerPageHero.loanManagementBanner p {
+  color: #ffffff !important;
+  font-size: 1.125rem !important;
+  font-weight: 300 !important;
+  line-height: 1.6 !important;
+  margin-bottom: 25px !important;
+  max-width: 700px !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.loanManagementBanner .btn-hero-primary,
+.innerPageHero.loanManagementBanner .fl-button {
+  font-size: 1rem !important;
+  line-height: 20px !important;
+  padding: 8px 16px 11.2px !important;
+  border: 1px solid #ffffff !important;
+  background-color: var(--sysarc-plum, #5e1d46) !important;
+  color: #ffffff !important;
+  border-radius: 100px !important;
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 400 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  transition: all 0.3s ease;
+  min-width: 150px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.loanManagementBanner .btn-hero-primary:hover,
+.innerPageHero.loanManagementBanner .fl-button:hover {
+  background-color: var(--sysarc-plum-hv, #8d4471) !important;
+  color: #ffffff !important;
+}
+
+/* LMS Tablet & Main Section */
+.loanManageSystem {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 45px 0 120px 0 !important;
+  background: linear-gradient(160deg, rgb(255, 255, 255), rgb(255, 255, 255), rgb(255, 255, 255), rgb(236, 239, 253), rgb(253, 238, 239)) !important;
+}
+
+.loanManageSystem::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: -2px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: 72px !important;
+  background: url("../images/white-wave-bg.svg") 0 0 / 103% auto no-repeat !important;
+  transform: rotate(180deg) !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+.productSlider.tabletSlider {
+  margin: 26px auto 0 !important;
+  max-width: 850px !important;
+  position: relative !important;
+}
+
+.productSlider.tabletSlider .tablet-mockup-wrapper {
+  background: url("../images/tablet-img.png") center center / 100% 100% no-repeat !important;
+  width: 100% !important;
+  max-width: 720px !important;
+  height: 415px !important;
+  margin: 0 auto !important;
+  padding: 27px 32px 28px 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+.productSlider.tabletSlider .carousel {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 656px !important;
+  max-height: 360px !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.productSlider.tabletSlider .carousel-inner,
+.productSlider.tabletSlider .carousel-item {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.productSlider.tabletSlider .carousel-item img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 8px !important;
+}
+
+.productSlider.tabletSlider .carousel-control-prev,
+.productSlider.tabletSlider .carousel-control-next {
+  display: none !important;
+}
+
+.productScreensData {
+  padding-top: 15px !important;
+}
+
+.productScreensData p {
+  color: #3b4a5c !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.productScreensData .lmsFundImg img {
+  max-width: 250px !important;
+  height: auto !important;
+  margin-top: 10px !important;
+}
+
+@media (max-width: 991.98px) {
+  .productSlider.tabletSlider .tablet-mockup-wrapper {
+    height: auto !important;
+    aspect-ratio: 720 / 415 !important;
+    padding: 3.8% 4.5% 4% 4.5% !important;
   }
 }
