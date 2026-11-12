@@ -655,7 +655,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   flex-direction: column !important;
   align-items: center !important;
   text-align: center !important;
-  padding: 10px 15px !important;
+  padding: 10px !important;
   position: relative;
   z-index: 10;
 }
@@ -725,6 +725,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 
 /* --------------------------------------------------------------------------
    6. CLIENT TESTIMONIALS (.testimonial-section .bottomWaveVector)
+   1:1 Exact Match with Live WordPress Site (Owl Carousel + 5 Client Cards)
    -------------------------------------------------------------------------- */
 .fl-node-6875103b81d8b > .fl-row-content-wrap,
 .testimonial-section.bottomWaveVector,
@@ -766,6 +767,26 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   font-family: 'Ilisarniq', sans-serif !important;
 }
 
+/* Owl Carousel Stage & Items */
+.testimonial-section .owl-stage-outer {
+  padding: 10px 2px 20px 2px;
+}
+
+.testimonial-section .owl-stage {
+  display: flex;
+}
+
+.testimonial-section .owl-item {
+  height: auto;
+  display: flex;
+}
+
+.testimonial-item {
+  height: auto;
+  display: flex;
+  width: 100%;
+}
+
 .testimonial-card {
   background: #ffffff;
   border-radius: 14px;
@@ -776,6 +797,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   flex-direction: column;
   gap: 0.9rem;
   height: 100%;
+  width: 100%;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -843,6 +865,11 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   background-size: 16px;
 }
 
+.starIcon:not(.filled) {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
 .impact-box {
   background: #eff1f6;
   border: 1px solid #d0e4fa;
@@ -860,6 +887,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .impact-box .impact-icon img {
@@ -917,6 +945,72 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   position: relative;
   z-index: 2;
   font-family: 'Ilisarniq', sans-serif !important;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Owl Carousel Navigation Arrows (Exact 1:1 Live Reference) */
+.testimonial-section .owl-nav {
+  margin: 0;
+}
+
+.testimonial-section .owl-nav button.owl-prev,
+.testimonial-section .owl-nav button.owl-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  z-index: 10;
+  background: #1c1e2b url("../images/up-arrow-white.svg") no-repeat center / 18px !important;
+  border: 1px solid #474d5d !important;
+  outline: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.testimonial-section .owl-nav button.owl-prev:hover,
+.testimonial-section .owl-nav button.owl-next:hover {
+  background-color: var(--sysarc-plum, #5e1d46) !important;
+  border-color: var(--sysarc-plum, #5e1d46) !important;
+}
+
+.testimonial-section .owl-nav button.owl-prev:focus,
+.testimonial-section .owl-nav button.owl-next:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.testimonial-section .owl-nav button.owl-prev span,
+.testimonial-section .owl-nav button.owl-next span {
+  display: none;
+}
+
+.testimonial-section .owl-nav button.owl-prev {
+  left: -18px;
+  transform: translateY(-50%) rotate(-90deg);
+}
+
+.testimonial-section .owl-nav button.owl-next {
+  right: -18px;
+  transform: translateY(-50%) rotate(90deg);
+}
+
+/* Fallback when Owl Carousel is not initialized */
+#testimonials_slider.owl-carousel:not(.owl-loaded) {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 10px 2px 20px 2px;
+  scrollbar-width: thin;
+}
+
+#testimonials_slider.owl-carousel:not(.owl-loaded) .testimonial-item {
+  flex: 0 0 calc(33.333% - 10px);
+  min-width: 300px;
 }
 
 /* --------------------------------------------------------------------------

@@ -35,14 +35,21 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
+  <!-- Owl Carousel Stylesheets -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
   <!-- Core Stylesheets -->
   <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
   <link rel="stylesheet" type="text/css" href="css/style.css">
   <link rel="stylesheet" type="text/css" href="css/header_menu.css">
   <link rel="stylesheet" type="text/css" href="css/aos.css">
   <link rel="stylesheet" type="text/css" href="css/online-solution.css?v=2.4">
+  <link rel="stylesheet" href="css/footer.css">
 
-  <!-- Core Scripts -->
+  <!-- Core Scripts (jQuery, Bootstrap, Owl Carousel, AOS) -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
   <script src="js/bootstrap.bundle.min.js"></script>
   <script src="js/aos.js"></script>
   <script src="js/custom.js"></script>
@@ -249,11 +256,11 @@
      4. CONTACT CTA RIBBON BANNER (Exact 1:1 Match with Live Reference Site)
      Features Distressed Paper Mask & Honeycomb Background
 ================================================================ -->
-<section class="fl-row fl-row-full-width fl-row-bg-none fl-node-6875103b81d87 contentPanel_banner_section">
+<section class="fl-row fl-row-full-width fl-row-bg-none fl-node-6875103b81d87" data-node="6875103b81d87">
   <div class="fl-row-content-wrap">
     <div class="fl-row-content fl-row-full-width fl-node-content">
-      <div class="fl-col-group fl-node-6875103b81d88">
-        <div class="fl-col fl-node-6875103b81d89">
+      <div class="fl-col-group fl-node-6875103b81d88" data-node="6875103b81d88">
+        <div class="fl-col fl-node-6875103b81d89" data-node="6875103b81d89">
           <div class="fl-col-content fl-node-content">
             <div class="fl-module fl-module-cta fl-node-6875103b81d8a contactCta" data-node="6875103b81d8a">
               <div class="fl-module-content fl-node-content">
@@ -281,145 +288,226 @@
 
 
 <!-- ================================================================
-     5. CLIENT TESTIMONIALS (Exact Match with Live Reference Site)
+     5. CLIENT TESTIMONIALS (Exact 1:1 Match with Live WordPress Site)
+     Features 5 Bank Testimonials inside Owl Carousel Slider
 ================================================================ -->
-<section class="fl-row fl-row-full-width fl-row-bg-none fl-node-6875103b81d8b testimonial-section bottomWaveVector">
-  <div class="container">
-    <div class="section-title text-center" data-aos="fade-up" data-aos-duration="1000">
-      <h2>Client Testimonials</h2>
-      <p>Trusted by Leading Banks &amp; Financial Institutions</p>
-    </div>
+<section class="fl-row fl-row-full-width fl-row-bg-none fl-node-6875103b81d8b testimonial-section bottomWaveVector" data-node="6875103b81d8b">
+  <div class="fl-row-content-wrap">
+    <div class="fl-row-content fl-row-full-width fl-node-content">
+      <div class="fl-col-group fl-node-6875103b81d8c" data-node="6875103b81d8c">
+        <div class="fl-col fl-node-6875103b81d8d" data-node="6875103b81d8d">
+          <div class="fl-col-content fl-node-content">
+            <div class="fl-module fl-module-html fl-node-6875103b81d8e" data-node="6875103b81d8e">
+              <div class="fl-module-content fl-node-content">
+                <div class="fl-html">
+                  <div class="container">
+                    <div class="section-title" data-scroll data-aos="fade-up" data-aos-delay="100" data-aos-duration="1000">
+                      <div class="row">
+                        <div class="col-md-12 text-center pb-4">
+                          <h2>Client Testimonials</h2>
+                          <p>Trusted by Leading Banks &amp; Financial Institutions</p>
+                        </div>
+                      </div>
+                    </div>
 
-    <!-- Testimonials Grid -->
-    <div class="row g-4 justify-content-center">
-      
-      <!-- Card 1 -->
-      <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1000">
-        <div class="testimonial-card">
-          <div class="testimonial-top">
-            <div class="testimonial-logo">
-              <img src="images/feedback-icon1.png" alt="Senior Executive, Leading Public Sector Bank">
-            </div>
-            <div class="testimonial-meta">
-              <div class="bank-name">Senior Executive, Leading Public Sector Bank</div>
-              <div class="rating">
-                <span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span>
+                    <!-- Testimonial Slider Start (Exact 5-Item Owl Carousel) -->
+                    <div class="owl-carousel owl-theme" id="testimonials_slider">
+
+                      <!-- Card 1 -->
+                      <div class="testimonial-item item">
+                        <div class="testimonial-card">
+                          <div class="testimonial-top">
+                            <div class="testimonial-logo">
+                              <img decoding="async" src="images/feedback-icon1.png" alt="Senior Executive, Leading Public Sector Bank">
+                            </div>
+                            <div class="testimonial-meta">
+                              <div class="bank-name">Senior Executive, Leading Public Sector Bank</div>
+                              <div class="rating">
+                                <span class="filled starIcon"></span><span class="filled starIcon"></span><span class="filled starIcon"></span><span class="filled starIcon"></span><span class="filled starIcon"></span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="impact-box">
+                            <div class="impact-icon">
+                              <img decoding="async" src="images/digital-landing-icon.svg" alt="Digital Lending Transformation">
+                            </div>
+                            <div class="impact-content">
+                              <div class="impact-label">Impact</div>
+                              <div class="impact-value">Digital Lending Transformation</div>
+                            </div>
+                          </div>
+
+                          <div class="testimonial-content">
+                            <p>We were looking to move away from fragmented, manual processes—and SysArc made that transition seamless. Today, over 95% of our retail and MSME loan applications are processed digitally.<br><br>The improvement in turnaround time and customer experience has been immediate and measurable.</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Card 2 -->
+                      <div class="testimonial-item item">
+                        <div class="testimonial-card">
+                          <div class="testimonial-top">
+                            <div class="testimonial-logo">
+                              <img decoding="async" src="images/feedback-icon2.png" alt="Program Head, Housing Finance Agency (USA)">
+                            </div>
+                            <div class="testimonial-meta">
+                              <div class="bank-name">Program Head, Housing Finance Agency (USA)</div>
+                              <div class="rating">
+                                <span class="filled starIcon"></span><span class="filled starIcon"></span><span class="filled starIcon"></span><span class="filled starIcon"></span><span class="filled starIcon"></span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="impact-box">
+                            <div class="impact-icon">
+                              <img decoding="async" src="images/weeks-hours-icon.svg" alt="From Weeks to Hours at Scale">
+                            </div>
+                            <div class="impact-content">
+                              <div class="impact-label">Impact</div>
+                              <div class="impact-value">From Weeks to Hours at Scale</div>
+                            </div>
+                          </div>
+
+                          <div class="testimonial-content">
+                            <p>Managing grant processing across 800+ banks used to be slow and difficult to control. With SysArc Infomatix, what once took weeks is now completed within hours.<br><br>More importantly, we now have complete visibility and control across the entire network.</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Card 3 -->
+                      <div class="testimonial-item item">
+                        <div class="testimonial-card">
+                          <div class="testimonial-top">
+                            <div class="testimonial-logo">
+                              <img decoding="async" src="images/feedback-icon3.png" alt="Chief Risk Officer, Financial Institution">
+                            </div>
+                            <div class="testimonial-meta">
+                              <div class="bank-name">Chief Risk Officer, Financial Institution</div>
+                              <div class="rating">
+                                <span class="filled starIcon"></span><span class="filled starIcon"></span><span class="filled starIcon"></span><span class="filled starIcon"></span><span class="filled starIcon"></span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="impact-box">
+                            <div class="impact-icon">
+                              <img decoding="async" src="images/financial-institution-icon.svg" alt="Faster Credit Decisions with Full Control">
+                            </div>
+                            <div class="impact-content">
+                              <div class="impact-label">Impact</div>
+                              <div class="impact-value">Faster Credit Decisions with Full Control</div>
+                            </div>
+                          </div>
+
+                          <div class="testimonial-content">
+                            <p>Speed was important for us—but not at the cost of governance. SysArc delivered both. We’ve significantly reduced processing time while strengthening audit trails, compliance, and operational transparency across all our lending workflows.</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Card 4 (Union Bank of India) -->
+                      <div class="testimonial-item item">
+                        <div class="testimonial-card">
+                          <div class="testimonial-top">
+                            <div class="testimonial-logo">
+                              <img decoding="async" src="images/ubi-logo-icon.jpg" alt="Union Bank of India">
+                            </div>
+                            <div class="testimonial-meta">
+                              <div class="bank-name">Union Bank of India</div>
+                              <span class="country">A Government of India Bank</span>
+                              <div class="rating">
+                                <span class="filled starIcon"></span><span class="filled starIcon"></span><span class="filled starIcon"></span><span class="filled starIcon"></span><span class="starIcon"></span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="testimonial-content">
+                            <p>Over 96% of all Retail, Micro, Small, Medium &amp; Enterprise loan applications are processed through LAPS.</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Card 5 (FHL Bank) -->
+                      <div class="testimonial-item item">
+                        <div class="testimonial-card">
+                          <div class="testimonial-top">
+                            <div class="testimonial-logo">
+                              <img decoding="async" src="images/fhl-bank-logo.png" alt="FHL Bank">
+                            </div>
+                            <div class="testimonial-meta">
+                              <div class="bank-name">FHL Bank</div>
+                              <span class="country">Federal Home Loan Banks</span>
+                              <div class="rating">
+                                <span class="filled starIcon"></span><span class="filled starIcon"></span><span class="filled starIcon"></span><span class="filled starIcon"></span><span class="starIcon"></span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="testimonial-content">
+                            <p>LAPS reduced the first time Home Buyer Grant processing from several weeks to few hours. Thanks to LAPS, we have complete control over the grant program that spans across a network of 800 commercial banks.</p>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-
-          <div class="impact-box">
-            <div class="impact-icon">
-              <img src="images/digital-landing-icon.svg" alt="Impact Icon">
-            </div>
-            <div class="impact-content">
-              <div class="impact-label">Impact</div>
-              <div class="impact-value">Digital Lending Transformation</div>
-            </div>
-          </div>
-
-          <div class="testimonial-content">
-            <p>We were looking to move away from fragmented, manual processes—and SysArc made that transition seamless. Today, over 95% of our retail and MSME loan applications are processed digitally.<br><br>The improvement in turnaround time and customer experience has been immediate and measurable.</p>
-          </div>
         </div>
       </div>
-
-      <!-- Card 2 -->
-      <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
-        <div class="testimonial-card">
-          <div class="testimonial-top">
-            <div class="testimonial-logo">
-              <img src="images/feedback-icon2.png" alt="Program Head, Housing Finance Agency (USA)">
-            </div>
-            <div class="testimonial-meta">
-              <div class="bank-name">Program Head, Housing Finance Agency (USA)</div>
-              <div class="rating">
-                <span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="impact-box">
-            <div class="impact-icon">
-              <img src="images/weeks-hours-icon.svg" alt="Impact Icon">
-            </div>
-            <div class="impact-content">
-              <div class="impact-label">Impact</div>
-              <div class="impact-value">From Weeks to Hours at Scale</div>
-            </div>
-          </div>
-
-          <div class="testimonial-content">
-            <p>Managing grant processing across 800+ banks used to be slow and difficult to control. With SysArc Infomatix, what once took weeks is now completed within hours.<br><br>More importantly, we now have complete visibility and control across the entire network.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
-        <div class="testimonial-card">
-          <div class="testimonial-top">
-            <div class="testimonial-logo">
-              <img src="images/feedback-icon3.png" alt="Chief Risk Officer, Financial Institution">
-            </div>
-            <div class="testimonial-meta">
-              <div class="bank-name">Chief Risk Officer, Financial Institution</div>
-              <div class="rating">
-                <span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="impact-box">
-            <div class="impact-icon">
-              <img src="images/financial-institution-icon.svg" alt="Impact Icon">
-            </div>
-            <div class="impact-content">
-              <div class="impact-label">Impact</div>
-              <div class="impact-value">Faster Credit Decisions with Full Control</div>
-            </div>
-          </div>
-
-          <div class="testimonial-content">
-            <p>Speed was important for us—but not at the cost of governance. SysArc delivered both. We’ve significantly reduced processing time while strengthening audit trails, compliance, and operational transparency across all our lending workflows.</p>
-          </div>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
 
 
 <!-- ================================================================
-     6. CASE STUDY (Exact Match with Live Site)
+     6. CASE STUDY (Exact Match with Live Reference Site)
 ================================================================ -->
-<section class="fl-row fl-row-full-width fl-row-bg-none fl-node-6875103b81d7a caseStudy">
-  <div class="container">
-    <div class="section-title" data-aos="fade-up" data-aos-duration="1000">
-      <div class="row align-items-center mb-4">
-        <div class="col-sm-10 text-start">
-          <h2>Case <span>Study</span></h2>
-          <p>Explore real-world success stories showcasing how our solutions delivered measurable results for clients.</p>
-        </div>
-        <div class="col-sm-2 text-sm-end mt-3 mt-sm-0">
-          <a href="case-studies.html" class="btn-blue btn">See All</a>
-        </div>
-      </div>
+<section class="fl-row fl-row-full-width fl-row-bg-none fl-node-6875103b81d7a caseStudy" data-node="6875103b81d7a">
+  <div class="fl-row-content-wrap">
+    <div class="fl-row-content fl-row-full-width fl-node-content">
+      <div class="fl-col-group fl-node-6875103b81d7b" data-node="6875103b81d7b">
+        <div class="fl-col fl-node-6875103b81d7c" data-node="6875103b81d7c">
+          <div class="fl-col-content fl-node-content">
+            <div class="fl-module fl-module-html fl-node-6875103b81d79 case-study-footer" data-node="6875103b81d79">
+              <div class="fl-module-content fl-node-content">
+                <div class="fl-html">
+                  <div class="section-title" data-scroll data-aos="fade-up" data-aos-delay="100" data-aos-duration="1000">
+                    <div class="container">
+                      <div class="row align-items-center mb-4">
+                        <div class="col-sm-10 text-start">
+                          <h2>Case <span>Study</span></h2>
+                          <p>Explore real-world success stories showcasing how our solutions delivered measurable results for clients.</p>
+                        </div>
+                        <div class="col-sm-2 text-sm-end mt-3 mt-sm-0">
+                          <a href="case-studies.html" class="btn-blue btn">See All</a>
+                        </div>
+                      </div>
 
-        <div class="row">
-          <div class="col-sm-12">
-            <ul class="case-study-posts">
-              <li class="listing-item">
-                <a class="image" href="case-studies.html">
-                  <img fetchpriority="high" decoding="async" width="2448" height="1224" src="images/digital-transformation.jpg" class="attachment-medium size-medium wp-post-image" alt="digital-transformation">
-                </a>
-                <a class="title" href="case-studies.html">LEND<i>perfect</i> Suite &#8211; Case Study</a>
-                <a href="case-studies.html"> <span class="excerpt-dash">-</span> <span class="excerpt">Largest government-owned bank automates their&hellip; <span class="excerpt-more">&hellip;</span></span></a>
-              </li>
-            </ul>
+                      <div class="row">
+                        <div class="col-sm-12">
+                          <ul class="case-study-posts">
+                            <li class="listing-item">
+                              <a class="image" href="case-studies.html">
+                                <img fetchpriority="high" decoding="async" width="2448" height="1224" src="images/digital-transformation.jpg" class="attachment-medium size-medium wp-post-image" alt="digital-transformation">
+                              </a>
+                              <a class="title" href="case-studies.html">LEND<i>perfect</i> Suite &#8211; Case Study</a>
+                              <a href="case-studies.html"> <span class="excerpt-dash">-</span> <span class="excerpt">Largest government-owned bank automates their&hellip; <span class="excerpt-more">&hellip;</span></span></a>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
     </div>
   </div>
 </section>
@@ -428,7 +516,7 @@
 <!-- ================================================================
      FOOTER
 ================================================================ -->
-<footer>
+<footer class="sysarc-footer">
   <div class="footer_top">
     <div class="container">
       <div class="footer_top_inner">
@@ -510,14 +598,6 @@
         </div>
       </div>
 
-      <!-- Center Scroll-to-Top Button -->
-      <div class="footer_scroll_top_wrap">
-        <a href="#" class="footer_scroll_top_btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" aria-label="Back to Top">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="18 15 12 9 6 15"></polyline>
-          </svg>
-        </a>
-      </div>
     </div>
   </div>
 
@@ -790,6 +870,32 @@ document.addEventListener("DOMContentLoaded", function () {
     AOS.init({
       once: true,
       duration: 1000
+    });
+  }
+
+  // Initialize Testimonials Owl Carousel (Exact 1:1 Live Match)
+  if (typeof jQuery !== "undefined" && jQuery.fn.owlCarousel) {
+    jQuery('#testimonials_slider').owlCarousel({
+      loop: true,
+      margin: 15,
+      autoplay: false,
+      responsive: {
+        0: {
+          items: 1,
+          nav: false,
+          dots: true
+        },
+        600: {
+          items: 2,
+          nav: false,
+          dots: true
+        },
+        1000: {
+          items: 3,
+          nav: true,
+          dots: false
+        }
+      }
     });
   }
 

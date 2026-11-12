@@ -123,17 +123,15 @@
 
   // --- Utility: Get post author ---
   function getAuthor(post) {
-    const slug = getSlug(post);
-    if (KNOWN_AUTHORS[slug]) return KNOWN_AUTHORS[slug];
-    if (post.author && post.author !== 'sysarcinfomatix') return post.author;
-    try {
-      const embeddedAuthor =
-        post._embedded &&
-        post._embedded['author'] &&
-        post._embedded['author'][0];
-      if (embeddedAuthor && embeddedAuthor.name) return embeddedAuthor.name;
-    } catch (_) {}
-    return post.author || 'sysarcinfomatix';
+    const knownAuthor = KNOWN_AUTHORS[getSlug(post)];
+    if (typeof knownAuthor === 'string') return knownAuthor;
+
+    // Raw WordPress posts store a numeric author ID; cached posts may store a name.
+    const cachedName = typeof post.author === 'string' ? post.author.trim() : '';
+    if (cachedName && cachedName !== 'sysarcinfomatix') return cachedName;
+
+    const embeddedName = post._embedded?.author?.[0]?.name;
+    return (typeof embeddedName === 'string' && embeddedName.trim()) || 'sysarcinfomatix';
   }
 
   // --- Utility: Get post slug safely ---
@@ -248,7 +246,7 @@
 
   // --- Helper: HTML Escape ---
   function escapeHTML(str) {
-    if (!str) return '';
+    if (typeof str !== 'string') return '';
     return str
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
