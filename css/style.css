@@ -8685,6 +8685,116 @@ width: 100%;
   color: #ffffff !important;
 }
 
+/* ==========================================================================
+   Online Solution Page Styles (Hero Banner)
+   ========================================================================== */
+.innerPageHero.onlineSolutionBanner {
+  background-color: #0c1a30 !important;
+  background-image: url('../images/online-solution-banner.jpg') !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+  background-attachment: scroll !important;
+  background-size: cover !important;
+  min-height: 500px !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+  padding: 60px 0 65px 0 !important;
+  overflow: hidden;
+}
+
+.innerPageHero.onlineSolutionBanner::before {
+  content: "";
+  background: url("../images/hero_bg_strip.svg") no-repeat center top;
+  position: absolute;
+  bottom: 15px;
+  width: 380px;
+  left: 0;
+  height: 500px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.innerPageHero.onlineSolutionBanner::after {
+  content: "";
+  background: url("../images/white-wave-bg.svg") no-repeat top center;
+  background-size: 105% !important;
+  position: absolute;
+  bottom: -3px;
+  width: 100%;
+  left: 0;
+  height: 4rem;
+  transform: rotate(180deg);
+  z-index: 9;
+  pointer-events: none;
+}
+
+.innerPageHero.onlineSolutionBanner .hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.onlineSolutionBanner h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem) !important;
+  font-weight: 400 !important;
+  color: #ffffff !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 1.5rem !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  max-width: 900px;
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.onlineSolutionBanner h1 em,
+.innerPageHero.onlineSolutionBanner h1 span,
+.innerPageHero.onlineSolutionBanner h1 .perfectTxt {
+  font-style: italic !important;
+  color: #ffffff !important;
+  font-weight: 400 !important;
+}
+
+.innerPageHero.onlineSolutionBanner p {
+  color: #ffffff !important;
+  font-size: 1.125rem !important;
+  font-weight: 300 !important;
+  line-height: 1.6 !important;
+  margin-bottom: 25px !important;
+  max-width: 700px !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.onlineSolutionBanner .btn-hero-req,
+.innerPageHero.onlineSolutionBanner .btn-hero-primary,
+.innerPageHero.onlineSolutionBanner .fl-button {
+  font-size: 1rem !important;
+  line-height: 20px !important;
+  padding: 8px 16px 11.2px !important;
+  border: 1px solid #ffffff !important;
+  background-color: var(--sysarc-plum, #5e1d46) !important;
+  color: #ffffff !important;
+  border-radius: 100px !important;
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 400 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  transition: all 0.3s ease;
+  min-width: 150px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.onlineSolutionBanner .btn-hero-req:hover,
+.innerPageHero.onlineSolutionBanner .btn-hero-primary:hover,
+.innerPageHero.onlineSolutionBanner .fl-button:hover {
+  background-color: var(--sysarc-plum-hv, #8d4471) !important;
+  color: #ffffff !important;
+}
+
 /* LMS Tablet & Main Section */
 .loanManageSystem {
   position: relative !important;

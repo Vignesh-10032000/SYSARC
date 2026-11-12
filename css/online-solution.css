@@ -87,16 +87,20 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
    2. HERO BANNER (.innerPageHero / .loanManagementBanner)
    -------------------------------------------------------------------------- */
 .fl-node-6875103b81d73 > .fl-row-content-wrap,
+.innerPageHero.onlineSolutionBanner,
 .innerPageHero.loanManagementBanner {
-  background-image: url('../images/online-solution-banner.jpg');
-  background-repeat: no-repeat;
-  background-position: right center;
-  background-size: cover;
-  min-height: 500px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  padding: 120px 0 80px 0;
+  background-color: #0c1a30 !important;
+  background-image: url('../images/online-solution-banner.jpg') !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+  background-attachment: scroll !important;
+  background-size: cover !important;
+  min-height: 500px !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+  padding: 60px 0 65px 0 !important;
+  overflow: hidden;
 }
 
 .innerPageHero {
@@ -256,27 +260,20 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   font-family: 'Ilisarniq', sans-serif !important;
 }
 
-/* 3D Tablet Presentation matching live site */
-.retail_section_online .tablet-shell,
-.retailProductSlider,
-.retailProductSlider .fl-module-content {
-  position: relative;
-  border-radius: 0;
-  background: url("../images/tablet-img2.png") no-repeat left center;
-  background-size: 94% 100%;
-  border: 0;
-  max-width: 590px !important;
-  height: 368px;
-  width: 100%;
-  transform: rotate(-12deg);
-  box-shadow: none;
-  transition: transform .5s ease;
-  float: right;
+/* 3D Tablet Presentation matching live site (Single Tablet Frame) */
+.retail_section_online .retailProductSlider {
   margin-top: 60px !important;
+  position: relative;
+  max-width: 590px;
+  margin-left: auto;
+  margin-right: auto;
+  background: none !important;
+  transform: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
-.retail_section_online .tablet-shell::before,
-.retailProductSlider::before {
+.retail_section_online .retailProductSlider::before {
   filter: blur(17px);
   content: "";
   background: rgba(0, 0, 0, 0.188);
@@ -285,34 +282,60 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   position: absolute;
   z-index: 0;
   transform: skewX(47deg) skewY(-12deg) scale(0.76) translateX(-193px) translateY(119px) !important;
+  pointer-events: none;
 }
 
-.retail_section_online .tablet-shell:hover,
-.retailProductSlider .fl-module-content:hover {
+.retail_section_online .retailProductSlider .fl-module-content {
+  position: relative;
+  background: url("../images/tablet-img2.png") no-repeat left center !important;
+  background-size: 94% 100% !important;
+  border: 0 !important;
+  max-width: 590px !important;
+  height: 368px;
+  width: 100%;
+  transform: rotate(-12deg);
+  box-shadow: none;
+  transition: transform .5s ease;
+  float: right;
+}
+
+.retail_section_online .retailProductSlider .fl-module-content:hover {
   transform: rotate(-10deg);
 }
 
-.retail_section_online .tablet-screen,
-.retailProductSlider .fl-slideshow-container {
-  border-radius: 0;
-  overflow: visible;
-  background: transparent;
-  width: 100%;
+.retail_section_online .retailProductSlider .fl-slideshow-container {
+  width: 590px !important;
+  max-width: 590px !important;
+  height: 360px !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   transform: skewX(13deg) skewY(0deg) scale(0.76) translateX(-12px) translateY(-41px);
 }
 
-.retail_section_online .tablet-screen .carousel-inner,
-.retailProductSlider .carousel-inner {
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+.retail_section_online .retailProductSlider .carousel,
+.retail_section_online .retailProductSlider .carousel-inner,
+.retail_section_online .retailProductSlider .carousel-item {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
 }
 
-.retail_section_online .tablet-screen img,
-.retailProductSlider .carousel-item img {
-  width: 100%;
+.retail_section_online .retailProductSlider .carousel-item img {
+  width: 100% !important;
+  height: 360px !important;
   display: block;
-  border-radius: 12px;
+  border-radius: 14px !important;
+  object-fit: cover !important;
+  object-position: left top !important;
+}
+
+.retail_section_online .carousel-indicators,
+.retail_section_online .carousel-control-prev,
+.retail_section_online .carousel-control-next {
+  display: none !important;
 }
 
 .retail_section_online .retail_los_right {
@@ -1042,12 +1065,23 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   .faqSecLight h2 {
     font-size: 1.9rem;
   }
-  .retail_section_online .tablet-shell {
-    transform: none;
+  .retail_section_online .tablet-shell,
+  .retailProductSlider .fl-module-content {
+    transform: none !important;
     margin-bottom: 40px;
+    float: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
-  .retail_section_online .tablet-shell:hover {
-    transform: none;
+  .retail_section_online .tablet-shell:hover,
+  .retailProductSlider .fl-module-content:hover {
+    transform: none !important;
+  }
+  .retailProductSlider::before {
+    display: none !important;
+  }
+  .retailProductSlider .fl-slideshow-container {
+    transform: none !important;
   }
 
   /* CTA Ribbon Responsive Match with Live custom-responsive.css */
