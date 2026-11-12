@@ -17,7 +17,7 @@
   <link rel="stylesheet" type="text/css" href="css/style.css">
   <link rel="stylesheet" type="text/css" href="css/header_menu.css">
   <link rel="stylesheet" type="text/css" href="css/aos.css">
-  <link rel="stylesheet" type="text/css" href="css/online-solution.css">
+  <link rel="stylesheet" type="text/css" href="css/online-solution.css?v=2.0">
 
   <!-- Core Scripts -->
   <script src="js/bootstrap.bundle.min.js"></script>
@@ -97,7 +97,7 @@
 <!-- ================================================================
      2. ONLINE BANKING SOLUTION OVERVIEW (Tablet Mockup + Mobile App)
 ================================================================ -->
-<section class="retail_section retail_section_online">
+<section class="retail_section retail_section_online loanManageSystem retailSliderBtmSpace onlineSliderBtmSpace">
   <div class="container">
     <div class="text-center">
       <h2 class="section-title"><strong class="primaryText">LEND</strong><span class="perfectTxt">perfect</span> Online Banking Solution</h2>
@@ -108,23 +108,33 @@
       <!-- Left: Interactive 3D Tablet Shell with Loan Screens -->
       <div class="col-lg-7 col-md-12">
         <div class="retail_los_left pt-0">
-          <div class="tablet-shell" data-aos="fade-right" data-aos-delay="200" data-aos-duration="1000">
-            <div class="tablet-screen">
-              <div id="lendCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
-                <div class="carousel-inner">
-                  <div class="carousel-item active">
-                    <img src="images/home-screen-1-1024x479.png" alt="Loan Application Form" class="img-fluid">
+          <div class="productSlider retailProductSlider tablet-shell" data-aos="fade-right" data-aos-delay="200" data-aos-duration="1000">
+            <div class="fl-module-content tablet-screen-frame">
+              <div class="fl-slideshow-container tablet-screen">
+                <div id="lendCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#lendCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Home Screen"></button>
+                    <button type="button" data-bs-target="#lendCarousel" data-bs-slide-to="1" aria-label="Borrower Details"></button>
+                    <button type="button" data-bs-target="#lendCarousel" data-bs-slide-to="2" aria-label="Documents Upload Screen"></button>
                   </div>
-                  <div class="carousel-item">
-                    <img src="images/borrower-details-1024x467.png" alt="Borrower Details Screen" class="img-fluid">
+                  <div class="carousel-inner">
+                    <div class="carousel-item active">
+                      <img src="images/home-screen-1-1024x479.png" alt="Loan Application Form" class="img-fluid">
+                    </div>
+                    <div class="carousel-item">
+                      <img src="images/borrower-details-1024x467.png" alt="Borrower Details Screen" class="img-fluid">
+                    </div>
+                    <div class="carousel-item">
+                      <img src="images/documents-upload-screen-1024x437.png" alt="Documents Upload Screen" class="img-fluid">
+                    </div>
                   </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#lendCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                  </button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#lendCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                  </button>
                 </div>
-                <button class="carousel-control-prev" type="button" data-bs-target="#lendCarousel" data-bs-slide="prev">
-                  <span class="carousel-control-prev-icon"></span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#lendCarousel" data-bs-slide="next">
-                  <span class="carousel-control-next-icon"></span>
-                </button>
               </div>
             </div>
           </div>
@@ -134,8 +144,8 @@
       <!-- Right: Mobile Screen in Hand -->
       <div class="col-lg-5 col-md-12">
         <div class="retail_los_right pt-0 text-center" data-aos="fade-left" data-aos-delay="300" data-aos-duration="1000">
-          <div class="retail_los_right_img">
-            <img src="images/nextgeneration-lending-img.png" alt="Next Generation Online Lending App" class="img-fluid">
+          <div class="retail_los_right_img section-title screenSliderData">
+            <img src="images/nextgeneration-lending-img.png" alt="credit-monitoring-img" class="img-fluid retailBtmImg">
           </div>
         </div>
       </div>
@@ -153,7 +163,7 @@
       <!-- Left Column: Title & Description -->
       <div class="col-lg-6 col-md-12">
         <div class="section-title pe-lg-4">
-          <div class="sysarc-highlight-badge" data-aos="fade-up" data-aos-delay="50" data-aos-duration="1000">
+          <div class="badge primary-badge sysarc-highlight-badge" data-aos="fade-up" data-aos-delay="50" data-aos-duration="1000">
             Product Highlight
           </div>
           <h2 data-aos="fade-up" data-aos-delay="150" data-aos-duration="1000">
@@ -224,19 +234,32 @@
 
 
 <!-- ================================================================
-     4. CONTACT CTA BANNER (Exact 1:1 Match with Live WordPress Site)
+     4. CONTACT CTA RIBBON BANNER (Exact 1:1 Match with Live WordPress Site)
 ================================================================ -->
-<section class="contentPanel_banner_section">
-  <div class="contactCta">
-    <div class="container text-center">
-      <div class="fl-cta-wrap fl-cta-inline">
-        <div class="fl-cta-text">
-          <h3 class="fl-cta-title">Ready to start your journey to High-value Services?</h3>
-        </div>
-        <div class="fl-cta-button mt-3">
-          <a href="contact-us.html" class="fl-button btn-contact-cta" role="button">
-            <span class="fl-button-text">Contact Us</span>
-          </a>
+<section class="fl-row fl-row-full-width fl-row-bg-none fl-node-6875103b81d87 contentPanel_banner_section">
+  <div class="fl-row-content-wrap">
+    <div class="fl-row-content fl-row-full-width fl-node-content">
+      <div class="fl-col-group fl-node-6875103b81d88">
+        <div class="fl-col fl-node-6875103b81d89">
+          <div class="fl-col-content fl-node-content">
+            <div class="fl-module fl-module-cta fl-node-6875103b81d8a contactCta" data-node="6875103b81d8a">
+              <div class="fl-module-content fl-node-content">
+                <div class="fl-cta-wrap fl-cta-inline">
+                  <div class="fl-cta-text">
+                    <h3 class="fl-cta-title">Ready to start your journey to High-value Services?</h3>
+                    <div class="fl-cta-text-content"></div>
+                  </div>
+                  <div class="fl-cta-button">
+                    <div class="fl-button-wrap fl-button-width-full">
+                      <a href="contact-us.html" target="_self" class="fl-button btn-contact-cta" role="button">
+                        <span class="fl-button-text">Contact Us</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -350,6 +373,50 @@
         </div>
       </div>
 
+      <!-- Card 4 (Union Bank of India) -->
+      <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000">
+        <div class="testimonial-card">
+          <div class="testimonial-top">
+            <div class="testimonial-logo">
+              <img src="images/ubi-logo-icon.jpg" alt="Union Bank of India">
+            </div>
+            <div class="testimonial-meta">
+              <div class="bank-name">Union Bank of India</div>
+              <span class="country">A Government of India Bank</span>
+              <div class="rating">
+                <span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-content">
+            <p>Over 96% of all Retail, Micro, Small, Medium &amp; Enterprise loan applications are processed through LAPS.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 (FHL Bank) -->
+      <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="500" data-aos-duration="1000">
+        <div class="testimonial-card">
+          <div class="testimonial-top">
+            <div class="testimonial-logo">
+              <img src="images/fhl-bank-logo.png" alt="FHL Bank">
+            </div>
+            <div class="testimonial-meta">
+              <div class="bank-name">FHL Bank</div>
+              <span class="country">Federal Home Loan Banks</span>
+              <div class="rating">
+                <span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-content">
+            <p>LAPS reduced the first time Home Buyer Grant processing from several weeks to few hours. Thanks to LAPS, we have complete control over the grant program that spans across a network of 800 commercial banks.</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -367,7 +434,7 @@
           <p>Explore real-world success stories showcasing how our solutions delivered measurable results for clients.</p>
         </div>
         <div class="col-sm-2 text-sm-end mt-3 mt-sm-0">
-          <a href="case-studies.html" class="btn-see-all">See All</a>
+          <a href="case-studies.html" class="btn-blue btn">See All</a>
         </div>
       </div>
 
@@ -380,9 +447,6 @@
               </a>
               <a class="title" href="case-studies.html">
                 LEND<i>perfect</i> Suite – Case Study
-              </a>
-              <a href="case-studies.html" class="excerpt">
-                Largest government-owned bank automates their lending operations with SysArc's unified digital platform...
               </a>
             </li>
           </ul>
@@ -762,16 +826,36 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 <!-- ================================================================
-     FLOATING WHATSAPP & ASSISTANCE WIDGET
+     FLOATING CONTACT WIDGETS (WhatsApp + Zoho SalesIQ Live Assistance)
 ================================================================ -->
-<div class="floating-whatsapp-widget" style="position: fixed; right: 24px; bottom: 24px; z-index: 99999; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
-  <a href="https://web.whatsapp.com/send?phone=917200369162" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Message" title="Let's chat on WhatsApp" style="width: 52px; height: 52px; border-radius: 50%; background-color: #49E670; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.22); transition: transform 0.25s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+<div class="sysarc-floating-contact-widgets" id="sysarcFloatingWidgets">
+  <!-- WhatsApp Floating Widget (Exact Chaty Channel) -->
+  <a href="https://web.whatsapp.com/send?phone=917200369162" target="_blank" rel="noopener noreferrer" class="sysarc-float-whatsapp" aria-label="WhatsApp Message" title="Let's chat on WhatsApp">
     <svg width="32" height="32" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle class="color-element" cx="19.4395" cy="19.4395" r="19.4395" fill="#49E670"/>
       <path d="M12.9821 10.1115C12.7029 10.7767 11.5862 11.442 10.7486 11.575C10.1902 11.7081 9.35269 11.8411 6.84003 10.7767C3.48981 9.44628 1.39593 6.25317 1.25634 6.12012C1.11674 5.85403 2.13001e-06 4.39053 2.13001e-06 2.92702C2.13001e-06 1.46351 0.83755 0.665231 1.11673 0.399139C1.39592 0.133046 1.8147 1.01506e-06 2.23348 1.01506e-06C2.37307 1.01506e-06 2.51267 1.01506e-06 2.65226 1.01506e-06C2.93144 1.01506e-06 3.21063 -2.02219e-06 3.35022 0.532183C3.62941 1.19741 4.32736 2.66092 4.32736 2.79397C4.46696 2.92702 4.46696 3.19311 4.32736 3.32616C4.18777 3.59225 4.18777 3.59224 3.90858 3.85834C3.76899 3.99138 3.6294 4.12443 3.48981 4.39052C3.35022 4.52357 3.21063 4.78966 3.35022 5.05576C3.48981 5.32185 4.18777 6.38622 5.16491 7.18449C6.42125 8.24886 7.39839 8.51496 7.81717 8.78105C8.09636 8.91409 8.37554 8.9141 8.65472 8.648C8.93391 8.38191 9.21309 7.98277 9.49228 7.58363C9.77146 7.31754 10.0507 7.1845 10.3298 7.31754C10.609 7.45059 12.2841 8.11582 12.5633 8.38191C12.8425 8.51496 13.1217 8.648 13.1217 8.78105C13.1217 8.78105 13.1217 9.44628 12.9821 10.1115Z" transform="translate(12.9597 12.9597)" fill="#FAFAFA"/>
       <path d="M0.196998 23.295L0.131434 23.4862L0.323216 23.4223L5.52771 21.6875C7.4273 22.8471 9.47325 23.4274 11.6637 23.4274C18.134 23.4274 23.4274 18.134 23.4274 11.6637C23.4274 5.19344 18.134 -0.1 11.6637 -0.1C5.19344 -0.1 -0.1 5.19344 -0.1 11.6637C-0.1 13.9996 0.624492 16.3352 1.93021 18.2398L0.196998 23.295ZM5.87658 19.8847L5.84025 19.8665L5.80154 19.8788L2.78138 20.8398L3.73978 17.9646L3.75932 17.906L3.71562 17.8623L3.43104 17.5777C2.27704 15.8437 1.55796 13.8245 1.55796 11.6637C1.55796 6.03288 6.03288 1.55796 11.6637 1.55796C17.2945 1.55796 21.7695 6.03288 21.7695 11.6637C21.7695 17.2945 17.2945 21.7695 11.6637 21.7695C9.64222 21.7695 7.76778 21.1921 6.18227 20.039L6.17557 20.0342L6.16817 20.0305L5.87658 19.8847Z" transform="translate(7.7758 7.77582)" fill="white" stroke="white" stroke-width="0.2"/>
     </svg>
   </a>
+
+  <!-- Zoho SalesIQ Live Assistance Chat Widget -->
+  <div class="sysarc-float-assistance" id="sysarcAssistanceWrap">
+    <div class="sysarc-assistance-tooltip" id="sysarcAssistanceTip">
+      <button type="button" class="sysarc-assistance-close" aria-label="Close message" onclick="document.getElementById('sysarcAssistanceTip').style.display='none';">&times;</button>
+      <div class="sysarc-assistance-title">Need Assistance?</div>
+      <div class="sysarc-assistance-subtitle">We're here to help.</div>
+    </div>
+    <button type="button" class="sysarc-assistance-btn" id="sysarcAssistanceBtn" data-bs-toggle="modal" data-bs-target="#banner_demo1" aria-label="Live Chat Support" title="Chat with us">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
+      </svg>
+    </button>
+  </div>
 </div>
+
+<!-- Zoho SalesIQ Live Chat Integration -->
+<script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script>
+<script id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc=siqa9714da0fa9356bc68b522371a5f7d359e90cab10e8ee117f163ee746f6fbaad0197335e83365b3ef4fbc18fec0c9b96" defer></script>
 
 </body>
 </html>

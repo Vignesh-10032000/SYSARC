@@ -6,10 +6,18 @@
   <title>Sysarc Infomatix – Loan Management system</title>
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
   
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Core Stylesheets -->
   <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
   <link rel="stylesheet" type="text/css" href="css/style.css">
   <link rel="stylesheet" type="text/css" href="css/header_menu.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" type="text/css" href="css/aos.css">
+  <link rel="stylesheet" type="text/css" href="css/loan-management-system.css?v=1.0">
    
 
   <script src="js/bootstrap.bundle.min.js"></script>
@@ -349,66 +357,59 @@
 
 
 
-<section class="highlight-section">
+<section class="highlight-section faqSec faqSecLight">
     <div class="container">
-        <div class="row g-5">
-            <div class="col-12 col-md-6 left-col">
-                <span class="section-label">Product Highlight</span>
-                <h2 class="section-title mb-3">
-                What Makes<br>
-                <b>LEND<em>perfect</em> LMS</b><br>
+        <div class="row g-5 align-items-center">
+            <div class="col-12 col-lg-6 left-col" data-aos="fade-right" data-aos-duration="1000">
+                <div class="badge primary-badge" data-aos="fade-up" data-aos-delay="50" data-aos-duration="1000">Product Highlight</div>
+                <h2 data-aos="fade-up" data-aos-delay="150" data-aos-duration="1000">
+                What Makes <br>
+                <span>LEND<em class="fw-normal">perfect</em> LMS </span> <br>
                 Stand Out
                 </h2>
 
-                <p class="section-desc">
-                LEND<em>perfect</em>  LMS combines automation, compliance, and flexibility to simplify loan operations and deliver a seamless lending experience.
+                <p class="section-desc mb-4" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+                LEND<span class="perfectTxt">perfect</span> LMS combines automation, compliance, and flexibility to simplify loan operations and deliver a seamless lending experience.
                 </p>
-                <a href="contact-us.html" class="btn btn-hero-primary dance-btn">Request a Demo</a>
-                    <!-- <button type="button" class="btn btn-hero-primary dance-btn" data-bs-toggle="modal" data-bs-target="#banner_demo1">
-                      Open Popup
-                    </button> -->
+                <div class="d-flex" data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000">
+                    <a href="contact-us.html" class="btn-blue">Request a Demo</a>
+                </div>
             </div>
 
-            <div class="col-12 col-md-6 left-col">
-                <div class="highlight_accordion" id="highlight_featuresAccordion">
+            <div class="col-12 col-lg-6 right-col">
+                <div class="fl-accordion fl-accordion-small fl-accordion-collapse" role="tablist" data-aos="fade-left" data-aos-delay="200" data-aos-duration="1000">
 
-
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMobility">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_1" aria-expanded="false" aria-controls="highlight_1">
-                         Reduced risk exposure
-                    </button>
-                    </h2>
-                    <div id="highlight_1" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
-                        <div class="accordion-body">
-                            With due interest to reduce the potential NPA rate, the system allows borrowers to customise their loan repayment date. The loan management software sends out notifications in the event of document expiry, prepayment reminders etc to reduce operational risks.
+                    <!-- Accordion Item 1 -->
+                    <div class="fl-accordion-item">
+                        <button class="fl-accordion-button" type="button" id="faq-tab-0" aria-expanded="false" aria-controls="faq-panel-0">
+                            <span class="fl-accordion-button-label">Reduced risk exposure</span>
+                            <span class="fl-accordion-button-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="fl-accordion-content" id="faq-panel-0" role="region" aria-labelledby="faq-tab-0">
+                            <p>With due interest to reduce the potential NPA rate, the system allows borrowers to customise their loan repayment date. The loan management software sends out notifications in the event of document expiry, prepayment reminders etc to reduce operational risks.</p>
                         </div>
                     </div>
-                </div>
 
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMobility">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_2" aria-expanded="false" aria-controls="highlight_2">
-                        Increases operational efficiency
-                    </button>
-                    </h2>
-                    <div id="highlight_2" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
-                        <div class="accordion-body">
-                            With the help of in-built query management system, it makes faster and better decisions thereby increasing productivity and improving the operational efficiency of the system.
+                    <!-- Accordion Item 2 -->
+                    <div class="fl-accordion-item">
+                        <button class="fl-accordion-button" type="button" id="faq-tab-1" aria-expanded="false" aria-controls="faq-panel-1">
+                            <span class="fl-accordion-button-label">Increases operational efficiency</span>
+                            <span class="fl-accordion-button-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="fl-accordion-content" id="faq-panel-1" role="region" aria-labelledby="faq-tab-1">
+                            <p>With the help of in-built query management system, it makes faster and better decisions thereby increasing productivity and improving the operational efficiency of the system.</p>
                         </div>
                     </div>
-                </div>
 
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMobility">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_3" aria-expanded="false" aria-controls="highlight_3">
-                        Seamless Interface and Integration
-                    </button>
-                    </h2>
-                    <div id="highlight_3" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
-                        <div class="accordion-body">
-                            This dynamic loan management software is interfaced with Core Banking Systems, reporting & analytics tools to ensure seamless operation of post sanction processes. The system can be easily integrated with other lending software modules namely
-                            <ul class="accordion_ullist mt-3">
+                    <!-- Accordion Item 3 -->
+                    <div class="fl-accordion-item">
+                        <button class="fl-accordion-button" type="button" id="faq-tab-2" aria-expanded="false" aria-controls="faq-panel-2">
+                            <span class="fl-accordion-button-label">Seamless Interface and Integration</span>
+                            <span class="fl-accordion-button-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="fl-accordion-content" id="faq-panel-2" role="region" aria-labelledby="faq-tab-2">
+                            <p>This dynamic loan management software is interfaced with Core Banking Systems, reporting &amp; analytics tools to ensure seamless operation of post sanction processes. The system can be easily integrated with other lending software modules namely</p>
+                            <ul>
                                 <li><b>LEND<em>perfect </em></b>Agri</li>
                                 <li><b>LEND<em>perfect </em></b>Retail</li>
                                 <li><b>LEND<em>perfect </em></b>Corporate</li>
@@ -417,326 +418,200 @@
                             </ul>
                         </div>
                     </div>
-                </div>
 
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMobility">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#highlight_4" aria-expanded="false" aria-controls="highlight_4">
-                        Advanced Reporting & Analytics
-                    </button>
-                    </h2>
-                    <div id="highlight_4" class="accordion-collapse collapse" aria-labelledby="headingMobility" data-bs-parent="#highlight_featuresAccordion">
-                        <div class="accordion-body">
-                            To gather real-time insights on the performance and processes, the loan management system has been integrated with third party reporting engines like Microsoft PowerBI and IBM cognos. This facilitates extensive report generation on collection statements, day books, margin dues, accrued interest etc.
+                    <!-- Accordion Item 4 -->
+                    <div class="fl-accordion-item">
+                        <button class="fl-accordion-button" type="button" id="faq-tab-3" aria-expanded="false" aria-controls="faq-panel-3">
+                            <span class="fl-accordion-button-label">Advanced Reporting &amp; Analytics</span>
+                            <span class="fl-accordion-button-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="fl-accordion-content" id="faq-panel-3" role="region" aria-labelledby="faq-tab-3">
+                            <p>To gather real-time insights on the performance and processes, the loan management system has been integrated with third party reporting engines like Microsoft PowerBI and IBM cognos. This facilitates extensive report generation on collection statements, day books, margin dues, accrued interest etc.</p>
                         </div>
                     </div>
-                </div>
-
 
                 </div>
             </div>
         </div>
     </div>
 </section>
-
-
-<section class="contentPanel_banner contactCta">
-    <div class="contentPanel_banner_outer">
-        <div class="container">
-            <div class="contentPanel_banner_inner">
-                <h3 class="mt-3">Ready to start your journey to High-value Services?</h3>
-                <a href="contact-us.html" class="btn btn-hero-primary dance-btn">Contact Us</a>
-                <!-- <button class="btn btn-primary btn-contactus">Contact Us</button> -->
-            </div>
-        </div>
-    </div>
-</section>
-
 
 <!-- ================================================================
-     CLIENT TESTIMONIALS
+     MIDDLE CTA BANNER
 ================================================================ -->
-<section class="testimonials-section">
-  <div class="container">
-    <div class="text-center mb-5">
-      <span class="section-label">Client Testimonials</span>
-      <h2 class="section-title">Our Customers Feedback</h2>
-    </div>
-
-    <div id="testiCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
-      <!-- <div class="carousel-indicators" style="position:relative;margin-top:24px;bottom:auto;">
-        <button type="button" data-bs-target="#testiCarousel" data-bs-slide-to="0" class="active"></button>
-        <button type="button" data-bs-target="#testiCarousel" data-bs-slide-to="1"></button>
-        <button type="button" data-bs-target="#testiCarousel" data-bs-slide-to="2"></button>
-      </div> -->
-    
-       
-      <div class="carousel-inner">
-
-        <div class="carousel-item active">
-          <div class="row g-4 justify-content-center">
-            <div class="col-lg-4 col-md-6">
-              <div class="testi-card">
-                <div class="impact_section">
-                  <div class="testi-logo">
-                    <div class="logo-box">
-                      <img src="images/feedback-icon1.png" alt="feedback-icon1">
-                    </div>
-                    <div class="tl-info">
-                      <div class="name">Senior Executive, Leading Public Sector Bank</div>
-                      <!-- <div class="role">Senior Executive, Leading Public Sector Bank</div> -->
-                      <div class="rating">
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>                        
-                      </div>
+<section class="contentPanel_banner_section">
+  <div class="fl-row-content-wrap">
+    <div class="fl-row-content fl-row-full-width fl-node-content">
+      <div class="fl-col-group">
+        <div class="fl-col">
+          <div class="fl-col-content fl-node-content">
+            <div class="fl-module fl-module-cta contactCta">
+              <div class="fl-module-content fl-node-content">
+                <div class="fl-cta-wrap fl-cta-inline">
+                  <div class="fl-cta-text">
+                    <h3 class="fl-cta-title">Ready to start your journey to High-value Services?</h3>
+                    <div class="fl-cta-text-content"></div>
+                  </div>
+                  <div class="fl-cta-button">
+                    <div class="fl-button-wrap fl-button-width-full">
+                      <a href="contact-us.html" target="_self" class="fl-button btn-contact-cta" role="button">
+                        <span class="fl-button-text">Contact Us</span>
+                      </a>
                     </div>
                   </div>
-                  <div class="testi-logo impact-box">
-                    <div class="impact-icon">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M23.1993 10.1974C21.9186 10.1974 20.8366 11.0616 20.5039 12.2372H16.9175V13.7606H20.5039C21.4361 16.8467 25.9294 16.2577 26.0007 12.9989C26.0007 11.4542 24.744 10.1974 23.1993 10.1974ZM23.1993 17.9485C21.9186 17.9485 20.8366 18.8126 20.5039 19.9882H19.5006L17.2815 17.0293C17.1894 16.9069 17.0626 16.8151 16.9175 16.766V19.0831L18.5104 21.207C18.6543 21.3988 18.88 21.5117 19.1198 21.5117H20.5039C21.4361 24.5977 25.9294 24.0087 26.0007 20.7499C26.0007 19.2052 24.744 17.9485 23.1993 17.9485ZM7.64305 12.9989C7.59084 16.925 11.9262 19.5904 15.3941 17.791V8.20681C11.9256 6.40704 7.59064 9.07366 7.64305 12.9989ZM17.2815 8.96854L19.5006 6.00957H20.5039C21.4356 9.09519 25.9294 8.50698 26.0007 5.24779C25.9291 1.98809 21.4351 1.40105 20.5039 4.48611H19.1198C19.0015 4.48612 18.8849 4.51365 18.7791 4.56653C18.6734 4.61942 18.5814 4.6962 18.5104 4.7908L16.9175 6.91466V9.23184C17.0626 9.18269 17.1894 9.09092 17.2815 8.96854Z" fill="#2670A7"></path><path d="M14.632 0H11.3684C11.1827 2.98358e-06 11.0035 0.0678201 10.8643 0.190705C10.7251 0.313591 10.6355 0.483083 10.6125 0.667326L10.3481 2.78438C9.40195 3.02896 8.4949 3.40526 7.65351 3.90224L5.96775 2.59105C5.82121 2.47705 5.63807 2.4205 5.45276 2.43203C5.26745 2.44356 5.09273 2.52237 4.96145 2.65366L2.65366 4.9614C2.52239 5.09268 2.44358 5.26738 2.43204 5.45267C2.4205 5.63797 2.47703 5.8211 2.591 5.96765L3.90224 7.65351C3.40537 8.49494 3.02908 9.40196 2.78438 10.348L0.667276 10.6125C0.483041 10.6355 0.313561 10.725 0.190686 10.8642C0.0678114 11.0034 1.43644e-06 11.1827 0 11.3684L0 14.632C2.98358e-06 14.8177 0.0678201 14.997 0.190705 15.1362C0.313591 15.2754 0.483083 15.3649 0.667326 15.3879L2.78443 15.6524C3.02914 16.5984 3.40543 17.5054 3.90229 18.3469L2.59105 20.0327C2.47706 20.1793 2.42052 20.3624 2.43206 20.5477C2.4436 20.733 2.52242 20.9077 2.65372 21.039L4.96145 23.3467C5.09272 23.478 5.26744 23.5569 5.45276 23.5684C5.63807 23.5799 5.82121 23.5234 5.96775 23.4093L7.65351 22.0981C8.4949 22.5951 9.40195 22.9714 10.3481 23.216L10.6125 25.3331C10.6355 25.5173 10.7251 25.6868 10.8643 25.8097C11.0034 25.9326 11.1827 26.0004 11.3684 26.0004H14.632C15.0527 26.0004 15.3937 25.6593 15.3937 25.2387V19.4531C11.0078 21.1506 6.04793 17.7228 6.11928 13.0001C6.04768 8.27843 11.0085 4.84892 15.3937 6.54722V0.76173C15.3937 0.341052 15.0527 0 14.632 0Z" fill="#2670A7"></path></svg> 
-                    </div>
-                    <div class="impact-content">
-                        <div class="impact-label">Impact</div>
-                        <div class="impact-value">Digital Lending Transformation</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="impact_text">
-                  <p class="quote">We were looking to move away from fragmented, manual processes—and SysArc made that transition seamless. Today, over 95% of our retail and MSME loan applications are processed digitally. 
-
-The improvement in turnaround time and customer experience has been immediate and measurable.</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-lg-4 col-md-6">
-              <div class="testi-card">
-                <div class="impact_section">
-                  <div class="testi-logo">
-                    <div class="logo-box">
-                       <img src="images/feedback-icon2.png" alt="feedback-icon2">
-                    </div>
-                    <div class="tl-info">
-                      <div class="name">Program Head, Housing Finance Agency (USA)</div>
-                      <!-- <div class="role">Senior Executive, Leading Public Sector Bank</div> -->
-                      <div class="rating">
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>                        
-                      </div>
-                    </div>
-                  </div>
-                  <div class="testi-logo impact-box">
-                    <div class="impact-icon">
-                      <img src="images/weeks-hours-icon.svg" alt="weeks-hours-icon">
-                      <!-- <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M23.1993 10.1974C21.9186 10.1974 20.8366 11.0616 20.5039 12.2372H16.9175V13.7606H20.5039C21.4361 16.8467 25.9294 16.2577 26.0007 12.9989C26.0007 11.4542 24.744 10.1974 23.1993 10.1974ZM23.1993 17.9485C21.9186 17.9485 20.8366 18.8126 20.5039 19.9882H19.5006L17.2815 17.0293C17.1894 16.9069 17.0626 16.8151 16.9175 16.766V19.0831L18.5104 21.207C18.6543 21.3988 18.88 21.5117 19.1198 21.5117H20.5039C21.4361 24.5977 25.9294 24.0087 26.0007 20.7499C26.0007 19.2052 24.744 17.9485 23.1993 17.9485ZM7.64305 12.9989C7.59084 16.925 11.9262 19.5904 15.3941 17.791V8.20681C11.9256 6.40704 7.59064 9.07366 7.64305 12.9989ZM17.2815 8.96854L19.5006 6.00957H20.5039C21.4356 9.09519 25.9294 8.50698 26.0007 5.24779C25.9291 1.98809 21.4351 1.40105 20.5039 4.48611H19.1198C19.0015 4.48612 18.8849 4.51365 18.7791 4.56653C18.6734 4.61942 18.5814 4.6962 18.5104 4.7908L16.9175 6.91466V9.23184C17.0626 9.18269 17.1894 9.09092 17.2815 8.96854Z" fill="#2670A7"></path><path d="M14.632 0H11.3684C11.1827 2.98358e-06 11.0035 0.0678201 10.8643 0.190705C10.7251 0.313591 10.6355 0.483083 10.6125 0.667326L10.3481 2.78438C9.40195 3.02896 8.4949 3.40526 7.65351 3.90224L5.96775 2.59105C5.82121 2.47705 5.63807 2.4205 5.45276 2.43203C5.26745 2.44356 5.09273 2.52237 4.96145 2.65366L2.65366 4.9614C2.52239 5.09268 2.44358 5.26738 2.43204 5.45267C2.4205 5.63797 2.47703 5.8211 2.591 5.96765L3.90224 7.65351C3.40537 8.49494 3.02908 9.40196 2.78438 10.348L0.667276 10.6125C0.483041 10.6355 0.313561 10.725 0.190686 10.8642C0.0678114 11.0034 1.43644e-06 11.1827 0 11.3684L0 14.632C2.98358e-06 14.8177 0.0678201 14.997 0.190705 15.1362C0.313591 15.2754 0.483083 15.3649 0.667326 15.3879L2.78443 15.6524C3.02914 16.5984 3.40543 17.5054 3.90229 18.3469L2.59105 20.0327C2.47706 20.1793 2.42052 20.3624 2.43206 20.5477C2.4436 20.733 2.52242 20.9077 2.65372 21.039L4.96145 23.3467C5.09272 23.478 5.26744 23.5569 5.45276 23.5684C5.63807 23.5799 5.82121 23.5234 5.96775 23.4093L7.65351 22.0981C8.4949 22.5951 9.40195 22.9714 10.3481 23.216L10.6125 25.3331C10.6355 25.5173 10.7251 25.6868 10.8643 25.8097C11.0034 25.9326 11.1827 26.0004 11.3684 26.0004H14.632C15.0527 26.0004 15.3937 25.6593 15.3937 25.2387V19.4531C11.0078 21.1506 6.04793 17.7228 6.11928 13.0001C6.04768 8.27843 11.0085 4.84892 15.3937 6.54722V0.76173C15.3937 0.341052 15.0527 0 14.632 0Z" fill="#2670A7"></path></svg>  -->
-                    </div>
-                    <div class="impact-content">
-                        <div class="impact-label">Impact</div>
-                        <div class="impact-value">From Weeks to Hours at Scale</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="impact_text">
-                  <p class="quote">Managing grant processing across 800+ banks used to be slow and difficult to control. With SysArc
-                    Infomatix, what once took weeks is now completed within hours.
-                    More importantly, we now have complete visibility and control across the entire network.</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-lg-4 col-md-6">
-              <div class="testi-card">
-                <div class="impact_section">
-                  <div class="testi-logo">
-                    <div class="logo-box">
-                      <img src="images/feedback-icon3.png" alt="feedback-icon3">
-                    </div>
-                    <div class="tl-info">
-                      <div class="name">Chief Risk Officer, Financial Institution</div>
-                      <!-- <div class="role">Chief Risk Officer, Financial Institution</div> -->
-                      <div class="rating">
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>                        
-                      </div>
-                    </div>
-                  </div>
-                  <div class="testi-logo impact-box">
-                    <div class="impact-icon">
-                      <img src="images/financial-institution-icon.svg" alt="financial-institution-icon">
-                    </div>
-                    <div class="impact-content">
-                        <div class="impact-label">Impact</div>
-                        <div class="impact-value">Faster Credit Decisions with Full Control</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="impact_text">
-                  <p class="quote">Speed was important for us—but not at the cost of governance. SysArc delivered both. We’ve significantly reduced processing time while strengthening audit trails, compliance, and operational transparency across all our lending workflows.</p>
                 </div>
               </div>
             </div>
           </div>
-        </div><!-- /slide 1 -->
-
-        <div class="carousel-item">
-          <div class="row g-4 justify-content-center">
-            <div class="col-lg-4 col-md-6">
-              <div class="testi-card">
-                <div class="impact_section">
-                  <div class="testi-logo">
-                    <div class="logo-box">
-                      <img src="images/ubi-logo-icon.jpg" alt="ubi-logo-icon">
-                    </div>
-                    <div class="tl-info">
-                      <div class="name">Union Bank of India</div>
-                      <div class="role">A Government of India Bank</div>
-                      <div class="rating">
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>                        
-                      </div>
-                    </div>
-                  
-                  </div>
-                </div>
-                <div class="impact_text">
-                  <p class="quote">Over 96% of all Retail, Micro, Small, Medium & Enterprise loan applications are processed through LAPS.</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-lg-4 col-md-6">
-              <div class="testi-card">
-                <div class="impact_section">
-                  <div class="testi-logo">
-                    <div class="logo-box">
-                      <img src="images/fhl-bank-logo.png" alt="fhl-bank-logo">
-                    </div>
-                    <div class="tl-info">
-                      <div class="name">FHL Bank</div>
-                      <div class="role">Federal Home Loan Banks</div>
-                      <div class="rating">
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>                        
-                      </div>
-                    </div>
-                  
-                  </div>
-                </div>
-                <div class="impact_text">
-                  <p class="quote">LAPS reduced the first time Home Buyer Grant processing from several weeks to few hours. Thanks to LAPS, we have complete control over the grant program that spans across a network of 800 commercial banks.</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-lg-4 col-md-6">
-              <div class="testi-card">
-                <div class="impact_section">
-                  <div class="testi-logo">
-                    <div class="logo-box">
-                      <img src="images/feedback-icon1.png" alt="feedback-icon1">
-                    </div>
-                    <div class="tl-info">
-                      <div class="name">Senior Executive, Leading Public Sector Bank</div>
-                      <!-- <div class="role">Senior Executive, Leading Public Sector Bank</div> -->
-                      <div class="rating">
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>
-                        <span class="filled starIcon"></span>                        
-                      </div>
-                    </div>
-                  </div>
-                  <div class="testi-logo impact-box">
-                    <div class="impact-icon">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M23.1993 10.1974C21.9186 10.1974 20.8366 11.0616 20.5039 12.2372H16.9175V13.7606H20.5039C21.4361 16.8467 25.9294 16.2577 26.0007 12.9989C26.0007 11.4542 24.744 10.1974 23.1993 10.1974ZM23.1993 17.9485C21.9186 17.9485 20.8366 18.8126 20.5039 19.9882H19.5006L17.2815 17.0293C17.1894 16.9069 17.0626 16.8151 16.9175 16.766V19.0831L18.5104 21.207C18.6543 21.3988 18.88 21.5117 19.1198 21.5117H20.5039C21.4361 24.5977 25.9294 24.0087 26.0007 20.7499C26.0007 19.2052 24.744 17.9485 23.1993 17.9485ZM7.64305 12.9989C7.59084 16.925 11.9262 19.5904 15.3941 17.791V8.20681C11.9256 6.40704 7.59064 9.07366 7.64305 12.9989ZM17.2815 8.96854L19.5006 6.00957H20.5039C21.4356 9.09519 25.9294 8.50698 26.0007 5.24779C25.9291 1.98809 21.4351 1.40105 20.5039 4.48611H19.1198C19.0015 4.48612 18.8849 4.51365 18.7791 4.56653C18.6734 4.61942 18.5814 4.6962 18.5104 4.7908L16.9175 6.91466V9.23184C17.0626 9.18269 17.1894 9.09092 17.2815 8.96854Z" fill="#2670A7"></path><path d="M14.632 0H11.3684C11.1827 2.98358e-06 11.0035 0.0678201 10.8643 0.190705C10.7251 0.313591 10.6355 0.483083 10.6125 0.667326L10.3481 2.78438C9.40195 3.02896 8.4949 3.40526 7.65351 3.90224L5.96775 2.59105C5.82121 2.47705 5.63807 2.4205 5.45276 2.43203C5.26745 2.44356 5.09273 2.52237 4.96145 2.65366L2.65366 4.9614C2.52239 5.09268 2.44358 5.26738 2.43204 5.45267C2.4205 5.63797 2.47703 5.8211 2.591 5.96765L3.90224 7.65351C3.40537 8.49494 3.02908 9.40196 2.78438 10.348L0.667276 10.6125C0.483041 10.6355 0.313561 10.725 0.190686 10.8642C0.0678114 11.0034 1.43644e-06 11.1827 0 11.3684L0 14.632C2.98358e-06 14.8177 0.0678201 14.997 0.190705 15.1362C0.313591 15.2754 0.483083 15.3649 0.667326 15.3879L2.78443 15.6524C3.02914 16.5984 3.40543 17.5054 3.90229 18.3469L2.59105 20.0327C2.47706 20.1793 2.42052 20.3624 2.43206 20.5477C2.4436 20.733 2.52242 20.9077 2.65372 21.039L4.96145 23.3467C5.09272 23.478 5.26744 23.5569 5.45276 23.5684C5.63807 23.5799 5.82121 23.5234 5.96775 23.4093L7.65351 22.0981C8.4949 22.5951 9.40195 22.9714 10.3481 23.216L10.6125 25.3331C10.6355 25.5173 10.7251 25.6868 10.8643 25.8097C11.0034 25.9326 11.1827 26.0004 11.3684 26.0004H14.632C15.0527 26.0004 15.3937 25.6593 15.3937 25.2387V19.4531C11.0078 21.1506 6.04793 17.7228 6.11928 13.0001C6.04768 8.27843 11.0085 4.84892 15.3937 6.54722V0.76173C15.3937 0.341052 15.0527 0 14.632 0Z" fill="#2670A7"></path></svg> 
-                    </div>
-                    <div class="impact-content">
-                        <div class="impact-label">Impact</div>
-                        <div class="impact-value">Digital Lending Transformation</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="impact_text">
-                  <p class="quote">We were looking to move away from fragmented, manual processes—and SysArc made that transition seamless. Today, over 95% of our retail and MSME loan applications are processed digitally. 
-
-The improvement in turnaround time and customer experience has been immediate and measurable.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div><!-- /slide 2 -->
-
+        </div>
       </div>
-        <!-- Prev -->
-    <button class="carousel-control-prev"
-            type="button"
-            data-bs-target="#testiCarousel"
-            data-bs-slide="prev">
-        <span class="carousel-control-prev-icon"></span>
-    </button>
-
-    <!-- Next -->
-    <button class="carousel-control-next"
-            type="button"
-            data-bs-target="#testiCarousel"
-            data-bs-slide="next">
-        <span class="carousel-control-next-icon"></span>
-    </button>
     </div>
-
   </div>
 </section>
 
 <!-- ================================================================
-     BLOG / COMPANY NEWS
+     CLIENT TESTIMONIALS
 ================================================================ -->
-<section class="blog-section">
-    <div class="container">
-        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
-            <div>
-                <h2 class="section-title mb-1">
-                    Case <span>Study</span>
-                </h2>
-                <p style="font-size:0.85rem;color:var(--muted);margin:0;">
-                    Explore real-world success stories showcasing how our solutions delivered measurable results for clients.
-                </p>
-            </div>
-            <a href="case-studies.html" class="btn btn-see-all">
-                See All
-            </a>
-        </div>
-
-        <div class="row g-4">
-            <div class="col-sm-6 col-lg-4 col-md-6">
-                <div class="blog-card blog-card-height-auto">
-                    <a href="case-studies.html">
-                        <img src="images/loan-approved.jpg" alt="LENDperfect Suite – Case study">
-                    </a>
-                    <div class="blog-meta">
-                        <h3 class="blog-card-header">
-                            <a class="title" href="case-studies.html">
-                                LEND<span class="perfectTxt" style="font-style: italic; color: #5e1d46;">perfect</span> Suite – Case study
-                            </a>
-                        </h3>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section class="testimonial-section bottomWaveVector">
+  <div class="container">
+    <div class="section-title text-center" data-aos="fade-up" data-aos-duration="1000">
+      <h2>Client Testimonials</h2>
+      <p>Trusted by Leading Banks &amp; Financial Institutions</p>
     </div>
+
+    <!-- Testimonials Grid -->
+    <div class="row g-4 justify-content-center">
+      
+      <!-- Card 1 -->
+      <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1000">
+        <div class="testimonial-card">
+          <div class="testimonial-top">
+            <div class="testimonial-logo">
+              <img src="images/feedback-icon1.png" alt="Senior Executive, Leading Public Sector Bank">
+            </div>
+            <div class="testimonial-meta">
+              <div class="bank-name">Senior Executive, Leading Public Sector Bank</div>
+              <div class="rating">
+                <span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-box">
+            <div class="impact-icon">
+              <img src="images/digital-landing-icon.svg" alt="Impact Icon">
+            </div>
+            <div class="impact-content">
+              <div class="impact-label">Impact</div>
+              <div class="impact-value">Digital Lending Transformation</div>
+            </div>
+          </div>
+
+          <div class="testimonial-content">
+            <p>We were looking to move away from fragmented, manual processes—and SysArc made that transition seamless. Today, over 95% of our retail and MSME loan applications are processed digitally.<br><br>The improvement in turnaround time and customer experience has been immediate and measurable.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
+        <div class="testimonial-card">
+          <div class="testimonial-top">
+            <div class="testimonial-logo">
+              <img src="images/feedback-icon2.png" alt="Program Head, Housing Finance Agency (USA)">
+            </div>
+            <div class="testimonial-meta">
+              <div class="bank-name">Program Head, Housing Finance Agency (USA)</div>
+              <div class="rating">
+                <span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-box">
+            <div class="impact-icon">
+              <img src="images/weeks-hours-icon.svg" alt="Impact Icon">
+            </div>
+            <div class="impact-content">
+              <div class="impact-label">Impact</div>
+              <div class="impact-value">From Weeks to Hours at Scale</div>
+            </div>
+          </div>
+
+          <div class="testimonial-content">
+            <p>Managing grant processing across 800+ banks used to be slow and difficult to control. With SysArc Infomatix, what once took weeks is now completed within hours.<br><br>More importantly, we now have complete visibility and control across the entire network.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+        <div class="testimonial-card">
+          <div class="testimonial-top">
+            <div class="testimonial-logo">
+              <img src="images/feedback-icon3.png" alt="Chief Risk Officer, Financial Institution">
+            </div>
+            <div class="testimonial-meta">
+              <div class="bank-name">Chief Risk Officer, Financial Institution</div>
+              <div class="rating">
+                <span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span><span class="starIcon"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-box">
+            <div class="impact-icon">
+              <img src="images/financial-institution-icon.svg" alt="Impact Icon">
+            </div>
+            <div class="impact-content">
+              <div class="impact-label">Impact</div>
+              <div class="impact-value">Faster Credit Decisions with Full Control</div>
+            </div>
+          </div>
+
+          <div class="testimonial-content">
+            <p>Speed was important for us—but not at the cost of governance. SysArc delivered both. We’ve significantly reduced processing time while strengthening audit trails, compliance, and operational transparency across all our lending workflows.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
 </section>
 
+<!-- ================================================================
+     CASE STUDY
+================================================================ -->
+<section class="caseStudy">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up" data-aos-duration="1000">
+      <div class="row align-items-center mb-4">
+        <div class="col-sm-10 text-start">
+          <h2>Case <span>Study</span></h2>
+          <p>Explore real-world success stories showcasing how our solutions delivered measurable results for clients.</p>
+        </div>
+        <div class="col-sm-2 text-sm-end mt-3 mt-sm-0">
+          <a href="case-studies.html" class="btn-blue btn">See All</a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-4 col-md-6 col-12">
+          <ul class="case-study-posts">
+            <li class="listing-item">
+              <a class="image" href="case-studies.html">
+                <img src="images/loan-approved.jpg" alt="LENDperfect Suite – Case study">
+              </a>
+              <a class="title" href="case-studies.html">
+                LEND<i>perfect</i> Suite – Case study
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ================================================================
      FOOTER
@@ -1313,3 +1188,38 @@ The improvement in turnaround time and customer experience has been immediate an
         // Start the loop
         requestAnimationFrame(animate);
 </script> -->
+<!-- Accordion Toggle Logic -->
+<script>
+(function() {
+  function initAccordion() {
+    document.querySelectorAll(".faqSecLight .fl-accordion-button").forEach(function (button) {
+      button.addEventListener("click", function (e) {
+        e.preventDefault();
+        const currentItem = this.closest(".fl-accordion-item");
+        const isCurrentlyActive = currentItem.classList.contains("active");
+
+        // Close all other items
+        document.querySelectorAll(".faqSecLight .fl-accordion-item").forEach(function (item) {
+          item.classList.remove("active");
+          const btn = item.querySelector(".fl-accordion-button");
+          if (btn) btn.setAttribute("aria-expanded", "false");
+        });
+
+        // Toggle current item
+        if (!isCurrentlyActive) {
+          currentItem.classList.add("active");
+          this.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAccordion);
+  } else {
+    initAccordion();
+  }
+})();
+</script>
+</body>
+</html>
