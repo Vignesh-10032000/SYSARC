@@ -18,22 +18,25 @@ footer.sysarc-footer .footer_bottom > .container {
   padding: 0;
 }
 
+/* Earlier cached style.css versions set important flex rules and column widths. */
 footer.sysarc-footer .footer_top_inner {
-  display: grid;
-  grid-template-columns: minmax(0, 25%) minmax(0, 16%) minmax(0, 34%) minmax(0, 25%);
-  gap: 0;
+  display: grid !important;
+  grid-template-columns: minmax(0, 25fr) minmax(0, 16fr) minmax(0, 34fr) minmax(0, 25fr);
+  align-items: stretch !important;
+  gap: 0 !important;
   margin-inline: -15px;
   padding-top: 30px;
 }
 
 footer.sysarc-footer .footer_top_inner > div {
   min-width: 0;
+  width: auto !important;
+  max-width: none !important;
   padding-inline: 15px;
 }
 
 footer.sysarc-footer .footer_top_left {
   display: block;
-  width: auto;
   padding-bottom: 20px;
   border-right: 1px solid var(--footer-divider);
 }
@@ -132,14 +135,16 @@ footer.sysarc-footer button:focus-visible {
 }
 
 footer.sysarc-footer .footer_col_products_solutions > .row {
-  display: grid;
+  display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   margin: 0;
 }
 
 footer.sysarc-footer .footer_col_products_solutions > .row > .col-6 {
-  width: auto;
+  min-width: 0;
+  width: auto !important;
+  max-width: none !important;
   margin: 0;
   padding: 0;
 }
@@ -195,8 +200,8 @@ footer.sysarc-footer .contact_group label {
   color: #fff;
 }
 
-footer.sysarc-footer .contact_link {
-  display: block;
+footer.sysarc-footer .contact_group .contact_link {
+  display: block !important;
   margin-bottom: 10px;
   padding: 3px 0 3px 36px;
   background: var(--contact-icon) left center / 26px auto no-repeat;
@@ -224,7 +229,7 @@ footer.sysarc-footer .footer_bottom {
 }
 
 footer.sysarc-footer .footer_bottom_inner {
-  display: grid;
+  display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   font-size: 13px;
@@ -287,7 +292,7 @@ footer.sysarc-footer .footer_scroll_top_btn svg {
   }
 
   footer.sysarc-footer .footer_top_inner {
-    grid-template-columns: minmax(0, 35%) minmax(0, 65%);
+    grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
     margin-inline: -10px;
     padding-top: 16px;
   }
