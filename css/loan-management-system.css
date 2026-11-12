@@ -84,10 +84,13 @@ body {
   max-width: 700px;
 }
 
-.innerPageHero.loanManagementBanner h1 em {
-  font-style: italic;
-  color: #ffffff;
-  font-weight: 400;
+.innerPageHero.loanManagementBanner h1 em,
+.innerPageHero.loanManagementBanner h1 span,
+.innerPageHero.loanManagementBanner h1 .perfectTxt,
+.innerPageHero h1 .perfectTxt {
+  font-style: italic !important;
+  color: #ffffff !important;
+  font-weight: 400 !important;
 }
 
 .innerPageHero.loanManagementBanner p {

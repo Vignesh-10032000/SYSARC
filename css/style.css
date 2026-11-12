@@ -5577,6 +5577,11 @@ width: 100%;
   color: var(--Raspberry, #5e1d46) !important;
 }
 
+.innerPageHero h1 .perfectTxt,
+.innerPageHero h1 span.perfectTxt {
+  color: #ffffff !important;
+}
+
 /* Tablet Device Mockup & Carousel */
 .tabletSlider {
   margin: 15px auto 0 auto;
