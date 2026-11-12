@@ -1,0 +1,240 @@
+{
+  "home_ticker": [
+    {
+      "src": "/images/logos/adcb_logo.jpg",
+      "alt": "adcb_logo"
+    },
+    {
+      "src": "/images/logos/almasraf_logo.jpg",
+      "alt": "almasraf_logo"
+    },
+    {
+      "src": "/images/logos/axis-bank-logo.jpg",
+      "alt": "axis-bank-logo"
+    },
+    {
+      "src": "/images/logos/canara-bank.jpg",
+      "alt": "canara-bank"
+    },
+    {
+      "src": "/images/logos/central-bank-of-india.jpg",
+      "alt": "central-bank-of-india"
+    },
+    {
+      "src": "/images/logos/Corpository_logo.png",
+      "alt": "Corpository_logo"
+    },
+    {
+      "src": "/images/logos/Crime-check_logo.png",
+      "alt": "Crime-check_logo"
+    },
+    {
+      "src": "/images/logos/dhanlaxmi-bank.jpg",
+      "alt": "dhanlaxmi-bank"
+    },
+    {
+      "src": "/images/logos/Federal_bank_India.svg",
+      "alt": "Federal_bank_India"
+    },
+    {
+      "src": "/images/logos/fhlbank_atlanta.png",
+      "alt": "fhlbank_atlanta"
+    },
+    {
+      "src": "/images/logos/fhlbank_indianapolis.jpg",
+      "alt": "fhlbank_indianapolis"
+    },
+    {
+      "src": "/images/logos/idbi_logo.jpeg",
+      "alt": "idbi_logo"
+    },
+    {
+      "src": "/images/logos/janasmall.jpg",
+      "alt": "janasmall"
+    },
+    {
+      "src": "/images/logos/kgb-logo.jpg",
+      "alt": "kgb-logo"
+    }
+  ],
+  "home_clients": [
+    {
+      "src": "/images/logos_slider/adcb-1.jpg",
+      "alt": "ADCB"
+    },
+    {
+      "src": "/images/logos_slider/almasraf.jpg",
+      "alt": "Al Masraf"
+    },
+    {
+      "src": "/images/logos_slider/canara-bank.jpg",
+      "alt": "Canara Bank"
+    },
+    {
+      "src": "/images/logos_slider/dhanlaxmi-bank.jpg",
+      "alt": "Dhanlaxmi Bank"
+    },
+    {
+      "src": "/images/logos_slider/fhl-bank.jpg",
+      "alt": "FHL Bank"
+    }
+  ],
+  "customer_groups": [
+    [
+      {
+        "src": "/images/logos/Punjab_National_Bank.svg",
+        "alt": "Punjab_National_Bank"
+      },
+      {
+        "src": "/images/logos/canara-bank.jpg",
+        "alt": "Canara_Bank"
+      },
+      {
+        "src": "/images/logos/Public-sector-union-bank.png",
+        "alt": "Union_Bank"
+      },
+      {
+        "src": "/images/logos/uco-bank.jpg",
+        "alt": "UCO_Bank"
+      },
+      {
+        "src": "/images/logos/iob-bank.jpg",
+        "alt": "IOB_Bank"
+      },
+      {
+        "src": "/images/logos/central-bank-of-india.jpg",
+        "alt": "Central_Bank_of_India"
+      },
+      {
+        "src": "/images/logos/paschim-banga-gramin-bank.svg",
+        "alt": "paschim-banga-gramin-bank"
+      },
+      {
+        "src": "/images/logos/PSB_logo.png",
+        "alt": "PSB_logo"
+      },
+      {
+        "src": "/images/logos/kgb-logo.jpg",
+        "alt": "KGB_Bank"
+      }
+    ],
+    [
+      {
+        "src": "/images/logos/Kotak.jpg",
+        "alt": "Kotak_Bank"
+      },
+      {
+        "src": "/images/logos/axis-bank-logo.jpg",
+        "alt": "Axis_Bank"
+      },
+      {
+        "src": "/images/logos/taab-logo.jpg",
+        "alt": "Taab_Bank"
+      },
+      {
+        "src": "/images/logos/kvb-logo.jpg",
+        "alt": "KVB_Bank"
+      },
+      {
+        "src": "/images/logos/yesbank.png",
+        "alt": "Yes_Bank"
+      },
+      {
+        "src": "/images/logos/Federal_bank_India.svg",
+        "alt": "Federal_Bank_India"
+      },
+      {
+        "src": "/images/logos/karnatka-bank.jpg",
+        "alt": "Karnatka_Bank"
+      },
+      {
+        "src": "/images/logos/jk-bank.jpg",
+        "alt": "JK_Bank"
+      },
+      {
+        "src": "/images/logos/ujjivan.jpg",
+        "alt": "Ujjivan_Bank"
+      },
+      {
+        "src": "/images/logos/janasmall.jpg",
+        "alt": "Jana_Small_Finance_Bank"
+      },
+      {
+        "src": "/images/logos/northern-bank.jpg",
+        "alt": "Northern_Bank"
+      },
+      {
+        "src": "/images/logos/dhanlaxmi-bank.jpg",
+        "alt": "Dhanlaxmi_Bank"
+      },
+      {
+        "src": "/images/logos/idbi_logo.jpeg",
+        "alt": "IDBI_Bank"
+      },
+      {
+        "src": "/images/logos/tafe-bank.jpg",
+        "alt": "TAFE_Bank"
+      },
+      {
+        "src": "/images/logos/rbl-bank.jpg",
+        "alt": "RBL_Bank"
+      }
+    ],
+    [
+      {
+        "src": "/images/logos/fhlbank_atlanta.png",
+        "alt": "fhlbank_atlanta"
+      },
+      {
+        "src": "/images/logos/fhlbank_indianapolis.jpg",
+        "alt": "fhlbank_indianapolis"
+      },
+      {
+        "src": "/images/logos/adcb_logo.jpg",
+        "alt": "ADCB_Logo"
+      },
+      {
+        "src": "/images/logos/almasraf_logo.jpg",
+        "alt": "Almasraf_Logo"
+      },
+      {
+        "src": "/images/logos/siddhartha_bank_logo.jpg",
+        "alt": "Siddhartha_Bank_Logo"
+      }
+    ],
+    [
+      {
+        "src": "/images/logos/ibm_logo.jpg",
+        "alt": "IBM_Logo"
+      },
+      {
+        "src": "/images/logos/wipro_logo.jpg",
+        "alt": "Wipro_Logo"
+      },
+      {
+        "src": "/images/logos/Signzy.png",
+        "alt": "Signzy_Logo"
+      },
+      {
+        "src": "/images/logos/Probe-42_logo.png",
+        "alt": "Probe-42_Logo"
+      },
+      {
+        "src": "/images/logos/Perfios_logo.png",
+        "alt": "Perfios_logo"
+      },
+      {
+        "src": "/images/logos/Legal-desk_logo.jpg",
+        "alt": "Legal-desk_Logo"
+      },
+      {
+        "src": "/images/logos/Crime-check_logo.png",
+        "alt": "Crime-check_Logo"
+      },
+      {
+        "src": "/images/logos/Corpository_logo.png",
+        "alt": "Corpository_Logo"
+      }
+    ]
+  ]
+}

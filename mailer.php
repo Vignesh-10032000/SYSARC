@@ -22,6 +22,9 @@ require __DIR__ . '/PHPMailer/Exception.php';
 require __DIR__ . '/PHPMailer/PHPMailer.php';
 require __DIR__ . '/PHPMailer/SMTP.php';
 require_once __DIR__ . '/db_handler.php';
+if (is_file(__DIR__ . '/smtp_config.php')) {
+    require_once __DIR__ . '/smtp_config.php';
+}
 
 
 /*
@@ -33,7 +36,7 @@ require_once __DIR__ . '/db_handler.php';
 $smtpHost = defined('SMTP_HOST') ? SMTP_HOST : (getenv('SMTP_HOST') ?: 'smtp.office365.com');
 $smtpPort = defined('SMTP_PORT') ? (int)SMTP_PORT : (int)(getenv('SMTP_PORT') ?: 587);
 $smtpUser = defined('SMTP_USER') ? SMTP_USER : (getenv('SMTP_USER') ?: 'vinothkumar.baskar@sysarcinfomatix.com');
-$smtpPass = defined('SMTP_PASS') ? SMTP_PASS : (getenv('SMTP_PASS') ?: 'kqlglcbytcvkxkjw');
+$smtpPass = defined('SMTP_PASS') ? SMTP_PASS : (getenv('SMTP_PASS') ?: '');
 
 // Where you want to receive contact form emails
 $recipientEmail = defined('CONTACT_RECIPIENT_EMAIL') ? CONTACT_RECIPIENT_EMAIL : (getenv('CONTACT_RECIPIENT_EMAIL') ?: 'vinothkumar.baskar@sysarcinfomatix.com');
@@ -104,6 +107,18 @@ $email     = clean($_POST['email'] ?? '');
 $phone     = clean($_POST['phone'] ?? '');
 $company   = clean($_POST['company'] ?? '');
 $message   = clean($_POST['message'] ?? '');
+$formType = clean($_POST['form_type'] ?? 'contact');
+$providedMessage = $message;
+$isCareerRequest = $formType === 'career';
+$isWebinarRequest = $formType === 'webinar';
+if ($isCareerRequest) {
+    $recipientEmail = getenv('CAREERS_RECIPIENT_EMAIL') ?: 'hr@sysarcinfomatix.com';
+    $message = 'Job application: ' . clean($_POST['job_title'] ?? '')
+        . "\nDate of birth: " . clean($_POST['date_of_birth'] ?? '');
+}
+if ($isWebinarRequest) {
+    $message = 'Webinar registration: ' . clean($_POST['webinar_title'] ?? '');
+}
 
 // Collect checkbox selections (from Get Quote modal)
 $lendperfect = isset($_POST['lendperfect']) ? (is_array($_POST['lendperfect']) ? array_map('clean', $_POST['lendperfect']) : [clean($_POST['lendperfect'])]) : [];
@@ -121,7 +136,7 @@ if (!empty($services)) {
     $selectedInterests[] = "Services: " . implode(', ', array_filter($services));
 }
 
-$isQuoteRequest = !empty($selectedInterests) || (!empty($_POST['form_type']) && $_POST['form_type'] === 'quote');
+$isQuoteRequest = !empty($selectedInterests) || in_array($formType, ['quote', 'demo'], true);
 
 if ($message === '') {
     if (!empty($selectedInterests)) {
@@ -141,25 +156,38 @@ if ($message === '') {
 */
 
 $errors = [];
+if (in_array($formType, ['contact', 'demo'], true) && $providedMessage === '') {
+    $errors[] = 'A message is required.';
+}
 
-if ($firstName === '' || !preg_match("/^[a-zA-Z\s'\-]{2,50}$/", $firstName)) {
+if ($firstName === '' || strlen($firstName) > 200) {
     $errors[] = 'A valid first name is required.';
 }
 
-if ($lastName !== '' && !preg_match("/^[a-zA-Z\s'\-]{1,50}$/", $lastName)) {
-    $errors[] = 'Last name contains invalid characters.';
+if (strlen($lastName) > 200 || (in_array($formType, ['quote', 'demo'], true) && $lastName === '')) {
+    $errors[] = 'A valid last name is required.';
 }
 
 if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $errors[] = 'A valid email address is required.';
 }
 
-if ($phone === '' || !preg_match('/^[+]?[\d\s\-().]{7,20}$/', $phone)) {
+if (!$isWebinarRequest && ($phone === '' || !preg_match('/^[+]?[\d\s\-().]{7,20}$/', $phone))) {
     $errors[] = 'A valid phone number is required.';
 }
 
-if ($company === '' || strlen($company) < 2) {
+if (!$isCareerRequest && !$isWebinarRequest && ($company === '' || strlen($company) < 2)) {
     $errors[] = 'Company name is required.';
+}
+if ($isCareerRequest) {
+    $resume = $_FILES['resume'] ?? [];
+    $allowedExtensions = ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png', 'gif', 'mp3', 'mp4', 'wav'];
+    if (($resume['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK
+        || !is_uploaded_file($resume['tmp_name'] ?? '')
+        || ($resume['size'] ?? 0) > 2097152
+        || !in_array(strtolower(pathinfo($resume['name'] ?? '', PATHINFO_EXTENSION)), $allowedExtensions, true)) {
+        $errors[] = 'Please attach a supported resume file smaller than 2 MB.';
+    }
 }
 
 
@@ -177,7 +205,8 @@ if (!empty($errors)) {
             'message' => implode(' ', $errors)
         ]);
     } else {
-        header('Location: form-submission-success-page.html');
+        http_response_code(422);
+        echo json_encode(['success' => false, 'message' => implode(' ', $errors)]);
     }
     exit;
 }
@@ -237,6 +266,8 @@ try {
 
 $fullName = trim($firstName . ' ' . $lastName);
 $subjectPrefix = $isQuoteRequest ? "New Quote Request" : "New contact form message";
+if ($isCareerRequest) $subjectPrefix = 'New job application';
+if ($isWebinarRequest) $subjectPrefix = 'New webinar registration';
 $subject = "{$subjectPrefix} from {$fullName} ({$company}) - {$siteName}";
 
 $body  = $isQuoteRequest ? "You received a new GET QUOTE request from your website.\n\n" : "You received a new message from your website contact form.\n\n";
@@ -279,6 +310,9 @@ try {
     $mail->isHTML(false);
     $mail->Subject = $subject;
     $mail->Body    = $body;
+    if ($isCareerRequest) {
+        $mail->addAttachment($_FILES['resume']['tmp_name'], basename($_FILES['resume']['name']));
+    }
 
     $mail->send();
 
@@ -379,7 +413,8 @@ try {
                 'message' => 'Sorry, the message could not be sent. Please try again later.'
             ]);
         } else {
-            header('Location: form-submission-success-page.html');
+            http_response_code(503);
+            echo json_encode(['success' => false, 'message' => 'Sorry, the message could not be sent. Please try again later.']);
         }
     }
     exit;

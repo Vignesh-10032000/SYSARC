@@ -1,0 +1,2 @@
+
+(function($){$(function(){$('.fl-node-5cebb3b5273d7 .fl-gallery').imagesLoaded(function(){$('.fl-node-5cebb3b5273d7 .fl-gallery-item').wookmark({align:'center',autoResize:true,container:$('.fl-node-5cebb3b5273d7 .fl-gallery'),offset:20,itemWidth:150,verticalOffset:0});});});})(jQuery);

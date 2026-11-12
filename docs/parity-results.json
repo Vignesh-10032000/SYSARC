@@ -1,0 +1,524 @@
+{
+  "reference": "https://sysarcinfomatix.com/",
+  "local": "http://localhost:8000/",
+  "viewports": {
+    "desktop": "1440x1000",
+    "mobile": "390x844"
+  },
+  "pages": [
+    {
+      "page": "index",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": true
+    },
+    {
+      "page": "lendperfect-los-retail",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "lendperfect-los-agri",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "lendperfect-los-corporate-msme",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "lendperfect-loan-origination-software",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "lendperfect-suite",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "fundperfect",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "loan-management-system",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "online-solution",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "isoperfect",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "mobile-and-tab-solutions",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "npa-and-credit-monitoring",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "papl",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "dlp-online-stp-and-semi-stp",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "early-warning-system-ews",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "npa-management-solution",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "safe",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "company",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "management-team",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "life-at-sysarc",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "customers-partners",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": true
+    },
+    {
+      "page": "careers",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "contact-us",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "case-studies",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "webinars",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "key-ingredients-to-reduce-npa",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "mca-pos-based-lending",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "privacy-policy",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "responsible-disclosure",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "terms-and-conditions",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "form-submission-success-page",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "qa-testing",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    },
+    {
+      "page": "services-channel-sales",
+      "desktop": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0,
+        "uncaughtErrors": []
+      },
+      "mobile": {
+        "status": 200,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "clientLogosPreserved": false
+    }
+  ],
+  "automatedRegressionTests": 10,
+  "productionEmailTested": false,
+  "footerFollowUp": {
+    "pagesChecked": 33,
+    "contentHeadingGeometryUnchanged": true,
+    "mobileMenuFixedOverlay": true,
+    "desktopProductsSolutionsAligned": true,
+    "testedWidths": [
+      320,
+      390,
+      768,
+      1024,
+      1440,
+      2560,
+      5120
+    ]
+  },
+  "reviewBranch": "codex/full-home-fix",
+  "mainMerged": false
+}

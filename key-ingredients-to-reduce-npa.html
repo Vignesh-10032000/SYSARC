@@ -1,445 +1,1385 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Key ingredients to reduce NPA | Webinars | SysArc Infomatix</title>
-  <meta name="description" content="Discover effective strategies and tools that help financial institutions minimize Non-Performing Assets and improve loan portfolio health.">
-  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-  
-  <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
-  <link rel="stylesheet" type="text/css" href="css/style.css?v=20261111_v7">
-  <link rel="stylesheet" type="text/css" href="css/header_menu.css">
+<html lang="en-US" prefix="og: https://ogp.me/ns#"><head>
 
-  <script src="js/bootstrap.bundle.min.js"></script>
-  <script src="js/aos.js"></script>
-  <script src="js/custom.js" defer></script>
-  <script src="js/aplicationMenu.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<link href="https://gmpg.org/xfn/11" rel="profile"/>
 
-  <style>
-    .webinarDetailBanner {
-      position: relative;
-      background-color: #172b4d;
-      background-image: url('images/Webinar-Banner-scaled.jpg');
-      background-size: cover;
-      background-position: center bottom;
-      background-repeat: no-repeat;
-      padding: 110px 0 95px 0;
-      color: #ffffff;
-      overflow: hidden;
-    }
-    .webinarDetailBanner::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(90deg, rgba(91, 38, 76, 0.88) 0%, rgba(15, 61, 104, 0.88) 100%);
-      z-index: 1;
-    }
-    .webinarDetailBanner .container {
-      position: relative;
-      z-index: 3;
-    }
-    .webinar-hero-title {
-      font-size: 2.35rem;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #ffffff;
-      margin-bottom: 1.25rem;
-      letter-spacing: -0.5px;
-    }
-    .webinar-hero-para {
-      font-size: 1.05rem;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.92);
-      max-width: 600px;
-      margin-bottom: 1.5rem;
-    }
-    .webinar-reg-card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 2.2rem 2.2rem 2.4rem;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
-      color: #2c3e50;
-      position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .webinar-reg-card h3 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 0.5rem;
-    }
-    .webinar-reg-card p.sub {
-      font-size: 0.875rem;
-      color: #64748b;
-      margin-bottom: 1.4rem;
-    }
-    .webinar-field-label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: #475569;
-      margin-bottom: 0.35rem;
-    }
-    .webinar-field-input {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      color: #1e293b;
-      background: #ffffff;
-      margin-bottom: 1.1rem;
-    }
-    .btn-watch-now {
-      background: #0f3d68;
-      color: #ffffff !important;
-      font-weight: 600;
-      font-size: 1rem;
-      padding: 0.85rem 1.5rem;
-      border-radius: 8px;
-      border: none;
-      width: 100%;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.25s ease;
-      box-shadow: 0 4px 12px rgba(15, 61, 104, 0.25);
-    }
-    .btn-watch-now:hover {
-      background: #5b264c;
-      transform: translateY(-1px);
-    }
-    .webinarDetailPage {
-      padding: 60px 0 40px 0;
-      background: #ffffff;
-    }
-    .webinarTopSec {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 2.2rem 2.5rem;
-      border: 1px solid rgba(151, 157, 170, 0.2);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
-      margin-bottom: 3.5rem;
-    }
-    .webinarTopSec p {
-      font-size: 1.05rem;
-      line-height: 1.7;
-      color: #334155;
-      margin-bottom: 1.25rem;
-    }
-    .webinarTopSec h4 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #0f3d68;
-      margin-top: 1.5rem;
-      margin-bottom: 1rem;
-    }
-    .webinarTopSec ul {
-      list-style: none;
-      padding-left: 0;
-    }
-    .webinarTopSec ul li {
-      position: relative;
-      padding-left: 28px;
-      margin-bottom: 0.75rem;
-      font-size: 1rem;
-      color: #475569;
-    }
-    .webinarTopSec ul li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: #0f3d68;
-      font-weight: 700;
-    }
-    .teamSecondarySec {
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: flex-start !important;
-      padding: 1.5rem !important;
-      border-radius: 1rem !important;
-      box-shadow: 10px 10px 25px rgba(0, 0, 0, 0.06) !important;
-      background-color: #ffffff !important;
-      margin-bottom: 2.25rem !important;
-      border: 1px solid rgba(151, 157, 170, 0.19) !important;
-      justify-content: space-between !important;
-      transition: transform 0.25s ease;
-    }
-    .teamSecondarySec:hover {
-      transform: translateY(-2px);
-    }
-    .teamSecondarySec .teamPicSec {
-      width: 280px !important;
-      min-width: 280px !important;
-      padding: 0 35px 0 0 !important;
-      flex-shrink: 0 !important;
-    }
-    .teamSecondarySec .teamPicSec img {
-      border-radius: 12px !important;
-      width: 100% !important;
-      max-width: 245px !important;
-      height: auto !important;
-      display: block !important;
-    }
-    .teamSecondarySec .teamDataSec {
-      flex: 1 1 auto !important;
-      background: #fafafb !important;
-      border-radius: 10px !important;
-      padding: 1.25rem 2rem 1.8rem 2rem !important;
-    }
-    .teamSecondarySec .teamDataSec h4 {
-      color: #0f3d68;
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-    }
-    .teamSecondarySec .teamDataSec p {
-      color: #475569;
-      font-size: 0.95rem;
-      line-height: 1.65;
-      margin-bottom: 0.75rem;
-    }
-    @media (max-width: 991px) {
-      .teamSecondarySec {
-        flex-direction: column !important;
-      }
-      .teamSecondarySec .teamPicSec {
-        width: 100% !important;
-        margin-bottom: 1.5rem !important;
-        padding: 0 !important;
-      }
-    }
-  </style>
-  <link rel="stylesheet" href="css/footer.css?v=20261112-grid">
-</head>
-<body>
+<!-- Search Engine Optimization by Rank Math - https://rankmath.com/ -->
+<title>Key ingredients to reduce NPA - SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services</title>
+<meta content="Discover effective strategies and tools that help financial institutions minimize Non-Performing Assets and improve loan portfolio health." name="description"/>
+<meta content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large" name="robots"/>
+<link href="/key-ingredients-to-reduce-npa.html" rel="canonical"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<meta content="Key ingredients to reduce NPA - SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services" property="og:title"/>
+<meta content="Discover effective strategies and tools that help financial institutions minimize Non-Performing Assets and improve loan portfolio health." property="og:description"/>
+<meta content="https://sysarcinfomatix.com/key-ingredients-to-reduce-npa/" property="og:url"/>
+<meta content="SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services" property="og:site_name"/>
+<meta content="2025-08-19T15:34:29+00:00" property="og:updated_time"/>
+<meta content="https://sysarcinfomatix.com/wp-content/uploads/2020/06/Kailash.jpeg" property="og:image"/>
+<meta content="https://sysarcinfomatix.com/wp-content/uploads/2020/06/Kailash.jpeg" property="og:image:secure_url"/>
+<meta content="828" property="og:image:width"/>
+<meta content="839" property="og:image:height"/>
+<meta content="Key ingredients to reduce NPA" property="og:image:alt"/>
+<meta content="image/jpeg" property="og:image:type"/>
+<meta content="2020-06-12T12:57:39+00:00" property="article:published_time"/>
+<meta content="2025-08-19T15:34:29+00:00" property="article:modified_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Key ingredients to reduce NPA - SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services" name="twitter:title"/>
+<meta content="Discover effective strategies and tools that help financial institutions minimize Non-Performing Assets and improve loan portfolio health." name="twitter:description"/>
+<meta content="https://sysarcinfomatix.com/wp-content/uploads/2020/06/Kailash.jpeg" name="twitter:image"/>
+<meta content="Time to read" name="twitter:label1"/>
+<meta content="1 minute" name="twitter:data1"/>
+<script class="rank-math-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Person","Organization"],"@id":"https://sysarcinfomatix.com/#person","name":"SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services"},{"@type":"WebSite","@id":"https://sysarcinfomatix.com/#website","url":"https://sysarcinfomatix.com","name":"SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services","publisher":{"@id":"https://sysarcinfomatix.com/#person"},"inLanguage":"en-US"},{"@type":"ImageObject","@id":"/assets/reference/wp-content/uploads/2020/06/Kailash.jpeg","url":"/assets/reference/wp-content/uploads/2020/06/Kailash.jpeg","width":"200","height":"200","inLanguage":"en-US"},{"@type":"WebPage","@id":"https://sysarcinfomatix.com/key-ingredients-to-reduce-npa/#webpage","url":"https://sysarcinfomatix.com/key-ingredients-to-reduce-npa/","name":"Key ingredients to reduce NPA - SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services","datePublished":"2020-06-12T12:57:39+00:00","dateModified":"2025-08-19T15:34:29+00:00","isPartOf":{"@id":"https://sysarcinfomatix.com/#website"},"primaryImageOfPage":{"@id":"/assets/reference/wp-content/uploads/2020/06/Kailash.jpeg"},"inLanguage":"en-US"},{"@type":"Person","@id":"https://sysarcinfomatix.com/author/sysarcinfomatix/","name":"sysarcinfomatix","url":"https://sysarcinfomatix.com/author/sysarcinfomatix/","image":{"@type":"ImageObject","@id":"https://secure.gravatar.com/avatar/4b4ab9141e8c1c05783b859736afb3532ecebbcecbb8cd8bc47cab6d7300615c?s=96&amp;d=mm&amp;r=g","url":"https://secure.gravatar.com/avatar/4b4ab9141e8c1c05783b859736afb3532ecebbcecbb8cd8bc47cab6d7300615c?s=96&amp;d=mm&amp;r=g","caption":"sysarcinfomatix","inLanguage":"en-US"}},{"@type":"Article","headline":"Key ingredients to reduce NPA - SysArc Infomatix: Digital lending platform offering automation,","datePublished":"2020-06-12T12:57:39+00:00","dateModified":"2025-08-19T15:34:29+00:00","author":{"@id":"https://sysarcinfomatix.com/author/sysarcinfomatix/","name":"sysarcinfomatix"},"publisher":{"@id":"https://sysarcinfomatix.com/#person"},"description":"Discover effective strategies and tools that help financial institutions minimize Non-Performing Assets and improve loan portfolio health.","name":"Key ingredients to reduce NPA - SysArc Infomatix: Digital lending platform offering automation,","@id":"https://sysarcinfomatix.com/key-ingredients-to-reduce-npa/#richSnippet","isPartOf":{"@id":"https://sysarcinfomatix.com/key-ingredients-to-reduce-npa/#webpage"},"image":{"@id":"/assets/reference/wp-content/uploads/2020/06/Kailash.jpeg"},"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://sysarcinfomatix.com/key-ingredients-to-reduce-npa/#webpage"}}]}</script>
+<!-- /Rank Math WordPress SEO plugin -->
 
-<div class="main">
+<link href="//cdn.jsdelivr.net" rel="dns-prefetch"/>
+<link href="//cdnjs.cloudflare.com" rel="dns-prefetch"/>
+<link href="//unpkg.com" rel="dns-prefetch"/>
+<link href="//fonts.googleapis.com" rel="dns-prefetch"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://sysarcinfomatix.com/feed/" rel="alternate" title="SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services » Feed" type="application/rss+xml"/>
+<link href="https://sysarcinfomatix.com/comments/feed/" rel="alternate" title="SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services » Comments Feed" type="application/rss+xml"/>
+<link href="https://sysarcinfomatix.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsysarcinfomatix.com%2Fkey-ingredients-to-reduce-npa%2F" rel="alternate" title="oEmbed (JSON)" type="application/json+oembed"/>
+<link href="https://sysarcinfomatix.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsysarcinfomatix.com%2Fkey-ingredients-to-reduce-npa%2F&amp;format=xml" rel="alternate" title="oEmbed (XML)" type="text/xml+oembed"/>
+		<!-- This site uses the Google Analytics by ExactMetrics plugin v10.3.0 - Using Analytics tracking - https://www.exactmetrics.com/ -->
+		<!-- Note: ExactMetrics is not currently configured on this site. The site owner needs to authenticate with Google Analytics in the ExactMetrics settings panel. -->
+					<!-- No tracking code set -->
+				<!-- / Google Analytics by ExactMetrics -->
+		<style id="wp-img-auto-sizes-contain-inline-css"></style>
+<style id="wp-emoji-styles-inline-css"></style>
+<style id="wp-block-library-inline-css"></style>
+<style id="wp-block-paragraph-inline-css"></style>
+<style id="wp-block-columns-inline-css"></style>
 
+<style id="classic-theme-styles-inline-css"></style>
+
+<style id="global-styles-inline-css"></style>
+
+<link href="/assets/reference/wp-content/uploads/bb-plugin/cache/3605-layout.css" id="fl-builder-layout-3605-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/plugins/categories-images/assets/css/zci-styles.css" id="categories-images-styles-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/plugins/contact-form-7/includes/css/styles.css" id="contact-form-7-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/plugins/cookie-law-info/legacy/public/css/cookie-law-info-public.css" id="cookie-law-info-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/plugins/cookie-law-info/legacy/public/css/cookie-law-info-gdpr.css" id="cookie-law-info-gdpr-css" media="all" rel="stylesheet"/>
+<style id="responsive-menu-inline-css"></style>
+<link href="/assets/reference/wp-includes/css/dashicons.min.css" id="dashicons-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/uploads/maxmegamenu/style.css" id="megamenu-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/external/cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" id="bootstrap-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/themes/bb-theme-child/css/header.css" id="header-styles-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/external/cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" id="owlcarousel-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/themes/bb-theme-child/css/aos.css" id="aos-styles-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/themes/bb-theme-child/css/blogs.css" id="blogs-styles-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/themes/bb-theme-child/css/custom.css" id="custom-styles-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/themes/bb-theme-child/css/custom-responsive.css" id="custom-responsive-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/plugins/chaty/dist/css/style.css" id="chaty-front-css-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/uploads/pum/pum-site-styles.css" id="popup-maker-site-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/plugins/ninja-forms/assets/css/display-opinions-light.css" id="nf-display-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/plugins/ninja-forms/assets/css/font-awesome.min.css" id="nf-font-awesome-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/plugins/bb-plugin/css/jquery.magnificpopup.min.css" id="jquery-magnificpopup-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/themes/bb-theme/css/base.min.css" id="base-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/uploads/bb-theme/skin-6a1eb3d8e13c7.css" id="fl-automator-skin-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/wp-content/themes/bb-theme-child/style.css" id="fl-child-theme-css" media="all" rel="stylesheet"/>
+<link href="/assets/reference/external/fonts.googleapis.com/css-1e5b9524f9.css" id="fl-builder-google-fonts-5f948d200cd7ab8d760cf074226e2953-css" media="all" rel="stylesheet"/>
+<script id="jquery-core-js" src="/assets/reference/wp-includes/js/jquery/jquery.min.js"></script>
+<script id="jquery-migrate-js" src="/assets/reference/wp-includes/js/jquery/jquery-migrate.min.js"></script>
+<script id="cookie-law-info-js-extra">
+var Cli_Data = {"nn_cookie_ids":[],"cookielist":[],"non_necessary_cookies":[],"ccpaEnabled":"","ccpaRegionBased":"","ccpaBarEnabled":"","strictlyEnabled":["necessary","obligatoire"],"ccpaType":"gdpr","js_blocking":"","custom_integration":"","triggerDomRefresh":"","secure_cookies":"","is_scan":""};
+var cli_cookiebar_settings = {"animate_speed_hide":"500","animate_speed_show":"500","background":"#FFF","border":"#b1a6a6c2","border_on":"","button_1_button_colour":"#000","button_1_button_hover":"#000000","button_1_link_colour":"#fff","button_1_as_button":"1","button_1_new_win":"","button_2_button_colour":"#333","button_2_button_hover":"#292929","button_2_link_colour":"#444","button_2_as_button":"","button_2_hidebar":"","button_3_button_colour":"#000","button_3_button_hover":"#000000","button_3_link_colour":"#fff","button_3_as_button":"1","button_3_new_win":"","button_4_button_colour":"#000","button_4_button_hover":"#000000","button_4_link_colour":"#0a0006","button_4_as_button":"","button_7_button_colour":"#61a229","button_7_button_hover":"#4e8221","button_7_link_colour":"#fff","button_7_as_button":"1","button_7_new_win":"","font_family":"inherit","header_fix":"","notify_animate_hide":"","notify_animate_show":"","notify_div_id":"#cookie-law-info-bar","notify_position_horizontal":"right","notify_position_vertical":"bottom","scroll_close":"1","scroll_close_reload":"","accept_close_reload":"","reject_close_reload":"","showagain_tab":"","showagain_background":"#fff","showagain_border":"#000","showagain_div_id":"#cookie-law-info-again","showagain_x_position":"100px","text":"#000","show_once_yn":"","show_once":"10000","logging_on":"","as_popup":"","popup_overlay":"1","bar_heading_text":"","cookie_bar_as":"banner","popup_showagain_position":"bottom-right","widget_position":"left"};
+var log_object = {"ajax_url":"https://sysarcinfomatix.com/wp-admin/admin-ajax.php"};
+//# sourceURL=cookie-law-info-js-extra
+</script>
+<script id="cookie-law-info-js" src="/assets/reference/wp-content/plugins/cookie-law-info/legacy/public/js/cookie-law-info-public.js"></script>
+<script id="rmp_menu_scripts-js-extra">
+var rmp_menu = {"ajaxURL":"https://sysarcinfomatix.com/wp-admin/admin-ajax.php","wp_nonce":"d722164a35","menu":[{"menu_theme":"Default","theme_type":"default","theme_location_menu":"0","submenu_submenu_arrow_width":"40","submenu_submenu_arrow_width_unit":"px","submenu_submenu_arrow_height":"39","submenu_submenu_arrow_height_unit":"px","submenu_arrow_position":"right","submenu_sub_arrow_background_colour":"","submenu_sub_arrow_background_hover_colour":"","submenu_sub_arrow_background_colour_active":"","submenu_sub_arrow_background_hover_colour_active":"","submenu_sub_arrow_border_width":"","submenu_sub_arrow_border_width_unit":"px","submenu_sub_arrow_border_colour":"#1d4354","submenu_sub_arrow_border_hover_colour":"#3f3f3f","submenu_sub_arrow_border_colour_active":"#1d4354","submenu_sub_arrow_border_hover_colour_active":"#3f3f3f","submenu_sub_arrow_shape_colour":"#fff","submenu_sub_arrow_shape_hover_colour":"#fff","submenu_sub_arrow_shape_colour_active":"#fff","submenu_sub_arrow_shape_hover_colour_active":"#fff","use_header_bar":"off","header_bar_items_order":{"logo":"off","title":"on","additional content":"off","menu":"on","search":"off"},"header_bar_title":"Responsive Menu","header_bar_html_content":"","header_bar_logo":"","header_bar_logo_link":"","header_bar_logo_width":"","header_bar_logo_width_unit":"%","header_bar_logo_height":"","header_bar_logo_height_unit":"px","header_bar_height":"80","header_bar_height_unit":"px","header_bar_padding":{"top":"0px","right":"5%","bottom":"0px","left":"5%"},"header_bar_font":"","header_bar_font_size":"14","header_bar_font_size_unit":"px","header_bar_text_color":"#ffffff","header_bar_background_color":"#1d4354","header_bar_breakpoint":"8000","header_bar_position_type":"fixed","header_bar_adjust_page":"on","header_bar_scroll_enable":"off","header_bar_scroll_background_color":"#36bdf6","mobile_breakpoint":"600","tablet_breakpoint":"991","transition_speed":"0.5","sub_menu_speed":"0.2","show_menu_on_page_load":"off","menu_disable_scrolling":"off","menu_overlay":"off","menu_overlay_colour":"rgba(0,0,0,0.7)","desktop_menu_width":"","desktop_menu_width_unit":"%","desktop_menu_positioning":"absolute","desktop_menu_side":"left","desktop_menu_to_hide":"","use_current_theme_location":"off","mega_menu":{"225":"off","227":"off","229":"off","228":"off","226":"off"},"desktop_submenu_open_animation":"none","desktop_submenu_open_animation_speed":"100ms","desktop_submenu_open_on_click":"off","desktop_menu_hide_and_show":"off","menu_name":"Default Menu","menu_to_use":"3","different_menu_for_mobile":"off","menu_to_use_in_mobile":"main-menu","use_mobile_menu":"on","use_tablet_menu":"on","use_desktop_menu":"off","menu_display_on":"all-pages","menu_to_hide":".fl-page-nav-wrap","submenu_descriptions_on":"off","custom_walker":"","menu_background_colour":"#212121","menu_depth":"5","smooth_scroll_on":"off","smooth_scroll_speed":"500","menu_font_icons":{"id":["225"],"icon":[""]},"menu_links_height":"40","menu_links_height_unit":"px","menu_links_line_height":"40","menu_links_line_height_unit":"px","menu_depth_0":"5","menu_depth_0_unit":"%","menu_font_size":"14","menu_font_size_unit":"px","menu_font":"","menu_font_weight":"normal","menu_text_alignment":"left","menu_text_letter_spacing":"","menu_word_wrap":"off","menu_link_colour":"#ffffff","menu_link_hover_colour":"#ffffff","menu_current_link_colour":"#ffffff","menu_current_link_hover_colour":"#ffffff","menu_item_background_colour":"#0095d9","menu_item_background_hover_colour":"#0480ba","menu_current_item_background_colour":"#0480ba","menu_current_item_background_hover_colour":"#00c793","menu_border_width":"1","menu_border_width_unit":"px","menu_item_border_colour":"#0095d9","menu_item_border_colour_hover":"#00c793","menu_current_item_border_colour":"#0095d9","menu_current_item_border_hover_colour":"#00c793","submenu_links_height":"40","submenu_links_height_unit":"px","submenu_links_line_height":"40","submenu_links_line_height_unit":"px","menu_depth_side":"left","menu_depth_1":"10","menu_depth_1_unit":"%","menu_depth_2":"15","menu_depth_2_unit":"%","menu_depth_3":"20","menu_depth_3_unit":"%","menu_depth_4":"25","menu_depth_4_unit":"%","submenu_item_background_colour":"#0095d9","submenu_item_background_hover_colour":"#00c793","submenu_current_item_background_colour":"#0085c2","submenu_current_item_background_hover_colour":"#00c793","submenu_border_width":"1","submenu_border_width_unit":"px","submenu_item_border_colour":"#0095d9","submenu_item_border_colour_hover":"#0095d9","submenu_current_item_border_colour":"#0783bd","submenu_current_item_border_hover_colour":"#0095d9","submenu_font_size":"13","submenu_font_size_unit":"px","submenu_font":"","submenu_font_weight":"normal","submenu_text_letter_spacing":"","submenu_text_alignment":"left","submenu_link_colour":"#ffffff","submenu_link_hover_colour":"#ffffff","submenu_current_link_colour":"#ffffff","submenu_current_link_hover_colour":"#ffffff","inactive_arrow_shape":"\u25bc","active_arrow_shape":"\u25b2","inactive_arrow_font_icon":"","active_arrow_font_icon":"","inactive_arrow_image":"","active_arrow_image":"","submenu_arrow_width":"40","submenu_arrow_width_unit":"px","submenu_arrow_height":"39","submenu_arrow_height_unit":"px","arrow_position":"right","menu_sub_arrow_shape_colour":"#ffffff","menu_sub_arrow_shape_hover_colour":"#ffffff","menu_sub_arrow_shape_colour_active":"#ffffff","menu_sub_arrow_shape_hover_colour_active":"#ffffff","menu_sub_arrow_border_width":"1","menu_sub_arrow_border_width_unit":"px","menu_sub_arrow_border_colour":"#0285c2","menu_sub_arrow_border_hover_colour":"#0285c2","menu_sub_arrow_border_colour_active":"#0480ba","menu_sub_arrow_border_hover_colour_active":"#0480ba","menu_sub_arrow_background_colour":"#0095d9","menu_sub_arrow_background_hover_colour":"#00c793","menu_sub_arrow_background_colour_active":"#0285c2","menu_sub_arrow_background_hover_colour_active":"#0285c2","fade_submenus":"off","fade_submenus_side":"left","fade_submenus_delay":"100","fade_submenus_speed":"500","use_slide_effect":"off","slide_effect_back_to_text":"Back","accordion_animation":"off","auto_expand_all_submenus":"off","auto_expand_current_submenus":"off","menu_item_click_to_trigger_submenu":"off","button_width":"55","button_width_unit":"px","button_height":"55","button_height_unit":"px","button_background_colour":"#0095d9","button_background_colour_hover":"#00c793","button_background_colour_active":"#00c793","toggle_button_border_radius":"5","button_transparent_background":"off","button_left_or_right":"right","button_position_type":"fixed","button_distance_from_side":"5","button_distance_from_side_unit":"%","button_top":"15","button_top_unit":"px","button_push_with_animation":"off","button_click_animation":"boring","button_line_margin":"5","button_line_margin_unit":"px","button_line_width":"25","button_line_width_unit":"px","button_line_height":"3","button_line_height_unit":"px","button_line_colour":"#ffffff","button_line_colour_hover":"#ffffff","button_line_colour_active":"#ffffff","button_font_icon":"","button_font_icon_when_clicked":"","button_image":"","button_image_when_clicked":"","button_title":"","button_title_open":"","button_title_position":"left","menu_container_columns":"","button_font":"","button_font_size":"14","button_font_size_unit":"px","button_title_line_height":"13","button_title_line_height_unit":"px","button_text_colour":"#ffffff","button_trigger_type_click":"on","button_trigger_type_hover":"off","button_click_trigger":"#responsive-menu-button","items_order":{"title":"on","menu":"on","search":"on","additional content":"on","social-icons":""},"menu_title":"","menu_title_link":"","menu_title_link_location":"_self","menu_title_image":"","menu_title_font_icon":"","menu_title_section_padding":{"top":"10%","right":"5%","bottom":"0%","left":"5%"},"menu_title_background_colour":"#212121","menu_title_background_hover_colour":"#212121","menu_title_font_size":"13","menu_title_font_size_unit":"px","menu_title_alignment":"left","menu_title_font_weight":"400","menu_title_font_family":"","menu_title_colour":"#ffffff","menu_title_hover_colour":"#ffffff","menu_title_image_width":"","menu_title_image_width_unit":"%","menu_title_image_height":"","menu_title_image_height_unit":"px","menu_additional_content":"","menu_additional_section_padding":{"top":"0px","right":"5%","bottom":"0px","left":"5%"},"menu_additional_content_font_size":"16","menu_additional_content_font_size_unit":"px","menu_additional_content_alignment":"center","menu_additional_content_colour":"#ffffff","menu_social_icons":[],"menu_social_icons_size":"24","menu_social_icons_size_unit":"px","menu_social_icons_layout":"horizontal","menu_social_icons_alignment":"center","menu_social_icons_gap":"10","menu_social_icons_gap_unit":"px","menu_social_icons_section_padding":{"top":"0%","right":"0%","bottom":"0%","left":"0%"},"menu_search_box_text":"Search","menu_search_box_code":"","menu_search_section_padding":{"top":"0px","right":"5%","bottom":"0px","left":"5%"},"menu_search_box_height":"45","menu_search_box_height_unit":"px","menu_search_box_border_radius":"30","menu_search_box_text_colour":"#333333","menu_search_box_background_colour":"#ffffff","menu_search_box_placeholder_colour":"#c7c7cd","menu_search_box_border_colour":"#dadada","menu_section_padding":{"top":"0px","right":"0px","bottom":"0px","left":"0px"},"menu_width":"75","menu_width_unit":"%","menu_maximum_width":"200","menu_maximum_width_unit":"px","menu_minimum_width":"50","menu_minimum_width_unit":"px","menu_auto_height":"off","menu_container_padding":{"top":"0px","right":"0px","bottom":"0px","left":"0px"},"menu_container_background_colour":"#212121","menu_background_image":"","animation_type":"slide","menu_appear_from":"left","animation_speed":"0.5","page_wrapper":"","menu_close_on_body_click":"off","menu_close_on_scroll":"off","menu_close_on_link_click":"off","enable_touch_gestures":"off","hamburger_position_selector":"","menu_id":5147,"active_toggle_contents":"\u25b2","inactive_toggle_contents":"\u25bc"}]};
+//# sourceURL=rmp_menu_scripts-js-extra
+</script>
+<script id="rmp_menu_scripts-js" src="/assets/reference/wp-content/plugins/responsive-menu/v4.0.0/assets/js/rmp-menu.js"></script>
+
+
+
+
+
+
+<link href="https://sysarcinfomatix.com/wp-json/wp/v2/pages/3605" rel="alternate" title="JSON" type="application/json"/>
+
+<link href="/assets/reference/wp-content/uploads/2024/09/cropped-sysarcnewfav-32x32.jpg" rel="icon" sizes="32x32"/>
+<link href="/assets/reference/wp-content/uploads/2024/09/cropped-sysarcnewfav-192x192.jpg" rel="icon" sizes="192x192"/>
+<link href="/assets/reference/wp-content/uploads/2024/09/cropped-sysarcnewfav-180x180.jpg" rel="apple-touch-icon"/>
+<meta content="https://sysarcinfomatix.com/wp-content/uploads/2024/09/cropped-sysarcnewfav-270x270.jpg" name="msapplication-TileImage"/>
+<style id="wp-custom-css"></style>
+
+
+<!-- Google Tag Manager -->
+
+
+<!--<script>
+window.dataLayer = window.dataLayer || [];
+
+function loadGTM(){
+
+(function(w,d,s,l,i){
+w[l]=w[l]||[];
+
+w[l].push({
+'gtm.start': new Date().getTime(),
+event:'gtm.js'
+});
+
+var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),
+dl=l!='dataLayer'?'&l='+l:'';
+
+j.async=true;
+
+j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;
+
+f.parentNode.insertBefore(j,f);
+
+})(window,document,'script','dataLayer','GTM-TJTQFG3H');
+
+}
+</script>-->
+<!-- End Google Tag Manager -->
+
+
+
+<!-- LinkedIn Scripts -->
+<script type="text/javascript">
+	_linkedin_partner_id = "8955788";
+	window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+	window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+</script>
+
+
+<!-- 1. Lemlist Visitor Tracking -->
+
+
+<!-- 2. Zoho SalesIQ (Live Chat) -->
+<script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script>
+
+<script defer="" id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc=siqa9714da0fa9356bc68b522371a5f7d359e90cab10e8ee117f163ee746f6fbaad0197335e83365b3ef4fbc18fec0c9b96"></script>
+
+
+<link href="/assets/reference/wp-content/plugins/bb-plugin/fonts/fontawesome/5.14.0/css/all.min.css" id="font-awesome-5-css" media="all" rel="stylesheet"/>
+<style id="core-block-supports-inline-css"></style>
+<link href="/assets/reference/wp-content/plugins/cookie-law-info/legacy/public/css/cookie-law-info-table.css" id="cookie-law-info-table-css" media="all" rel="stylesheet"/>
+
+<link href="/css/static-site.css" rel="stylesheet"/></head>
+
+<body class="wp-singular page-template-default page page-id-3605 wp-theme-bb-theme wp-child-theme-bb-theme-child fl-builder mega-menu-header fl-framework-base fl-preset-default fl-full-width fl-search-active" itemscope="itemscope" itemtype="https://schema.org/WebPage">
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<div id="loader-wrapper">
+    <div id="loader"></div>
+    <div class="loader-section section-left"></div>
+    <div class="loader-section section-right"></div>
+</div>
+<!-- Added anchor tag for back to top button -->
+<a class="bacto_top" href="javascript:void();" id="backTwoTop"></a>
 <header>
-  <nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container-xl d-flex align-items-center justify-content-between">
-      <a class="navbar-brand header_logo" href="index.html">
-        <img src="images/sysarcnewlogo.jpg" alt="sysarcnewlogo">
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div>
-        <nav id="mainNav">
-          <div class="nav-inner">
-            <ul class="nav-list" id="desktopNav"></ul>
-            <div class="nav-cta-wrap" id="desktopCta"></div>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-              <span></span><span></span><span></span>
-            </button>
-          </div>
-          <div class="mob-menu" id="mobileNav"></div>
-        </nav>
-      </div>
-    </div>
-  </nav>
-</header>
-
-<!-- Banner -->
-<section class="webinarDetailBanner">
-  <div class="container">
-    <div class="row align-items-center g-5">
-      <div class="col-lg-7">
-        <h1 class="webinar-hero-title">Key Ingredient to Reduce NPA</h1>
-        <p class="webinar-hero-para">Discover effective strategies and tools that help financial institutions minimize Non-Performing Assets and improve loan portfolio health.</p>
-        <div class="d-flex align-items-center gap-4 text-white">
-          <span><i class="bi bi-calendar3 me-2"></i>12th June, 2020</span>
-          <span><i class="bi bi-clock me-2"></i>30 Minutes</span>
-        </div>
-      </div>
-      <div class="col-lg-5">
-        <div class="webinar-reg-card">
-          <h3>Register to watch the video</h3>
-          <p class="sub">Fill out the quick form below to unlock the full recorded session.</p>
-          <form onsubmit="event.preventDefault(); alert('Thank you for registering! The webinar recording link has been sent to your email.');">
-            <label class="webinar-field-label">Full Name</label>
-            <input type="text" class="webinar-field-input" placeholder="Enter your full name" required>
-            <label class="webinar-field-label">Work Email</label>
-            <input type="email" class="webinar-field-input" placeholder="Enter your work email" required>
-            <button type="submit" class="btn-watch-now">Watch Now</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Content & Speakers -->
-<section class="webinarDetailPage">
-  <div class="container">
-    <div class="webinarTopSec">
-      <p><strong>NPA -</strong> an occurrence every lender is quite familiar with, strives to avoid but invariably experiences despite the best safeguards instituted against it. Kailash discusses the concept in easy-to-understand terms and suggests simple guidelines to adhere to for minimizing NPA.</p>
-      <p>Presenting our webinar on NPAs conducted by Shweta Mainale and our SME - Kailash Pai.</p>
-      <h4>Key Takeaways:</h4>
-      <ul>
-        <li>NPA fundamentals</li>
-        <li>Implications of NPA in a system</li>
-        <li>Measures to prevent and control NPA</li>
-        <li>Various recovery measures</li>
-      </ul>
-    </div>
-
-    <div class="section-title mb-4">
-      <h2><span>Speakers</span> &amp; Session <span>Moderator</span></h2>
-    </div>
-
-    <!-- Speaker: Kailash Pai -->
-    <div class="teamSecondarySec">
-      <div class="teamPicSec">
-        <img src="images/kailash_speaker.jpg" alt="Mr. Kailash Pai">
-      </div>
-      <div class="teamDataSec">
-        <h4>Speaker: Mr. Kailash Pai</h4>
-        <p>Kailash Pai, an ardent finance professional with a solid educational background (Chartered Accountant) has worked his way up the ladder in his professional career.</p>
-        <p>Hailing from a family of financial experts, Kailash began his journey at SysArc as a Business Analyst for LMS solution and collection systems.</p>
-        <p>His thorough professionalism and astute working style paved way for him to climb up the ladder as Product Manager for LMS platform.</p>
-      </div>
-    </div>
-
-    <!-- Moderator: Shweta Mainale -->
-    <div class="teamSecondarySec">
-      <div class="teamPicSec">
-        <img src="images/shweta_moderator.jpg" alt="Ms. Shweta Mainale">
-      </div>
-      <div class="teamDataSec">
-        <h4>Moderator: Ms. Shweta Mainale</h4>
-        <p>Shweta is a B.Tech, MBA graduate with specialization in Finance and Operations.</p>
-        <p>She has nearly 6 years of working experience with IT companies - Accenture, Wipro and SysArc working predominantly in financial domain.</p>
-        <p>She helms the position of Project Manager with SysArc for the past 1 year effectively addressing customer needs to ensure customer delight and satisfaction in the first place.</p>
-      </div>
-    </div>
-
-    <div class="text-center mt-5">
-      <a href="webinars.html" class="btn btn-outline-primary px-4 py-2" style="border-radius:30px;font-weight:600;">← Back to Webinar Series</a>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer class="sysarc-footer">
-  <div class="footer_top">
-    <div class="container">
-      <div class="footer_top_inner">
-        <!-- Col 1: Brand & Social -->
-        <div class="footer_top_left">
-          <div class="footer_top_left_text">
-            <div class="footer_top_logo">
-              <img src="images/sysarcnewlogo.jpg" alt="sysarcnewlogo">
-            </div>
-            <p>SysArc Infomatix provides smart digital lending solutions that automate processes, digitize workflows, and connect you with modern FinTech services.</p>
-            <a class="btn btn_get_quote" href="contact-us.html#contactForm">Get Quote</a>
-          </div>
-          <div class="socialMediaLink">
-            <h6>Connect on social network</h6>
-            <div class="linksGroup">
-              <a class="hdrsocial1" href="https://www.facebook.com/SysArcInfomatix/" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
-              <a class="hdrsocial2" href="https://twitter.com/Sysarcinfomatix" target="_blank" rel="noopener" aria-label="Twitter">Twitter</a>
-              <a class="hdrsocial3" href="https://www.linkedin.com/company/sysarc-infomatix" target="_blank" rel="noopener" aria-label="LinkedIn">Linkdin</a>
-              <a class="hdrsocial4" href="https://www.instagram.com/sysarcinfomatix/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Col 2: Company -->
-        <div class="footer_col_company">
-          <h6>Company</h6>
-          <ul>
-            <li><a href="company.html">About Us</a></li>
-            <li><a href="management-team.html">Management Team</a></li>
-            <li><a href="careers.html">Career</a></li>
-            <li><a href="https://sysarcinfomatix.com/blog/">Blog</a></li>
-            <li><a href="case-studies.html">Case Studies</a></li>
-            <li><a href="webinars.html">Webinars</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 3: Products & Solutions -->
-        <div class="footer_col_products_solutions">
-          <div class="row g-2">
-            <div class="col-6">
-              <h6>Our Products</h6>
-              <ul>
-                <li><a href="lendperfect-suite.html">LEND<em>perfect</em> Suite</a></li>
-                <li><a href="fundperfect.html">FUND<em>perfect</em></a></li>
-                <li><a href="https://connectperfect.io/">CONNECT<em>perfect</em></a></li>
-                <li><a href="isoperfect.html">ISO<em>perfect</em></a></li>
-                <li><a href="safe.html">SAFE</a></li>
-                <li><a href="papl.html">PAPL</a></li>
-              </ul>
-            </div>
-            <div class="col-6">
-              <h6>Our Solutions</h6>
-              <ul>
-                <li><a href="lendperfect-loan-origination-software.html">Loan Origination</a></li>
-                <li><a href="loan-management-system.html">Loan Management</a></li>
-                <li><a href="safe.html">Locker Management</a></li>
-                <li><a href="online-solution.html">Online &amp; Mobility Solution</a></li>
-                <li><a href="fundperfect.html">Merchant Cash Advance</a></li>
-                <li><a href="https://connectperfect.io">API Bus</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Col 4: For Business -->
-        <div class="footer_col_business">
-          <h6>For Business</h6>
-          <div class="contact_group">
-            <label>Phone</label>
-            <a class="contact_link phone_link" href="tel:+917200369162">+91-7200369162 <span>(Sales)</span></a>
-            <a class="contact_link phone_link" href="tel:+918939071313">+91-8939071313 <span>(HR)</span></a>
-          </div>
-          <div class="contact_divider"></div>
-          <div class="contact_group">
-            <label>Email</label>
-            <a class="contact_link email_link" href="mailto:sales@sysarcinfomatix.com">sales@sysarcinfomatix.com<span>(Sales)</span></a>
-            <a class="contact_link email_link" href="mailto:hr@sysarcinfomatix.com">hr@sysarcinfomatix.com<span>(HR)</span></a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Center Scroll-to-Top Button -->
-      <div class="footer_scroll_top_wrap">
-        <a href="#" class="footer_scroll_top_btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" aria-label="Back to Top">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="18 15 12 9 6 15"></polyline>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer Bottom -->
-  <div class="footer_bottom">
-    <div class="container">
-      <div class="footer_bottom_inner">
-        <div class="footer_bottom_left">
-          <p>© 2026 SysArc Infomatix. All rights reserved.</p>
-        </div>
-        <div class="footer_bottom_right">
-          <ul>
-            <li><a href="customers-partners.html">Customers &amp; Partners</a></li>
-            <li><a href="privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="terms-and-conditions.html">Terms of Use</a></li>
-            <li><a href="responsible-disclosure.html">Responsible disclosure</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
+<div class="custom-header">
+<header class="fl-page-header fl-page-header-primary fl-page-nav-right fl-page-nav-toggle-button fl-page-nav-toggle-visible-mobile" itemscope="itemscope" itemtype="https://schema.org/WPHeader" role="banner">
+	<div class="fl-page-header-wrap">
+		<div class="fl-page-header-container container">
+			<div class="fl-page-header-row row">
+				<div class="col-sm-12 col-md-4 fl-page-header-logo-col">
+					<div class="fl-page-header-logo" itemscope="itemscope" itemtype="https://schema.org/Organization">
+						<a href="/index.html" itemprop="url"><img alt="SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services" class="fl-logo-img" data-no-lazy="1" data-retina="/assets/reference/wp-content/uploads/2024/09/sysarcnewlogo.jpg" itemscope="" itemtype="https://schema.org/ImageObject" loading="false" src="/assets/reference/wp-content/uploads/2024/09/sysarcnewlogo.jpg" title=""/><meta content="SysArc Infomatix: Digital lending platform offering automation, digitization, and access to FinTech services" itemprop="name"/></a>
+											</div>
+				</div>
+				<div class="col-sm-12 col-md-8 fl-page-nav-col">
+					<div class="fl-page-nav-wrap">
+						<nav aria-label="Header Menu" class="fl-page-nav fl-nav navbar navbar-default navbar-expand-md" itemscope="itemscope" itemtype="https://schema.org/SiteNavigationElement" role="navigation">
+							<button class="navbar-toggle navbar-toggler" data-target=".fl-page-nav-collapse" data-toggle="collapse" type="button">
+								<span>Menu</span>
+							</button>
+							<div class="fl-page-nav-collapse collapse navbar-collapse">
+								<div class="fl-page-nav-search">
+	<a aria-expanded="false" aria-haspopup="true" aria-label="Search" class="fas fa-search" href="javascript:void(0);" id="flsearchform"></a>
+	<form action="https://sysarcinfomatix.com/" aria-label="Search" method="get" role="search" title="Type and press Enter to search.">
+		<input aria-labelledby="flsearchform" class="fl-search-input form-control" name="s" placeholder="Search" type="search" value=""/>
+	</form>
+</div>
+<div class="mega-menu-wrap" id="mega-menu-wrap-header"><div class="mega-menu-toggle"><div class="mega-toggle-blocks-left"></div><div class="mega-toggle-blocks-center"></div><div class="mega-toggle-blocks-right"><div class="mega-toggle-block mega-menu-toggle-animated-block mega-toggle-block-0" id="mega-toggle-block-0"><button aria-controls="mega-menu-header" aria-expanded="false" aria-haspopup="true" aria-label="Toggle Menu" class="mega-toggle-animated mega-toggle-animated-slider" type="button">
+                  <span class="mega-toggle-animated-box">
+                    <span class="mega-toggle-animated-inner"></span>
+                  </span>
+                </button></div></div></div><ul class="mega-menu max-mega-menu mega-menu-horizontal mega-no-js" data-breakpoint="768" data-document-click="collapse" data-effect="fade_up" data-effect-mobile="slide_right" data-effect-speed="200" data-effect-speed-mobile="0" data-event="hover_intent" data-mobile-direction="vertical" data-mobile-force-width="false" data-mobile-state="collapse_all" data-second-click="go" data-unbind="true" data-vertical-behaviour="standard" id="mega-menu-header"><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-home mega-menu-item-5962" id="mega-menu-item-5962"><a class="mega-menu-link" href="/index.html">Home</a></li><li class="mega-landPerfectSubmenu mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-menu-megamenu mega-align-bottom-left mega-menu-item-880 landPerfectSubmenu" id="mega-menu-item-880"><a aria-controls="mega-sub-menu-880" aria-expanded="false" class="mega-menu-link" href="#">Products<span aria-hidden="true" class="mega-indicator"></span></a>
+<ul class="mega-sub-menu" id="mega-sub-menu-880">
+<li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-has-children mega-collapse-children mega-menu-column-standard mega-menu-columns-1-of-1 mega-menu-item-2508" id="mega-menu-item-2508" style="--columns:1; --span:1"><a class="mega-menu-link" href="/lendperfect-loan-origination-software.html">Loan Origination Solutions<span aria-hidden="true" class="mega-indicator"></span></a>
+	<ul class="mega-sub-menu" id="mega-sub-menu-2508">
+<li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-collapse-children mega-menu-item-113" id="mega-menu-item-113"><a class="mega-menu-link" href="/lendperfect-los-retail.html">Retail</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-111" id="mega-menu-item-111"><a class="mega-menu-link" href="/lendperfect-los-agri.html">Agriculture</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-collapse-children mega-menu-item-112" id="mega-menu-item-112"><a class="mega-menu-link" href="/lendperfect-los-corporate-msme.html">MSME</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-4387" id="mega-menu-item-4387"><a class="mega-menu-link" href="/papl.html">Corporate</a></li>	</ul>
+</li><li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-collapse-children mega-menu-column-standard mega-menu-columns-1-of-1 mega-menu-clear mega-menu-item-6004" id="mega-menu-item-6004" style="--columns:1; --span:1"><a class="mega-menu-link" href="#">Digital Lending Platform<span aria-hidden="true" class="mega-indicator"></span></a>
+	<ul class="mega-sub-menu" id="mega-sub-menu-6004">
+<li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-117" id="mega-menu-item-117"><a class="mega-menu-link" href="/online-solution.html">Online</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-115" id="mega-menu-item-115"><a class="mega-menu-link" href="/mobile-and-tab-solutions.html">Mobility</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-6422" id="mega-menu-item-6422"><a class="mega-menu-link" href="/dlp-online-stp-and-semi-stp.html">DLP Online STP and Semi STP</a></li>	</ul>
+</li><li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-collapse-children mega-menu-column-standard mega-menu-columns-1-of-1 mega-menu-clear mega-menu-item-6005" id="mega-menu-item-6005" style="--columns:1; --span:1"><a class="mega-menu-link" href="#">Loan Monitoring Solutions<span aria-hidden="true" class="mega-indicator"></span></a>
+	<ul class="mega-sub-menu" id="mega-sub-menu-6005">
+<li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-6548" id="mega-menu-item-6548"><a class="mega-menu-link" href="/npa-management-solution.html">NPA</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-6623" id="mega-menu-item-6623"><a class="mega-menu-link" href="/early-warning-system-ews.html">EWS</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-116" id="mega-menu-item-116"><a class="mega-menu-link" href="/npa-and-credit-monitoring.html">Credit Monitoring</a></li>	</ul>
+</li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-column-standard mega-menu-columns-1-of-1 mega-menu-clear mega-menu-item-114" id="mega-menu-item-114" style="--columns:1; --span:1"><a class="mega-menu-link" href="/loan-management-system.html">Standard LMS</a></li><li class="mega-customMegaProductLi mega-connectPerfectLi mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-collapse-children mega-menu-column-standard mega-menu-columns-1-of-1 mega-menu-clear mega-has-description mega-menu-item-4163 customMegaProductLi connectPerfectLi" id="mega-menu-item-4163" style="--columns:1; --span:1"><a class="mega-menu-link" href="#"><span class="mega-description-group"><span class="mega-menu-title">CONNECT<em>perfect</em></span><span class="mega-menu-description">One-stop FinTech marketplace for all your API Integrations.</span></span><span aria-hidden="true" class="mega-indicator"></span></a>
+	<ul class="mega-sub-menu" id="mega-sub-menu-4163">
+<li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-6199" id="mega-menu-item-6199"><a class="mega-menu-link" href="http://www.connectperfect.io">API BUS</a></li>	</ul>
+</li><li class="mega-customMegaProductLi mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-column-standard mega-menu-columns-1-of-1 mega-menu-clear mega-has-description mega-menu-item-6200 customMegaProductLi" id="mega-menu-item-6200" style="--columns:1; --span:1"><a class="mega-menu-link" href="#"><span class="mega-description-group"><span class="mega-menu-title">DEALER<em>perfect</em></span><span class="mega-menu-description">Description for Dealer perfect</span></span></a></li><li class="mega-customMegaProductLi mega-fundperfectLi mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-column-standard mega-menu-columns-1-of-1 mega-menu-clear mega-has-description mega-menu-item-109 customMegaProductLi fundperfectLi" id="mega-menu-item-109" style="--columns:1; --span:1"><a class="mega-menu-link" href="/fundperfect.html"><span class="mega-description-group"><span class="mega-menu-title">FUND<em>perfect</em> (MCA)</span><span class="mega-menu-description">Higher ROI with SysArc’s turnkey merchant funding solution.</span></span></a></li><li class="mega-customMegaProductLi mega-safeLi mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-column-standard mega-menu-columns-1-of-1 mega-menu-clear mega-has-description mega-menu-item-124 customMegaProductLi safeLi" id="mega-menu-item-124" style="--columns:1; --span:1"><a class="mega-menu-link" href="/safe.html"><span class="mega-description-group"><span class="mega-menu-title">SAFE</span><span class="mega-menu-description">Turn your lockers into assets with SAFE.</span></span></a></li></ul>
+</li><li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-align-bottom-left mega-menu-flyout mega-menu-item-879" id="mega-menu-item-879"><a aria-controls="mega-sub-menu-879" aria-expanded="false" class="mega-menu-link" href="#">About Us<span aria-hidden="true" class="mega-indicator"></span></a>
+<ul class="mega-sub-menu" id="mega-sub-menu-879">
+<li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-317" id="mega-menu-item-317"><a class="mega-menu-link" href="/company.html">Company</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-2140" id="mega-menu-item-2140"><a class="mega-menu-link" href="/management-team.html">Management Team</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-6256" id="mega-menu-item-6256"><a class="mega-menu-link" href="/life-at-sysarc.html">Life@SysArc</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-318" id="mega-menu-item-318"><a class="mega-menu-link" href="/customers-partners.html">Customers</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-104" id="mega-menu-item-104"><a class="mega-menu-link" href="/careers.html">Careers</a></li></ul>
+</li><li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-align-bottom-left mega-menu-flyout mega-menu-item-3023" id="mega-menu-item-3023"><a aria-controls="mega-sub-menu-3023" aria-expanded="false" class="mega-menu-link" href="#">Resources<span aria-hidden="true" class="mega-indicator"></span></a>
+<ul class="mega-sub-menu" id="mega-sub-menu-3023">
+<li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-106" id="mega-menu-item-106"><a class="mega-menu-link" href="https://sysarcinfomatix.com/blog/">Blog</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-108" id="mega-menu-item-108"><a class="mega-menu-link" href="/case-studies.html">Case Studies</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-3654" id="mega-menu-item-3654"><a class="mega-menu-link" href="/webinars.html">Webinars</a></li></ul>
+</li><li class="mega-headerConnectBtn mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-5299 headerConnectBtn" id="mega-menu-item-5299"><a class="mega-menu-link" href="/contact-us.html">Let's Connect</a></li></ul><button aria-controls="mega-menu-header" aria-label="Close" class="mega-close"></button></div>							</div>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</header><!-- .fl-page-header -->
 
 </div>
-</body>
-</html>
+    </header>
+
+<a aria-label="Skip to content" class="fl-screen-reader-text" href="#fl-main-content">Skip to content</a>
+<div class="fl-page">
+
+<div class="fl-page-content" itemprop="mainContentOfPage">
+<div class="fl-content-full container">
+	<div class="row">
+		<div class="fl-content col-md-12">
+			<article class="fl-post post-3605 page type-page status-publish hentry" id="fl-post-3605" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+
+			<div class="fl-post-content clearfix" itemprop="text">
+		<div class="fl-builder-content fl-builder-content-3605 fl-builder-content-primary fl-builder-global-templates-locked" data-post-id="3605"><div class="fl-row fl-row-full-width fl-row-bg-photo fl-node-6883564103db9 fl-row-custom-height fl-row-align-bottom innerPageHero webinarDetailBanner" data-node="6883564103db9">
+	<div class="fl-row-content-wrap">
+						<div class="fl-row-content fl-row-fixed-width fl-node-content">
+
+<div class="fl-col-group fl-node-6883564103dc6" data-node="6883564103dc6">
+			<div class="fl-col fl-node-6883564103dc7" data-node="6883564103dc7">
+	<div class="fl-col-content fl-node-content">
+	<div class="fl-module fl-module-heading fl-node-6883564103dbc" data-node="6883564103dbc">
+	<div class="fl-module-content fl-node-content">
+		<h2 class="fl-heading">
+		<span class="fl-heading-text">Key Ingredient to Reduce NPA</span>
+	</h2>
+	</div>
+</div>
+<div class="fl-module fl-module-html fl-node-6883564103dce" data-node="6883564103dce">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-html">
+	<p>Discover effective strategies and tools that help financial institutions minimize Non-Performing Assets and improve loan portfolio health.</p></div>
+	</div>
+</div>
+	</div>
+</div>
+			<div class="fl-col fl-node-6883564103dc8 fl-col-small" data-node="6883564103dc8">
+	<div class="fl-col-content fl-node-content">
+	<div class="fl-module fl-module-heading fl-node-6883564103dc0" data-node="6883564103dc0">
+	<div class="fl-module-content fl-node-content">
+		<h3 class="fl-heading">
+		<span class="fl-heading-text">Register to watch the video</span>
+	</h3>
+	</div>
+</div>
+<div class="fl-module fl-module-subscribe-form fl-node-6883564103dc1" data-node="6883564103dc1">
+	<div class="fl-module-content fl-node-content">
+		<form action="/mailer.php" class="fl-subscribe-form fl-subscribe-form-stacked fl-subscribe-form-name-show fl-form fl-clearfix" data-form-type="webinar" data-redirect="https://www.youtube.com/watch?v=_FiQoujHU5k&amp;feature=youtu.be" data-static-form="" data-success-action="redirect" method="post">
+		<div class="fl-form-field">
+		<label class="hidden" for="fl-subscribe-form-name">Name</label>
+		<input aria-describedby="name-error" id="fl-subscribe-form-name" name="first_name" placeholder="Name" required="" type="text"/>
+		<div class="fl-form-error-message" id="name-error">Please enter your name.</div>
+	</div>
+
+	<div class="fl-form-field">
+		<label class="hidden" for="fl-subscribe-form-email">Email Address</label>
+		<input aria-describedby="email-error" id="fl-subscribe-form-email" name="email" placeholder="Email Address" required="" type="email"/>
+		<div class="fl-form-error-message" id="email-error">Please enter a valid email address.</div>
+	</div>
+
+
+
+	<div class="fl-form-button" data-wait-text="Please Wait...">
+	<div class="fl-button-wrap fl-button-width-full fl-button-left">
+			<a class="fl-button" href="#" role="button" target="_self">
+							<span class="fl-button-text">Watch Now</span>
+					</a>
+</div>
+	</div>
+
+
+	<div class="fl-form-success-message"><p>Thanks for subscribing! Please check your email for further instructions.</p></div>
+
+	<div class="fl-form-error-message">Something went wrong. Please check your entries and try again.</div>
+
+<div aria-live="polite" class="static-form-status" role="status"></div></form>
+	</div>
+</div>
+	</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div class="fl-row fl-row-full-width fl-row-bg-none fl-node-6883564103dbe webinarDetailPage" data-node="6883564103dbe">
+	<div class="fl-row-content-wrap">
+						<div class="fl-row-content fl-row-fixed-width fl-node-content">
+
+<div class="fl-col-group fl-node-6883564103dc9" data-node="6883564103dc9">
+			<div class="fl-col fl-node-6883564103dca" data-node="6883564103dca">
+	<div class="fl-col-content fl-node-content">
+	<div class="fl-module fl-module-rich-text fl-node-6883564103dbf webinarTopSec" data-node="6883564103dbf">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p><strong>NPA -</strong>  an occurrence every lender is quite familiar with, strives to avoid but invariably experiences despite the best safeguards instituted against it. Kailash discusses the concept in easy-to-understand terms and suggests simple guidelines to adhere to for minimizing NPA.</p>
+<p>Presenting our webinar on NPAs conducted by Shweta Minale and our SME - Kailash Pai.</p>
+<h4>Key Takeaways:</h4>
+<ul>
+<li>NPA fundamentals</li>
+<li>Implications of NPA in a system</li>
+<li>Measures to prevent and control NPA</li>
+<li>Various recovery measures</li>
+</ul>
+</div>
+	</div>
+</div>
+	</div>
+</div>
+	</div>
+
+<div class="fl-col-group fl-node-6883564103dcb" data-node="6883564103dcb">
+			<div class="fl-col fl-node-6883564103dcc" data-node="6883564103dcc">
+	<div class="fl-col-content fl-node-content">
+	<div class="fl-module fl-module-html fl-node-6883564103dcd" data-node="6883564103dcd">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-html">
+	<div class="section-title">
+    <h2 data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
+    <span>Speakers</span> &amp; Session <span>Moderator</span>
+    </h2>
+</div></div>
+	</div>
+</div>
+	</div>
+</div>
+	</div>
+
+<div class="fl-col-group fl-node-6883564103dc2" data-node="6883564103dc2">
+			<div class="fl-col fl-node-6883564103dc3" data-node="6883564103dc3">
+	<div class="fl-col-content fl-node-content">
+	<div class="fl-module fl-module-html fl-node-6883564103dc4" data-node="6883564103dc4">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-html">
+	<div class="teamSecondarySec">
+    <div class="teamPicSec">
+        <img decoding="async" src="/assets/reference/wp-content/uploads/2020/06/Kailash.jpeg"/>
+        <div class="bg-holder"></div>
+    </div>
+    <div class="teamDataSec">
+        <h4>Speaker: Mr. Kailash Pai</h4>
+        <p class="pt-2">Kailash Pai, an ardent finance professional with a solid educational background (Chartered Accountant) has worked his way up the ladder in his professional career.</p>
+        <p>Hailing from a family of financial experts, Kailash began his journey at SysArc as a Business Analyst for LMS solution and collection systems.</p>
+        <p>His thorough professionalism and astute working style paved way for him to climb up the ladder as Product Manager for LMS platform.</p>
+    </div>
+</div></div>
+	</div>
+</div>
+<div class="fl-module fl-module-html fl-node-6883564103dc5" data-node="6883564103dc5">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-html">
+	<div class="teamSecondarySec">
+    <div class="teamPicSec">
+        <img decoding="async" src="/assets/reference/wp-content/uploads/2020/06/Shweta-Minale.jpeg"/>
+        <div class="bg-holder"></div>
+    </div>
+    <div class="teamDataSec">
+        <h4>Moderator: Ms. Shweta Mainale</h4>
+        <p class="pt-2">Shweta is a B.Tech, MBA graduate with specialization in Finance and Operations.</p>
+        <p>She has nearly 6 years of working experience with IT companies - Accenture, Wipro and SysArc working predominantly in financial domain.</p>
+        <p>She helms the position of Project Manager with SysArc for the past 1 year effectively addressing customer needs to ensure customer delight and satisfaction in the first place.</p>
+    </div>
+</div></div>
+	</div>
+</div>
+	</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+</div>	</div><!-- .fl-post-content -->
+
+</article>
+
+<!-- .fl-post -->
+		</div>
+	</div>
+</div>
+
+
+	</div><!-- .fl-page-content -->
+		<footer class="fl-page-footer-wrap footerSec" itemscope="itemscope" itemtype="https://schema.org/WPFooter">
+	<div class="fl-page-footer-widgets">
+	<div class="fl-page-footer-widgets-container container">
+		<div class="fl-page-footer-widgets-row row">
+		<div class="col-sm-3 col-md-3 fl-page-footer-widget-col fl-page-footer-widget-col-1"><aside class="fl-widget widget_text" id="text-5">			<div class="textwidget"><div class="footerImgText">
+<div class="footerLogo"><img alt="sysarcnewlogo" class="wp-image-2447 aligncenter" decoding="async" src="/assets/reference/wp-content/uploads/2024/09/sysarcnewlogo.jpg"/></div>
+<p>SysArc Infomatix provides smart digital lending solutions that automate processes, digitize workflows, and connect you with modern FinTech services.</p>
+<p><a class="btn-primary btn" href="#" id="get-quote">Get Quote</a>
+</p></div>
+<div class="socialMediaLink">
+<h6>Connect on social network</h6>
+<div class="linksGroup"><a class="hdrsocial1" href="https://www.facebook.com/SysArcInfomatix/" rel="noopener" target="_blank">Facebook</a><br/>
+<a class="hdrsocial2" href="https://twitter.com/Sysarcinfomatix" rel="noopener" target="_blank">Twitter</a><br/>
+<a class="hdrsocial3" href="https://www.linkedin.com/company/sysarc-infomatix" rel="noopener" target="_blank">Linkdin</a><br/>
+<a class="hdrsocial4" href="https://www.instagram.com/sysarcinfomatix/" rel="noopener" target="_blank">Instagram</a></div>
+</div>
+</div>
+		</aside></div><div class="col-sm-3 col-md-3 fl-page-footer-widget-col fl-page-footer-widget-col-2"><aside class="fl-widget widget_text" id="text-9">			<div class="textwidget"><div class="footerLinkGroup">
+<h6>Company</h6>
+<ul>
+<li><a href="/company.html">About Us</a></li>
+<li><a href="/management-team.html">Management Team</a></li>
+<li><a href="/careers.html">Career</a></li>
+<li><a href="https://sysarcinfomatix.com/blog/">Blog</a></li>
+<li><a href="/case-studies.html">Case Studies</a></li>
+<li><a href="/webinars.html">Webinars</a></li>
+</ul>
+</div>
+</div>
+		</aside></div><div class="col-sm-3 col-md-3 fl-page-footer-widget-col fl-page-footer-widget-col-3"><aside class="fl-widget widget_block" id="block-12">
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="footerLinkGroup">
+    <h6>Our Products</h6>
+    <ul>
+        <li><a href="/lendperfect-suite.html">LEND<span class="perfectTxt">perfect</span> Suite</a></li>
+        <li><a href="/fundperfect.html">FUND<span class="perfectTxt">perfect</span></a></li>
+        <li><a href="http://www.connectperfect.io">CONNECT<span class="perfectTxt">perfect</span></a></li>
+        <li><a href="/isoperfect.html">ISO<span class="perfectTxt">perfect</span></a></li>
+        <li><a href="/safe.html">SAFE</a></li>
+        <li><a href="/papl.html">PAPL</a></li>
+    </ul>
+</div>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+
+<div class="footerLinkGroup">
+    <h6>Our Solutions</h6>
+    <ul>
+        <li><a href="/lendperfect-loan-origination-software.html">Loan Origination</a></li>
+        <li><a href="/loan-management-system.html">Loan Management</a></li>
+        <li><a href="/safe.html">Locker Management</a></li>
+        <li><a href="/online-solution.html">Online &amp; Mobility Solution</a></li>
+        <li><a href="/fundperfect.html">Merchant Cash Advance</a></li>
+        <li><a href="https://connectperfect.io/">API Bus</a></li>
+    </ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside></div><div class="col-sm-3 col-md-3 fl-page-footer-widget-col fl-page-footer-widget-col-4"><aside class="fl-widget widget_block widget_text" id="block-5">
+<p class="wp-block-paragraph"></p>
+</aside><aside class="fl-widget widget_block" id="block-8"><div class="footerCols">
+    <h6>For Business</h6>
+    <div class="contactLinks">
+        <label>Phone</label>
+        <a class="phone_link" href="tel:+917200369162">+91-7200369162 <span>(Sales)</span></a>
+        <a class="phone_link" href="tel:+918939071313">+91-8939071313 <span>(HR)</span></a>
+    </div>
+    <div class="contactLinks dividerTop">
+        <label>Email</label>
+        <a class="email_link" href="mailto:sales@sysarcinfomatix.com">sales@sysarcinfomatix.com<span>(Sales)</span></a>
+        <a class="email_link" href="mailto:hr@sysarcinfomatix.com">hr@sysarcinfomatix.com<span>(HR)</span></a>
+    </div>
+</div></aside></div>		</div>
+	</div>
+</div><!-- .fl-page-footer-widgets -->
+<div class="fl-page-footer">
+	<div class="fl-page-footer-container container">
+		<div class="fl-page-footer-row row">
+			<div class="col-sm-6 col-md-6 text-left clearfix"><div class="fl-page-footer-text fl-page-footer-text-1">© <span id="year"></span> SysArc Infomatix. All rights reserved.
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script></div></div>			<div class="col-sm-6 col-md-6 text-right clearfix"><div class="fl-page-footer-text fl-page-footer-text-2"><a href="/customers-partners.html">Customers &amp; Partners</a>
+<a href="/privacy-policy.html">Privacy Policy</a>
+<a href="/terms-and-conditions.html">Terms of Use</a>
+<a href="/responsible-disclosure.html">Responsible disclosure</a></div></div>		</div>
+	</div>
+</div><!-- .fl-page-footer -->
+	</footer>
+		</div><!-- .fl-page -->
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/bb-theme-child/*","/wp-content/themes/bb-theme/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<!--googleoff: all--><div data-nosnippet="true" id="cookie-law-info-bar"><span>We use cookies to personalize content and ads, to provide social media features and to analyze our traffic. By using this website, you consent to our Terms of Use and Privacy Policy. <a class="medium cli-plugin-button cli-plugin-main-button cookie_action_close_header cli_action_button wt-cli-accept-btn" data-cli_action="accept" id="cookie_action_close_header" role="button" style="display:inline-block;margin:5px">ACCEPT</a></span></div><div data-nosnippet="true" id="cookie-law-info-again" style="display:none"><span id="cookie_hdr_showagain">Privacy &amp; Cookies Policy</span></div><div aria-hidden="true" aria-labelledby="cliSettingsPopup" class="cli-modal" data-nosnippet="true" id="cliSettingsPopup" role="dialog" tabindex="-1">
+  <div class="cli-modal-dialog" role="document">
+	<div class="cli-modal-content cli-bar-popup">
+		  <button class="cli-modal-close" id="cliModalClose" type="button">
+			<svg class="" viewBox="0 0 24 24"><path d="M19 6.41l-1.41-1.41-5.59 5.59-5.59-5.59-1.41 1.41 5.59 5.59-5.59 5.59 1.41 1.41 5.59-5.59 5.59 5.59 1.41-1.41-5.59-5.59z"></path><path d="M0 0h24v24h-24z" fill="none"></path></svg>
+			<span class="wt-cli-sr-only">Close</span>
+		  </button>
+		  <div class="cli-modal-body">
+			<div class="cli-container-fluid cli-tab-container">
+	<div class="cli-row">
+		<div class="cli-col-12 cli-align-items-stretch cli-px-0">
+			<div class="cli-privacy-overview">
+				<h4>Privacy Overview</h4>				<div class="cli-privacy-content">
+					<div class="cli-privacy-content-text">This website uses cookies to improve your experience while you navigate through the website. Out of these cookies, the cookies that are categorized as necessary are stored on your browser as they are essential for the working of basic functionalities of the website. We also use third-party cookies that help us analyze and understand how you use this website. These cookies will be stored in your browser only with your consent. You also have the option to opt-out of these cookies. But opting out of some of these cookies may have an effect on your browsing experience.</div>
+				</div>
+				<a aria-label="Show more" class="cli-privacy-readmore" data-readless-text="Show less" data-readmore-text="Show more" role="button"></a>			</div>
+		</div>
+		<div class="cli-col-12 cli-align-items-stretch cli-px-0 cli-tab-section-container">
+												<div class="cli-tab-section">
+						<div class="cli-tab-header">
+							<a class="cli-nav-link cli-settings-mobile" data-target="necessary" data-toggle="cli-toggle-tab" role="button" tabindex="0">
+								Necessary							</a>
+																						<div class="wt-cli-necessary-checkbox">
+									<input checked="checked" class="cli-user-preference-checkbox" data-id="checkbox-necessary" id="wt-cli-checkbox-necessary" type="checkbox"/>
+									<label class="form-check-label" for="wt-cli-checkbox-necessary">Necessary</label>
+								</div>
+								<span class="cli-necessary-caption">Always Enabled</span>
+													</div>
+						<div class="cli-tab-content">
+							<div class="cli-tab-pane cli-fade" data-id="necessary">
+								<div class="wt-cli-cookie-description">
+									Necessary cookies are absolutely essential for the website to function properly. This category only includes cookies that ensures basic functionalities and security features of the website. These cookies do not store any personal information.								</div>
+							</div>
+						</div>
+					</div>
+																	<div class="cli-tab-section">
+						<div class="cli-tab-header">
+							<a class="cli-nav-link cli-settings-mobile" data-target="non-necessary" data-toggle="cli-toggle-tab" role="button" tabindex="0">
+								Non-necessary							</a>
+																						<div class="cli-switch">
+									<input class="cli-user-preference-checkbox" data-id="checkbox-non-necessary" id="wt-cli-checkbox-non-necessary" type="checkbox"/>
+									<label class="cli-slider" data-cli-disable="Disabled" data-cli-enable="Enabled" for="wt-cli-checkbox-non-necessary"><span class="wt-cli-sr-only">Non-necessary</span></label>
+								</div>
+													</div>
+						<div class="cli-tab-content">
+							<div class="cli-tab-pane cli-fade" data-id="non-necessary">
+								<div class="wt-cli-cookie-description">
+									Any cookies that may not be particularly necessary for the website to function and is used specifically to collect user personal data via analytics, ads, other embedded contents are termed as non-necessary cookies. It is mandatory to procure user consent prior to running these cookies on your website.								</div>
+							</div>
+						</div>
+					</div>
+																	<div class="cli-tab-section">
+						<div class="cli-tab-header">
+							<a class="cli-nav-link cli-settings-mobile" data-target="functional" data-toggle="cli-toggle-tab" role="button" tabindex="0">
+								Functional							</a>
+																						<div class="cli-switch">
+									<input class="cli-user-preference-checkbox" data-id="checkbox-functional" id="wt-cli-checkbox-functional" type="checkbox"/>
+									<label class="cli-slider" data-cli-disable="Disabled" data-cli-enable="Enabled" for="wt-cli-checkbox-functional"><span class="wt-cli-sr-only">Functional</span></label>
+								</div>
+													</div>
+						<div class="cli-tab-content">
+							<div class="cli-tab-pane cli-fade" data-id="functional">
+								<div class="wt-cli-cookie-description">
+									Functional cookies help to perform certain functionalities like sharing the content of the website on social media platforms, collect feedbacks, and other third-party features.
+								</div>
+							</div>
+						</div>
+					</div>
+																	<div class="cli-tab-section">
+						<div class="cli-tab-header">
+							<a class="cli-nav-link cli-settings-mobile" data-target="performance" data-toggle="cli-toggle-tab" role="button" tabindex="0">
+								Performance							</a>
+																						<div class="cli-switch">
+									<input class="cli-user-preference-checkbox" data-id="checkbox-performance" id="wt-cli-checkbox-performance" type="checkbox"/>
+									<label class="cli-slider" data-cli-disable="Disabled" data-cli-enable="Enabled" for="wt-cli-checkbox-performance"><span class="wt-cli-sr-only">Performance</span></label>
+								</div>
+													</div>
+						<div class="cli-tab-content">
+							<div class="cli-tab-pane cli-fade" data-id="performance">
+								<div class="wt-cli-cookie-description">
+									Performance cookies are used to understand and analyze the key performance indexes of the website which helps in delivering a better user experience for the visitors.
+								</div>
+							</div>
+						</div>
+					</div>
+																	<div class="cli-tab-section">
+						<div class="cli-tab-header">
+							<a class="cli-nav-link cli-settings-mobile" data-target="analytics" data-toggle="cli-toggle-tab" role="button" tabindex="0">
+								Analytics							</a>
+																						<div class="cli-switch">
+									<input class="cli-user-preference-checkbox" data-id="checkbox-analytics" id="wt-cli-checkbox-analytics" type="checkbox"/>
+									<label class="cli-slider" data-cli-disable="Disabled" data-cli-enable="Enabled" for="wt-cli-checkbox-analytics"><span class="wt-cli-sr-only">Analytics</span></label>
+								</div>
+													</div>
+						<div class="cli-tab-content">
+							<div class="cli-tab-pane cli-fade" data-id="analytics">
+								<div class="wt-cli-cookie-description">
+									Analytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics the number of visitors, bounce rate, traffic source, etc.
+								</div>
+							</div>
+						</div>
+					</div>
+																	<div class="cli-tab-section">
+						<div class="cli-tab-header">
+							<a class="cli-nav-link cli-settings-mobile" data-target="advertisement" data-toggle="cli-toggle-tab" role="button" tabindex="0">
+								Advertisement							</a>
+																						<div class="cli-switch">
+									<input checked="checked" class="cli-user-preference-checkbox" data-id="checkbox-advertisement" id="wt-cli-checkbox-advertisement" type="checkbox"/>
+									<label class="cli-slider" data-cli-disable="Disabled" data-cli-enable="Enabled" for="wt-cli-checkbox-advertisement"><span class="wt-cli-sr-only">Advertisement</span></label>
+								</div>
+													</div>
+						<div class="cli-tab-content">
+							<div class="cli-tab-pane cli-fade" data-id="advertisement">
+								<div class="wt-cli-cookie-description">
+									Advertisement cookies are used to provide visitors with relevant ads and marketing campaigns. These cookies track visitors across websites and collect information to provide customized ads.
+
+								</div>
+							</div>
+						</div>
+					</div>
+																	<div class="cli-tab-section">
+						<div class="cli-tab-header">
+							<a class="cli-nav-link cli-settings-mobile" data-target="others" data-toggle="cli-toggle-tab" role="button" tabindex="0">
+								Others							</a>
+																						<div class="cli-switch">
+									<input class="cli-user-preference-checkbox" data-id="checkbox-others" id="wt-cli-checkbox-others" type="checkbox"/>
+									<label class="cli-slider" data-cli-disable="Disabled" data-cli-enable="Enabled" for="wt-cli-checkbox-others"><span class="wt-cli-sr-only">Others</span></label>
+								</div>
+													</div>
+						<div class="cli-tab-content">
+							<div class="cli-tab-pane cli-fade" data-id="others">
+								<div class="wt-cli-cookie-description">
+									Other uncategorized cookies are those that are being analyzed and have not been classified into a category as yet.
+								</div>
+							</div>
+						</div>
+					</div>
+										</div>
+	</div>
+</div>
+		  </div>
+		  <div class="cli-modal-footer">
+			<div class="wt-cli-element cli-container-fluid cli-tab-container">
+				<div class="cli-row">
+					<div class="cli-col-12 cli-align-items-stretch cli-px-0">
+						<div class="cli-tab-footer wt-cli-privacy-overview-actions">
+
+															<a class="wt-cli-privacy-btn cli_setting_save_button wt-cli-privacy-accept-btn cli-btn" data-cli-action="accept" id="wt-cli-privacy-save-btn" role="button" tabindex="0">SAVE &amp; ACCEPT</a>
+													</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+  </div>
+</div>
+<div class="cli-modal-backdrop cli-fade cli-settings-overlay"></div>
+<div class="cli-modal-backdrop cli-fade cli-popupbar-overlay"></div>
+<!--googleon: all-->			<button aria-controls="rmp-container-5147" aria-expanded="false" aria-label="Menu" class="rmp_menu_trigger rmp-menu-trigger-boring" id="rmp_menu_trigger-5147" type="button">
+								<span class="rmp-trigger-box">
+									<span class="responsive-menu-pro-inner"></span>
+								</span>
+					</button>
+						<div class="rmp-container rmp-container rmp-slide-left" id="rmp-container-5147" tabindex="-1">
+							<div class="rmp-menu-title" id="rmp-menu-title-5147">
+									<span class="rmp-menu-title-link">
+										<span></span>					</span>
+							</div>
+			<nav aria-label="Default Menu" class="rmp-menu-wrap" id="rmp-menu-wrap-5147"><ul class="rmp-menu" id="rmp-menu-5147"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home rmp-menu-item rmp-menu-top-level-item" id="rmp-menu-item-5962"><a class="rmp-menu-item-link" href="/index.html">Home</a></li><li class="landPerfectSubmenu menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children rmp-menu-item rmp-menu-item-has-children rmp-menu-top-level-item" id="rmp-menu-item-880"><a class="rmp-menu-item-link" href="#">Products</a><button aria-controls="rmp-submenu-880" aria-expanded="false" aria-label="Toggle submenu of Products" class="rmp-menu-subarrow" type="button">▼</button><ul aria-label="Products" class="rmp-submenu rmp-submenu-depth-1" data-depth="2" id="rmp-submenu-880"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children rmp-menu-item rmp-menu-item-has-children rmp-menu-sub-level-item" id="rmp-menu-item-2508"><a class="rmp-menu-item-link" href="/lendperfect-loan-origination-software.html">Loan Origination Solutions</a><button aria-controls="rmp-submenu-2508" aria-expanded="false" aria-label="Toggle submenu of Loan Origination Solutions" class="rmp-menu-subarrow" type="button">▼</button><ul aria-label="Loan Origination Solutions" class="rmp-submenu rmp-submenu-depth-2" data-depth="3" id="rmp-submenu-2508"><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-113"><a class="rmp-menu-item-link" href="/lendperfect-los-retail.html">Retail</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-111"><a class="rmp-menu-item-link" href="/lendperfect-los-agri.html">Agriculture</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-112"><a class="rmp-menu-item-link" href="/lendperfect-los-corporate-msme.html">MSME</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-4387"><a class="rmp-menu-item-link" href="/papl.html">Corporate</a></li></ul></li><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children rmp-menu-item rmp-menu-item-has-children rmp-menu-sub-level-item" id="rmp-menu-item-6004"><a class="rmp-menu-item-link" href="#">Digital Lending Platform</a><button aria-controls="rmp-submenu-6004" aria-expanded="false" aria-label="Toggle submenu of Digital Lending Platform" class="rmp-menu-subarrow" type="button">▼</button><ul aria-label="Digital Lending Platform" class="rmp-submenu rmp-submenu-depth-2" data-depth="3" id="rmp-submenu-6004"><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-117"><a class="rmp-menu-item-link" href="/online-solution.html">Online</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-115"><a class="rmp-menu-item-link" href="/mobile-and-tab-solutions.html">Mobility</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-6422"><a class="rmp-menu-item-link" href="/dlp-online-stp-and-semi-stp.html">DLP Online STP and Semi STP</a></li></ul></li><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children rmp-menu-item rmp-menu-item-has-children rmp-menu-sub-level-item" id="rmp-menu-item-6005"><a class="rmp-menu-item-link" href="#">Loan Monitoring Solutions</a><button aria-controls="rmp-submenu-6005" aria-expanded="false" aria-label="Toggle submenu of Loan Monitoring Solutions" class="rmp-menu-subarrow" type="button">▼</button><ul aria-label="Loan Monitoring Solutions" class="rmp-submenu rmp-submenu-depth-2" data-depth="3" id="rmp-submenu-6005"><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-6548"><a class="rmp-menu-item-link" href="/npa-management-solution.html">NPA</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-6623"><a class="rmp-menu-item-link" href="/early-warning-system-ews.html">EWS</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-116"><a class="rmp-menu-item-link" href="/npa-and-credit-monitoring.html">Credit Monitoring</a></li></ul></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-114"><a class="rmp-menu-item-link" href="/loan-management-system.html">Standard LMS</a></li><li class="customMegaProductLi connectPerfectLi menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children rmp-menu-item rmp-menu-item-has-children rmp-menu-sub-level-item" id="rmp-menu-item-4163"><a class="rmp-menu-item-link" href="#">CONNECT<em>perfect</em></a><button aria-controls="rmp-submenu-4163" aria-expanded="false" aria-label="Toggle submenu of CONNECTperfect" class="rmp-menu-subarrow" type="button">▼</button><ul aria-label="CONNECT&lt;em&gt;perfect&lt;/em&gt;" class="rmp-submenu rmp-submenu-depth-2" data-depth="3" id="rmp-submenu-4163"><li class="menu-item menu-item-type-custom menu-item-object-custom rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-6199"><a class="rmp-menu-item-link" href="http://www.connectperfect.io">API BUS</a></li></ul></li><li class="customMegaProductLi menu-item menu-item-type-custom menu-item-object-custom rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-6200"><a class="rmp-menu-item-link" href="#">DEALER<em>perfect</em></a></li><li class="customMegaProductLi fundperfectLi menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-109"><a class="rmp-menu-item-link" href="/fundperfect.html">FUND<em>perfect</em> (MCA)</a></li><li class="customMegaProductLi safeLi menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-124"><a class="rmp-menu-item-link" href="/safe.html">SAFE</a></li></ul></li><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children rmp-menu-item rmp-menu-item-has-children rmp-menu-top-level-item" id="rmp-menu-item-879"><a class="rmp-menu-item-link" href="#">About Us</a><button aria-controls="rmp-submenu-879" aria-expanded="false" aria-label="Toggle submenu of About Us" class="rmp-menu-subarrow" type="button">▼</button><ul aria-label="About Us" class="rmp-submenu rmp-submenu-depth-1" data-depth="2" id="rmp-submenu-879"><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-317"><a class="rmp-menu-item-link" href="/company.html">Company</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-2140"><a class="rmp-menu-item-link" href="/management-team.html">Management Team</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-6256"><a class="rmp-menu-item-link" href="/life-at-sysarc.html">Life@SysArc</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-318"><a class="rmp-menu-item-link" href="/customers-partners.html">Customers</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-104"><a class="rmp-menu-item-link" href="/careers.html">Careers</a></li></ul></li><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children rmp-menu-item rmp-menu-item-has-children rmp-menu-top-level-item" id="rmp-menu-item-3023"><a class="rmp-menu-item-link" href="#">Resources</a><button aria-controls="rmp-submenu-3023" aria-expanded="false" aria-label="Toggle submenu of Resources" class="rmp-menu-subarrow" type="button">▼</button><ul aria-label="Resources" class="rmp-submenu rmp-submenu-depth-1" data-depth="2" id="rmp-submenu-3023"><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-106"><a class="rmp-menu-item-link" href="https://sysarcinfomatix.com/blog/">Blog</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-108"><a class="rmp-menu-item-link" href="/case-studies.html">Case Studies</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page rmp-menu-item rmp-menu-sub-level-item" id="rmp-menu-item-3654"><a class="rmp-menu-item-link" href="/webinars.html">Webinars</a></li></ul></li><li class="headerConnectBtn menu-item menu-item-type-custom menu-item-object-custom rmp-menu-item rmp-menu-top-level-item" id="rmp-menu-item-5299"><a class="rmp-menu-item-link" href="/contact-us.html">Let’s Connect</a></li></ul></nav>			<div class="rmp-search-box" id="rmp-search-box-5147">
+					<form action="https://sysarcinfomatix.com/" class="rmp-search-form" role="search">
+						<input class="rmp-search-box" name="s" placeholder="Search" title="Search" type="search"/>
+					</form>
+				</div>
+						<div class="rmp-menu-additional-content" id="rmp-menu-additional-content-5147">
+									</div>
+						</div>
+			<div aria-modal="false" class="pum pum-overlay pum-theme-626 pum-theme-default-theme popmake-overlay click_open" data-popmake='{"id":1038,"slug":"thanks-for-applying-wish-you-the-best","theme_id":626,"cookies":[],"triggers":[{"type":"click_open","settings":{"extra_selectors":"","cookie_name":null}}],"mobile_disabled":null,"tablet_disabled":null,"meta":{"display":{"stackable":false,"overlay_disabled":false,"scrollable_content":false,"disable_reposition":false,"size":"small","responsive_min_width":"0%","responsive_min_width_unit":false,"responsive_max_width":"100%","responsive_max_width_unit":false,"custom_width":"640px","custom_width_unit":false,"custom_height":"380px","custom_height_unit":false,"custom_height_auto":false,"location":"center top","position_from_trigger":false,"position_top":"100","position_left":"0","position_bottom":"0","position_right":"0","position_fixed":false,"animation_type":"fade","animation_speed":"350","animation_origin":"center top","overlay_zindex":false,"zindex":"1999999999"},"close":{"text":"X","button_delay":"0","overlay_click":false,"esc_press":false,"f4_press":false},"click_open":[]}}' id="pum-1038" role="dialog">
+
+	<div class="pum-container popmake theme-626 pum-responsive pum-responsive-small responsive size-small" id="popmake-1038">
+
+
+
+
+				<div class="pum-content popmake-content" tabindex="0">
+			<h5><strong>Your application has been successfully submitted.</strong></h5>
+		</div>
+
+
+							<button aria-label="Close" class="pum-close popmake-close" type="button">
+			X			</button>
+
+	</div>
+
+</div>
+<div aria-modal="false" class="pum pum-overlay pum-theme-626 pum-theme-default-theme popmake-overlay click_open" data-popmake='{"id":806,"slug":"get-quote-ninja-form-1","theme_id":626,"cookies":[],"triggers":[{"type":"click_open","settings":{"cookie_name":"","extra_selectors":"#get-quote"}}],"mobile_disabled":null,"tablet_disabled":null,"meta":{"display":{"stackable":false,"overlay_disabled":false,"scrollable_content":false,"disable_reposition":false,"size":"small","responsive_min_width":"0%","responsive_min_width_unit":false,"responsive_max_width":"100%","responsive_max_width_unit":false,"custom_width":"640px","custom_width_unit":false,"custom_height":"380px","custom_height_unit":false,"custom_height_auto":false,"location":"center top","position_from_trigger":false,"position_top":"5","position_left":"0","position_bottom":"0","position_right":"0","position_fixed":"1","animation_type":"fade","animation_speed":"350","animation_origin":"center top","overlay_zindex":false,"zindex":"1999999999"},"close":{"text":"x","button_delay":"0","overlay_click":false,"esc_press":"1","f4_press":false},"click_open":[]}}' id="pum-806" role="dialog">
+
+	<div class="pum-container popmake theme-626 pum-responsive pum-responsive-small responsive size-small pum-position-fixed" id="popmake-806">
+
+
+
+
+				<div class="pum-content popmake-content" tabindex="0">
+			<div class="getQuoteFooterForm"><noscript class="ninja-forms-noscript-message">
+	Notice: JavaScript is required for this content.</noscript>
+<div aria-describedby="nf-form-errors-1" aria-labelledby="nf-form-title-1" aria-live="polite" class="nf-form-cont" id="nf-form-1-cont" role="form">
+<span class="nf-form-title" id="nf-form-title-1">
+</span>
+<div class="nf-form-wrap ninja-forms-form-wrap">
+<div class="nf-response-msg"></div>
+<div class="nf-debug-msg"></div>
+<div class="nf-before-form"><nf-section>
+</nf-section></div>
+<div class="nf-form-layout"><form action="/mailer.php" data-form-type="quote" data-static-form="" method="post" siq_id="autopick_35vaujjvqh">
+<div>
+<div class="nf-before-form-content"><nf-section>
+<div class="nf-form-fields-required">Fields marked with an <span class="ninja-forms-req-symbol">*</span> are required</div>
+</nf-section></div>
+<div class="nf-form-content"><nf-fields-wrap><nf-field>
+<div class="nf-field-container textbox-container label-above" data-nf-field-type="textbox" data-testid="nf-field-first_name_1563943397984" id="nf-field-1-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap textbox-wrap" data-field-id="1" id="nf-field-1-wrap">
+<div class="nf-field-label">
+<label class="" for="nf-field-1" id="nf-label-field-1">
+						FIRST NAME <span class="ninja-forms-req-symbol">*</span>
+</label>
+</div>
+<div class="nf-field-element">
+<input aria-describedby="nf-error-1" aria-invalid="false" aria-labelledby="nf-label-field-1" aria-required="true" autocomplete="on" class="ninja-forms-field nf-element" id="nf-field-1" name="first_name" required="" type="text" value=""/>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-1" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container textbox-container label-above" data-nf-field-type="textbox" data-testid="nf-field-last_name_1559283400282" id="nf-field-5-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap textbox-wrap" data-field-id="5" id="nf-field-5-wrap">
+<div class="nf-field-label">
+<label class="" for="nf-field-5" id="nf-label-field-5">
+						LAST NAME <span class="ninja-forms-req-symbol">*</span>
+</label>
+</div>
+<div class="nf-field-element">
+<input aria-describedby="nf-error-5" aria-invalid="false" aria-labelledby="nf-label-field-5" aria-required="true" autocomplete="on" class="ninja-forms-field nf-element" id="nf-field-5" name="last_name" required="" type="text" value=""/>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-5" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container email-container label-above" data-nf-field-type="email" data-testid="nf-field-email_address_1559283539211" id="nf-field-2-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap email-wrap" data-field-id="2" id="nf-field-2-wrap">
+<div class="nf-field-label">
+<label class="" for="nf-field-2" id="nf-label-field-2">
+						EMAIL ADDRESS <span class="ninja-forms-req-symbol">*</span>
+</label>
+</div>
+<div class="nf-field-element">
+<input aria-describedby="nf-error-2" aria-invalid="false" aria-labelledby="nf-label-field-2" aria-required="true" autocomplete="email" class="ninja-forms-field nf-element" id="nf-field-2" name="email" required="" type="email" value=""/>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-2" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container phone-container label-above textbox-container" data-nf-field-type="phone" data-testid="nf-field-phone_number_1559283527941" id="nf-field-6-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap phone-wrap textbox-wrap" data-field-id="6" id="nf-field-6-wrap">
+<div class="nf-field-label">
+<label class="" for="nf-field-6" id="nf-label-field-6">
+						PHONE NUMBER <span class="ninja-forms-req-symbol">*</span>
+</label>
+</div>
+<div class="nf-field-element">
+<input aria-describedby="nf-error-6" aria-invalid="false" aria-labelledby="nf-label-field-6" aria-required="true" autocomplete="tel" class="ninja-forms-field nf-element" id="nf-field-6" name="phone" required="" type="tel" value=""/>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-6" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container city-container label-above" data-nf-field-type="city" data-testid="nf-field-company_name_1559283549845" id="nf-field-7-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap city-wrap" data-field-id="7" id="nf-field-7-wrap">
+<div class="nf-field-label">
+<label class="" for="nf-field-7" id="nf-label-field-7">
+						COMPANY NAME <span class="ninja-forms-req-symbol">*</span>
+</label>
+</div>
+<div class="nf-field-element">
+<input aria-describedby="nf-error-7" aria-invalid="false" aria-labelledby="nf-label-field-7" aria-required="true" autocomplete="address-level2" class="ninja-forms-field nf-element" id="nf-field-7" name="company" required="" type="text" value=""/>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-7" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container listcheckbox-container label-above list-container" data-nf-field-type="listcheckbox" data-testid="nf-field-lendperfect_1568792094489" id="nf-field-10-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap listcheckbox-wrap list-wrap list-checkbox-wrap" data-field-id="10" id="nf-field-10-wrap">
+<div class="nf-field-label">
+<span class="nf-label-span" id="nf-label-field-10">
+					LENDperfect
+
+			</span>
+</div>
+<div class="nf-field-element">
+<ul aria-describedby="nf-error-10">
+<li>
+<input aria-labelledby="nf-label-field-10 nf-label-field-10-0" class="ninja-forms-field nf-element" id="nf-field-10-0" name="lendperfect[]" role="checkbox" type="checkbox" value="los"/>
+<label class="" for="nf-field-10-0" id="nf-label-field-10-0">LOS</label>
+</li>
+<li>
+<input aria-labelledby="nf-label-field-10 nf-label-field-10-1" class="ninja-forms-field nf-element" id="nf-field-10-1" name="lendperfect[]" role="checkbox" type="checkbox" value="lms"/>
+<label class="" for="nf-field-10-1" id="nf-label-field-10-1">LMS</label>
+</li>
+<li>
+<input aria-labelledby="nf-label-field-10 nf-label-field-10-2" class="ninja-forms-field nf-element" id="nf-field-10-2" name="lendperfect[]" role="checkbox" type="checkbox" value="npa-and-monitoring"/>
+<label class="" for="nf-field-10-2" id="nf-label-field-10-2">NPA &amp; Monitoring </label>
+</li>
+<li>
+<input aria-labelledby="nf-label-field-10 nf-label-field-10-3" class="ninja-forms-field nf-element" id="nf-field-10-3" name="lendperfect[]" role="checkbox" type="checkbox" value="online-and-tab"/>
+<label class="" for="nf-field-10-3" id="nf-label-field-10-3">Online &amp; Tab</label>
+</li>
+</ul>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-10" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container listcheckbox-container label-above list-container" data-nf-field-type="listcheckbox" data-testid="nf-field-other_products_1559284624486" id="nf-field-12-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap listcheckbox-wrap list-wrap list-checkbox-wrap" data-field-id="12" id="nf-field-12-wrap">
+<div class="nf-field-label">
+<span class="nf-label-span" id="nf-label-field-12">
+					Other Products
+
+			</span>
+</div>
+<div class="nf-field-element">
+<ul aria-describedby="nf-error-12">
+<li>
+<input aria-labelledby="nf-label-field-12 nf-label-field-12-0" class="ninja-forms-field nf-element" id="nf-field-12-0" name="other_products[]" role="checkbox" type="checkbox" value="less-than-strong-greater-than-fund-less-than-strong-greater-than-less-than-i-greater-than-perfect-less-than-i-greater-than"/>
+<label class="" for="nf-field-12-0" id="nf-label-field-12-0"><strong>FUND</strong><i>perfect</i></label>
+</li>
+<li>
+<input aria-labelledby="nf-label-field-12 nf-label-field-12-1" class="ninja-forms-field nf-element" id="nf-field-12-1" name="other_products[]" role="checkbox" type="checkbox" value="connect-less-than-i-greater-than-perfect-less-than-i-greater-than"/>
+<label class="" for="nf-field-12-1" id="nf-label-field-12-1">CONNECT<i>perfect</i></label>
+</li>
+<li>
+<input aria-labelledby="nf-label-field-12 nf-label-field-12-2" class="ninja-forms-field nf-element" id="nf-field-12-2" name="other_products[]" role="checkbox" type="checkbox" value="safe"/>
+<label class="" for="nf-field-12-2" id="nf-label-field-12-2">SAFE</label>
+</li>
+<li>
+<input aria-labelledby="nf-label-field-12 nf-label-field-12-3" class="ninja-forms-field nf-element" id="nf-field-12-3" name="other_products[]" role="checkbox" type="checkbox" value="ccps"/>
+<label class="" for="nf-field-12-3" id="nf-label-field-12-3">CCPS</label>
+</li>
+</ul>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-12" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container listcheckbox-container label-above list-container" data-nf-field-type="listcheckbox" data-testid="nf-field-services_1559284599539" id="nf-field-15-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap listcheckbox-wrap list-wrap list-checkbox-wrap" data-field-id="15" id="nf-field-15-wrap">
+<div class="nf-field-label">
+<span class="nf-label-span" id="nf-label-field-15">
+					Services
+
+			</span>
+</div>
+<div class="nf-field-element">
+<ul aria-describedby="nf-error-15">
+<li>
+<input aria-labelledby="nf-label-field-15 nf-label-field-15-0" class="ninja-forms-field nf-element" id="nf-field-15-0" name="services[]" role="checkbox" type="checkbox" value="qa-and-amp-amp-testing"/>
+<label class="" for="nf-field-15-0" id="nf-label-field-15-0">QA &amp;amp; Testing</label>
+</li>
+<li>
+<input aria-labelledby="nf-label-field-15 nf-label-field-15-1" class="ninja-forms-field nf-element" id="nf-field-15-1" name="services[]" role="checkbox" type="checkbox" value="channel-sales"/>
+<label class="" for="nf-field-15-1" id="nf-label-field-15-1">Channel Sales</label>
+</li>
+</ul>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-15" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container hidden-container label-above" data-nf-field-type="hidden" data-testid="nf-field-subject_1571804287729" id="nf-field-102-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap hidden-wrap" data-field-id="102" id="nf-field-102-wrap">
+<div class="nf-field-label"></div>
+<div class="nf-field-element">
+<input class="ninja-forms-field nf-element" id="nf-field-102" name="nf-field-102" type="hidden" value="Careers"/>
+</div>
+<div class="nf-error-wrap"></div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-102" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container submit-container label-above textbox-container" data-nf-field-type="submit" data-testid="nf-field-get_quote_1559284542835" id="nf-field-4-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap submit-wrap textbox-wrap" data-field-id="4" id="nf-field-4-wrap">
+<div class="nf-field-label"></div>
+<div class="nf-field-element">
+<input class="ninja-forms-field nf-element" id="nf-field-4" type="submit" value="Get Quote"/>
+</div>
+<div class="nf-error-wrap"></div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-4" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field></nf-fields-wrap></div>
+<div class="nf-after-form-content"><nf-section>
+<div class="nf-form-errors" id="nf-form-errors-1" role="alert"><nf-errors></nf-errors></div>
+<div class="nf-form-hp"><nf-section>
+<label aria-hidden="true" for="nf-field-hp-1" id="nf-label-field-hp-1">
+		If you are a human seeing this field, please leave it empty.
+		<input aria-labelledby="nf-label-field-hp-1" class="nf-element nf-field-hp" id="nf-field-hp-1" name="website" type="text" value=""/>
+</label>
+</nf-section></div>
+</nf-section></div>
+</div>
+<div aria-live="polite" class="static-form-status" role="status"></div></form></div>
+<div class="nf-after-form"><nf-section>
+</nf-section></div>
+</div>
+</div>
+        <!-- That data is being printed as a workaround to page builders reordering the order of the scripts loaded-->
+
+        </div>
+		</div>
+
+
+							<button aria-label="Close" class="pum-close popmake-close" type="button">
+			x			</button>
+
+	</div>
+
+</div>
+<div aria-modal="false" class="pum pum-overlay pum-theme-626 pum-theme-default-theme popmake-overlay click_open" data-popmake='{"id":759,"slug":"request-a-demo-ninja-from3","theme_id":626,"cookies":[],"triggers":[{"type":"click_open","settings":{"cookie_name":"","extra_selectors":"#request-demo"}}],"mobile_disabled":null,"tablet_disabled":null,"meta":{"display":{"stackable":false,"overlay_disabled":false,"scrollable_content":false,"disable_reposition":false,"size":"small","responsive_min_width":"0%","responsive_min_width_unit":false,"responsive_max_width":"100%","responsive_max_width_unit":false,"custom_width":"640px","custom_width_unit":false,"custom_height":"380px","custom_height_unit":false,"custom_height_auto":false,"location":"center top","position_from_trigger":false,"position_top":"10","position_left":"0","position_bottom":"0","position_right":"0","position_fixed":"1","animation_type":"fade","animation_speed":"350","animation_origin":"center top","overlay_zindex":false,"zindex":"1999999999"},"close":{"text":"X","button_delay":"0","overlay_click":false,"esc_press":"1","f4_press":false},"click_open":[]}}' id="pum-759" role="dialog">
+
+	<div class="pum-container popmake theme-626 pum-responsive pum-responsive-small responsive size-small pum-position-fixed" id="popmake-759">
+
+
+
+
+				<div class="pum-content popmake-content" tabindex="0">
+			<div class="ninjaFormCustomStyle"><noscript class="ninja-forms-noscript-message">
+	Notice: JavaScript is required for this content.</noscript>
+<div aria-describedby="nf-form-errors-3" aria-labelledby="nf-form-title-3" aria-live="polite" class="nf-form-cont" id="nf-form-3-cont" role="form">
+<span class="nf-form-title" id="nf-form-title-3">
+</span>
+<div class="nf-form-wrap ninja-forms-form-wrap">
+<div class="nf-response-msg"></div>
+<div class="nf-debug-msg"></div>
+<div class="nf-before-form"><nf-section>
+</nf-section></div>
+<div class="nf-form-layout"><form action="/mailer.php" data-form-type="demo" data-static-form="" method="post" siq_id="autopick_vo3pnrw97d">
+<div>
+<div class="nf-before-form-content"><nf-section>
+<div class="nf-form-fields-required">Fields marked with an * are required</div>
+</nf-section></div>
+<div class="nf-form-content"><nf-fields-wrap><nf-field>
+<div class="nf-field-container textbox-container label-above" data-nf-field-type="textbox" data-testid="nf-field-first_name_1559283359180" id="nf-field-20-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap textbox-wrap" data-field-id="20" id="nf-field-20-wrap">
+<div class="nf-field-label">
+<label class="" for="nf-field-20" id="nf-label-field-20">
+						FIRST NAME <span class="ninja-forms-req-symbol">*</span>
+</label>
+</div>
+<div class="nf-field-element">
+<input aria-describedby="nf-error-20" aria-invalid="false" aria-labelledby="nf-label-field-20" aria-required="true" autocomplete="on" class="ninja-forms-field nf-element" id="nf-field-20" name="first_name" required="" type="text" value=""/>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-20" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container textbox-container label-above" data-nf-field-type="textbox" data-testid="nf-field-last_name_1559283400282" id="nf-field-24-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap textbox-wrap" data-field-id="24" id="nf-field-24-wrap">
+<div class="nf-field-label">
+<label class="" for="nf-field-24" id="nf-label-field-24">
+						LAST NAME <span class="ninja-forms-req-symbol">*</span>
+</label>
+</div>
+<div class="nf-field-element">
+<input aria-describedby="nf-error-24" aria-invalid="false" aria-labelledby="nf-label-field-24" aria-required="true" autocomplete="on" class="ninja-forms-field nf-element" id="nf-field-24" name="last_name" required="" type="text" value=""/>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-24" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container email-container label-above" data-nf-field-type="email" data-testid="nf-field-email_address_1559283539211" id="nf-field-21-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap email-wrap" data-field-id="21" id="nf-field-21-wrap">
+<div class="nf-field-label">
+<label class="" for="nf-field-21" id="nf-label-field-21">
+						EMAIL ADDRESS <span class="ninja-forms-req-symbol">*</span>
+</label>
+</div>
+<div class="nf-field-element">
+<input aria-describedby="nf-error-21" aria-invalid="false" aria-labelledby="nf-label-field-21" aria-required="true" autocomplete="email" class="ninja-forms-field nf-element" id="nf-field-21" name="email" required="" type="email" value=""/>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-21" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container phone-container label-above textbox-container" data-nf-field-type="phone" data-testid="nf-field-phone_number_1559283527941" id="nf-field-25-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap phone-wrap textbox-wrap" data-field-id="25" id="nf-field-25-wrap">
+<div class="nf-field-label">
+<label class="" for="nf-field-25" id="nf-label-field-25">
+						PHONE NUMBER <span class="ninja-forms-req-symbol">*</span>
+</label>
+</div>
+<div class="nf-field-element">
+<input aria-describedby="nf-error-25" aria-invalid="false" aria-labelledby="nf-label-field-25" aria-required="true" autocomplete="tel" class="ninja-forms-field nf-element" id="nf-field-25" name="phone" required="" type="tel" value=""/>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-25" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container city-container label-above" data-nf-field-type="city" data-testid="nf-field-company_name_1559283549845" id="nf-field-26-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap city-wrap" data-field-id="26" id="nf-field-26-wrap">
+<div class="nf-field-label">
+<label class="" for="nf-field-26" id="nf-label-field-26">
+						COMPANY NAME <span class="ninja-forms-req-symbol">*</span>
+</label>
+</div>
+<div class="nf-field-element">
+<input aria-describedby="nf-error-26" aria-invalid="false" aria-labelledby="nf-label-field-26" aria-required="true" autocomplete="address-level2" class="ninja-forms-field nf-element" id="nf-field-26" name="company" required="" type="text" value=""/>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-26" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container textarea-container label-above" data-nf-field-type="textarea" data-testid="nf-field-comment_1559304595116" id="nf-field-32-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap textarea-wrap" data-field-id="32" id="nf-field-32-wrap">
+<div class="nf-field-label">
+<label class="" for="nf-field-32" id="nf-label-field-32">
+						COMMENT <span class="ninja-forms-req-symbol">*</span>
+</label>
+</div>
+<div class="nf-field-element">
+<textarea aria-describedby="nf-error-32" aria-invalid="false" aria-labelledby="nf-label-field-32" aria-required="true" autocomplete="on" class="ninja-forms-field request-demo-textarea nf-element" id="nf-field-32" name="message" required=""></textarea>
+</div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-32" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container hidden-container label-above" data-nf-field-type="hidden" data-testid="nf-field-email_subject" id="nf-field-73-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap hidden-wrap" data-field-id="73" id="nf-field-73-wrap">
+<div class="nf-field-label"></div>
+<div class="nf-field-element">
+<input class="ninja-forms-field nf-element" id="nf-field-73" name="nf-field-73" type="hidden" value="Careers"/>
+</div>
+<div class="nf-error-wrap"></div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-73" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field><nf-field>
+<div class="nf-field-container submit-container label-above textbox-container" data-nf-field-type="submit" data-testid="nf-field-submit_1559304563557" id="nf-field-23-container">
+<div class="nf-before-field"><nf-section>
+</nf-section></div>
+<div class="nf-field"><div class="field-wrap submit-wrap textbox-wrap" data-field-id="23" id="nf-field-23-wrap">
+<div class="nf-field-label"></div>
+<div class="nf-field-element">
+<input class="ninja-forms-field nf-element" id="nf-field-23" type="submit" value="SUBMIT"/>
+</div>
+<div class="nf-error-wrap"></div>
+</div></div>
+<div class="nf-after-field"><nf-section>
+<div class="nf-input-limit"></div>
+<div aria-live="assertive" class="nf-error-wrap nf-error" id="nf-error-23" role="alert"></div>
+</nf-section></div>
+</div>
+</nf-field></nf-fields-wrap></div>
+<div class="nf-after-form-content"><nf-section>
+<div class="nf-form-errors" id="nf-form-errors-3" role="alert"><nf-errors></nf-errors></div>
+<div class="nf-form-hp"><nf-section>
+<label aria-hidden="true" for="nf-field-hp-3" id="nf-label-field-hp-3">
+		If you are a human seeing this field, please leave it empty.
+		<input aria-labelledby="nf-label-field-hp-3" class="nf-element nf-field-hp" id="nf-field-hp-3" name="website" type="text" value=""/>
+</label>
+</nf-section></div>
+</nf-section></div>
+</div>
+<div aria-live="polite" class="static-form-status" role="status"></div></form></div>
+<div class="nf-after-form"><nf-section>
+</nf-section></div>
+</div>
+</div>
+        <!-- That data is being printed as a workaround to page builders reordering the order of the scripts loaded-->
+
+        </div>
+<style></style>
+		</div>
+
+
+							<button aria-label="Close" class="pum-close popmake-close" type="button">
+			X			</button>
+
+	</div>
+
+</div>
+
+
+<script>
+jQuery(document).ready(function() {
+    var isMobile = {
+        Android: function() {
+            return navigator.userAgent.match(/Android/i);
+        },
+        BlackBerry: function() {
+            return navigator.userAgent.match(/BlackBerry/i);
+        },
+        iOS: function() {
+            return navigator.userAgent.match(/iPhone|iPad|iPod/i);
+        },
+        Opera: function() {
+            return navigator.userAgent.match(/Opera Mini/i);
+        },
+        Windows: function() {
+            return navigator.userAgent.match(/IEMobile/i);
+        },
+        any: function() {
+            return (isMobile.Android() || isMobile.BlackBerry() || isMobile.iOS() || isMobile.Opera() ||
+                isMobile.Windows());
+        }
+    };
+
+    if (isMobile.any()) {
+        var scrollDestination = 7000;
+    } else {
+        var scrollDestination = 1750;
+    }
+    console.log(scrollDestination);
+    var scrollSection = 0;
+    jQuery(window).scroll(function() {
+        console.log(jQuery(this).scrollTop());
+        if (jQuery(this).scrollTop() > scrollDestination && scrollSection == 0) {
+            scrollSection = 1;
+            jQuery('.Count .fl-heading-text').each(function() {
+                jQuery(this).prop('Counter', 0).animate({
+                    Counter: jQuery(this).text().replace('+', '')
+                }, {
+                    duration: 2000,
+                    easing: 'swing',
+                    step: function(now) {
+                        jQuery(this).text(Math.ceil(now) + '+');
+                    }
+                });
+            });
+        }
+    });
+});
+/***menu item css***/
+jQuery(function() {
+    jQuery('#menu-primary-1 li .menu-item').hover(function() {
+
+        jQuery(this).find('i:first').addClass('whiteText');
+    }, function() {
+        jQuery(this).find('i:first').removeClass('whiteText');
+    });
+});
+/**Add Dynamic Email Subject to Ninja Form (Request for Demo)**/
+jQuery(document).on('click', '.saiDBtn', function() {
+
+    /**Only for Home Page Slider */
+
+    var emailSubj = jQuery(this).attr('subject');
+
+    if (emailSubj != '') {
+        jQuery('#nf-field-73').val('').val(emailSubj).trigger('change');
+        jQuery('#nf-field-73_1').val('').val(emailSubj).trigger('change');
+        console.log(emailSubj);
+    } else {
+        emailSubj = jQuery('.homeheading').find('.fl-heading-text').html();
+        jQuery('#nf-field-73').val('').val(emailSubj).trigger('change');
+        jQuery('#nf-field-73_1').val('').val(emailSubj).trigger('change');
+    }
+
+    console.log('Val:' + jQuery('#nf-field-73').val());
+});
+
+//Works for single Page
+jQuery(document).on('click', '.fl-button-lightbox', function() {
+    var emailSubj = 'Key ingredients to reduce NPA';
+
+    if (emailSubj != '' || emailSubj != undefined) {
+        jQuery('#nf-field-73_1').val(emailSubj).trigger('change');
+    }
+
+});
+</script>
+
+
+<script>
+document.addEventListener(
+'cookieyes_consent_update',
+function(event){
+
+if(event.detail.accepted.includes('analytics')){
+loadGTM();
+}
+
+});
+</script>
+
+<script id="fl-builder-layout-3605-js" src="/assets/reference/wp-content/uploads/bb-plugin/cache/3605-layout.js"></script>
+
+
+
+
+
+
+<script id="bootstrap-bundle-js" src="/assets/reference/external/cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script id="owlcarousel-js" src="/assets/reference/external/cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script id="aosanimation-js" src="/assets/reference/external/unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script id="custom-scripts-js" src="/assets/reference/wp-content/themes/bb-theme-child/custom.js"></script>
+<script id="chaty-front-end-js-extra">
+var chaty_settings = {"ajax_url":"https://sysarcinfomatix.com/wp-admin/admin-ajax.php","analytics":"0","capture_analytics":"0","token":"8624932a32","chaty_widgets":[{"id":0,"identifier":0,"settings":{"cta_type":"simple-view","cta_body":"","cta_head":"","cta_head_bg_color":"","cta_head_text_color":"","show_close_button":1,"position":"right","custom_position":1,"bottom_spacing":"25","side_spacing":"25","icon_view":"vertical","default_state":"click","cta_text":"","cta_text_color":"#333333","cta_bg_color":"#ffffff","show_cta":"first_click","is_pending_mesg_enabled":"off","pending_mesg_count":"1","pending_mesg_count_color":"#ffffff","pending_mesg_count_bgcolor":"#dd0000","widget_icon":"chat-base","widget_icon_url":"","font_family":"","widget_size":"56","custom_widget_size":"56","is_google_analytics_enabled":0,"close_text":"Hide","widget_color":"#000000","widget_icon_color":"#ffffff","widget_rgb_color":"0,0,0","has_custom_css":0,"custom_css":"","widget_token":"b588da9c28","widget_index":"","attention_effect":"jump"},"triggers":{"has_time_delay":1,"time_delay":"2","exit_intent":0,"has_display_after_page_scroll":0,"display_after_page_scroll":"0","auto_hide_widget":0,"hide_after":0,"show_on_pages_rules":[],"time_diff":0,"has_date_scheduling_rules":0,"date_scheduling_rules":{"start_date_time":"","end_date_time":""},"date_scheduling_rules_timezone":0,"day_hours_scheduling_rules_timezone":0,"has_day_hours_scheduling_rules":[],"day_hours_scheduling_rules":[],"day_time_diff":0,"show_on_direct_visit":0,"show_on_referrer_social_network":0,"show_on_referrer_search_engines":0,"show_on_referrer_google_ads":0,"show_on_referrer_urls":[],"has_show_on_specific_referrer_urls":0,"has_traffic_source":0,"has_countries":0,"countries":[],"has_target_rules":0},"channels":[{"channel":"Whatsapp","value":"917200369162","hover_text":"","chatway_position":"","svg_icon":"\u003Csvg width=\"39\" height=\"39\" viewBox=\"0 0 39 39\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003E\u003Ccircle class=\"color-element\" cx=\"19.4395\" cy=\"19.4395\" r=\"19.4395\" fill=\"#49E670\"/\u003E\u003Cpath d=\"M12.9821 10.1115C12.7029 10.7767 11.5862 11.442 10.7486 11.575C10.1902 11.7081 9.35269 11.8411 6.84003 10.7767C3.48981 9.44628 1.39593 6.25317 1.25634 6.12012C1.11674 5.85403 2.13001e-06 4.39053 2.13001e-06 2.92702C2.13001e-06 1.46351 0.83755 0.665231 1.11673 0.399139C1.39592 0.133046 1.8147 1.01506e-06 2.23348 1.01506e-06C2.37307 1.01506e-06 2.51267 1.01506e-06 2.65226 1.01506e-06C2.93144 1.01506e-06 3.21063 -2.02219e-06 3.35022 0.532183C3.62941 1.19741 4.32736 2.66092 4.32736 2.79397C4.46696 2.92702 4.46696 3.19311 4.32736 3.32616C4.18777 3.59225 4.18777 3.59224 3.90858 3.85834C3.76899 3.99138 3.6294 4.12443 3.48981 4.39052C3.35022 4.52357 3.21063 4.78966 3.35022 5.05576C3.48981 5.32185 4.18777 6.38622 5.16491 7.18449C6.42125 8.24886 7.39839 8.51496 7.81717 8.78105C8.09636 8.91409 8.37554 8.9141 8.65472 8.648C8.93391 8.38191 9.21309 7.98277 9.49228 7.58363C9.77146 7.31754 10.0507 7.1845 10.3298 7.31754C10.609 7.45059 12.2841 8.11582 12.5633 8.38191C12.8425 8.51496 13.1217 8.648 13.1217 8.78105C13.1217 8.78105 13.1217 9.44628 12.9821 10.1115Z\" transform=\"translate(12.9597 12.9597)\" fill=\"#FAFAFA\"/\u003E\u003Cpath d=\"M0.196998 23.295L0.131434 23.4862L0.323216 23.4223L5.52771 21.6875C7.4273 22.8471 9.47325 23.4274 11.6637 23.4274C18.134 23.4274 23.4274 18.134 23.4274 11.6637C23.4274 5.19344 18.134 -0.1 11.6637 -0.1C5.19344 -0.1 -0.1 5.19344 -0.1 11.6637C-0.1 13.9996 0.624492 16.3352 1.93021 18.2398L0.196998 23.295ZM5.87658 19.8847L5.84025 19.8665L5.80154 19.8788L2.78138 20.8398L3.73978 17.9646L3.75932 17.906L3.71562 17.8623L3.43104 17.5777C2.27704 15.8437 1.55796 13.8245 1.55796 11.6637C1.55796 6.03288 6.03288 1.55796 11.6637 1.55796C17.2945 1.55796 21.7695 6.03288 21.7695 11.6637C21.7695 17.2945 17.2945 21.7695 11.6637 21.7695C9.64222 21.7695 7.76778 21.1921 6.18227 20.039L6.17557 20.0342L6.16817 20.0305L5.87658 19.8847Z\" transform=\"translate(7.7758 7.77582)\" fill=\"white\" stroke=\"white\" stroke-width=\"0.2\"/\u003E\u003C/svg\u003E","is_desktop":1,"is_mobile":1,"icon_color":"#49E670","icon_rgb_color":"73,230,112","channel_type":"Whatsapp","custom_image_url":"","order":"","pre_set_message":"","is_use_web_version":"1","is_open_new_tab":"1","is_default_open":"0","has_welcome_message":"0","emoji_picker":"1","input_placeholder":"Write your message...","chat_welcome_message":"\u003Cp\u003EHow can I help you? :)\u003C/p\u003E","wp_popup_headline":"Let&#039;s chat on WhatsApp","wp_popup_nickname":"","wp_popup_profile":"","wp_popup_head_bg_color":"#4AA485","qr_code_image_url":"","mail_subject":"","channel_account_type":"personal","contact_form_settings":[],"contact_fields":[],"url":"https://web.whatsapp.com/send?phone=917200369162","mobile_target":"","desktop_target":"_blank","target":"_blank","is_agent":0,"agent_data":[],"header_text":"","header_sub_text":"","header_bg_color":"","header_text_color":"","widget_token":"b588da9c28","widget_index":"","click_event":"","viber_url":""}]}],"data_analytics_settings":"off","lang":{"whatsapp_label":"WhatsApp Message","hide_whatsapp_form":"Hide WhatsApp Form","emoji_picker":"Show Emojis"},"has_chatway":""};
+//# sourceURL=chaty-front-end-js-extra
+</script>
+<script defer="" id="chaty-front-end-js" src="/assets/reference/wp-content/plugins/chaty/dist/js/script.js"></script>
+<script defer="" id="chaty-mail-check-js" src="/assets/reference/wp-content/plugins/chaty/admin/assets/js/mailcheck.js"></script>
+<script id="jquery-ui-core-js" src="/assets/reference/wp-includes/js/jquery/ui/core.min.js"></script>
+<script id="popup-maker-site-js-extra">
+var pum_vars = {"version":"1.25.0","pm_dir_url":"/assets/reference/wp-content/plugins/popup-maker/","ajaxurl":"https://sysarcinfomatix.com/wp-admin/admin-ajax.php","restapi":"https://sysarcinfomatix.com/wp-json/pum/v1","rest_nonce":null,"default_theme":"626","debug_mode":"","disable_tracking":"","disable_url_params":"","home_url":"/","message_position":"top","core_sub_forms_enabled":"1","popups":[],"cookie_domain":"","paramNames":{"popup_id":"pid","cta":"cta","notrack":"notrack"},"analytics_enabled":"1","analytics_route":"analytics","analytics_api":"https://sysarcinfomatix.com/wp-json/pum/v1"};
+var pum_sub_vars = {"ajaxurl":"https://sysarcinfomatix.com/wp-admin/admin-ajax.php","message_position":"top"};
+var pum_popups = {"pum-1038":{"triggers":[],"cookies":[],"disable_on_mobile":false,"disable_on_tablet":false,"explain":null,"type_section":null,"theme_id":"626","size":"small","responsive_min_width":"0%","responsive_max_width":"100%","custom_width":"640px","custom_height_auto":false,"custom_height":"380px","scrollable_content":false,"animation_type":"fade","animation_speed":"350","animation_origin":"center top","open_sound":"none","custom_sound":"","location":"center top","position_top":"100","position_bottom":"0","position_left":"0","position_right":"0","position_from_trigger":false,"position_fixed":false,"overlay_disabled":false,"stackable":false,"disable_reposition":false,"zindex":"1999999999","close_button_delay":"0","close_on_form_submission":false,"close_on_form_submission_delay":"0","close_on_overlay_click":false,"close_on_esc_press":false,"close_on_f4_press":false,"disable_form_reopen":false,"disable_accessibility":false,"atc_promotion":null,"fi_promotion":null,"theme_slug":"default-theme","id":1038,"slug":"thanks-for-applying-wish-you-the-best"},"pum-806":{"triggers":[{"type":"click_open","settings":{"cookie_name":"","extra_selectors":"#get-quote"}}],"cookies":[],"disable_on_mobile":false,"disable_on_tablet":false,"explain":null,"type_section":null,"theme_id":"626","size":"small","responsive_min_width":"0%","responsive_max_width":"100%","custom_width":"640px","custom_height_auto":false,"custom_height":"380px","scrollable_content":false,"animation_type":"fade","animation_speed":"350","animation_origin":"center top","open_sound":"none","custom_sound":"","location":"center top","position_top":"5","position_bottom":"0","position_left":"0","position_right":"0","position_from_trigger":false,"position_fixed":true,"overlay_disabled":false,"stackable":false,"disable_reposition":false,"zindex":"1999999999","close_button_delay":"0","close_on_form_submission":false,"close_on_form_submission_delay":"0","close_on_overlay_click":false,"close_on_esc_press":true,"close_on_f4_press":false,"disable_form_reopen":false,"disable_accessibility":false,"theme_slug":"default-theme","id":806,"slug":"get-quote-ninja-form-1"},"pum-759":{"triggers":[{"type":"click_open","settings":{"cookie_name":"","extra_selectors":"#request-demo"}}],"cookies":[],"disable_on_mobile":false,"disable_on_tablet":false,"explain":null,"type_section":null,"theme_id":"626","size":"small","responsive_min_width":"0%","responsive_max_width":"100%","custom_width":"640px","custom_height_auto":false,"custom_height":"380px","scrollable_content":false,"animation_type":"fade","animation_speed":"350","animation_origin":"center top","open_sound":"none","custom_sound":"","location":"center top","position_top":"10","position_bottom":"0","position_left":"0","position_right":"0","position_from_trigger":false,"position_fixed":true,"overlay_disabled":false,"stackable":false,"disable_reposition":false,"zindex":"1999999999","close_button_delay":"0","close_on_form_submission":false,"close_on_form_submission_delay":"0","close_on_overlay_click":false,"close_on_esc_press":true,"close_on_f4_press":false,"disable_form_reopen":false,"disable_accessibility":false,"theme_slug":"default-theme","id":759,"slug":"request-a-demo-ninja-from3"}};
+//# sourceURL=popup-maker-site-js-extra
+</script>
+<script id="popup-maker-site-js" src="/assets/reference/wp-content/uploads/pum/pum-site-scripts.js"></script>
+<script id="hoverIntent-js" src="/assets/reference/wp-includes/js/hoverIntent.min.js"></script>
+<script id="megamenu-js" src="/assets/reference/wp-content/plugins/megamenu/js/maxmegamenu.min.js"></script>
+<script id="jquery-throttle-js" src="/assets/reference/wp-content/plugins/bb-plugin/js/jquery.ba-throttle-debounce.min.js"></script>
+<script id="jquery-magnificpopup-js" src="/assets/reference/wp-content/plugins/bb-plugin/js/jquery.magnificpopup.min.js"></script>
+<script id="fl-automator-js-extra">
+var themeopts = {"medium_breakpoint":"992","mobile_breakpoint":"768"};
+//# sourceURL=fl-automator-js-extra
+</script>
+<script id="fl-automator-js" src="/assets/reference/wp-content/themes/bb-theme/js/theme.min.js"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://sysarcinfomatix.com/wp-includes/js/wp-emoji-release.min.js"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://sysarcinfomatix.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Rich Text Editor Templates -->
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/js/static-site.js"></script></body></html>

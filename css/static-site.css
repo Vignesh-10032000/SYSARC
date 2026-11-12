@@ -1,0 +1,45 @@
+@import url('responsive-menu-local.css');
+
+/* Preserve the inline icon sizing applied by the reference site's emoji runtime. */
+img.wp-smiley,
+img.emoji {
+  display: inline !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: 1em !important;
+  width: 1em !important;
+  margin: 0 .07em !important;
+  vertical-align: -.1em !important;
+  background: none !important;
+  padding: 0 !important;
+}
+
+/* Footer block columns need their layout rules even without the WordPress runtime.
+   Keep these rules inside the footer so page-content grids cannot be affected. */
+footer.footerSec .wp-block-columns {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap !important;
+  align-items: normal !important;
+  gap: 24px;
+  margin-bottom: 1.75em;
+}
+footer.footerSec .wp-block-column {
+  flex-grow: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+@media (min-width: 782px) {
+  footer.footerSec .wp-block-columns {
+    flex-wrap: nowrap !important;
+  }
+  footer.footerSec .wp-block-columns > .wp-block-column {
+    flex-basis: 0;
+  }
+}
+@media (max-width: 781px) {
+  footer.footerSec .wp-block-columns > .wp-block-column {
+    flex-basis: 100% !important;
+  }
+}

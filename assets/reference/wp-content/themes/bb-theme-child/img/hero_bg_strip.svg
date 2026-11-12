@@ -1,0 +1,24 @@
+<svg width="475" height="568" viewBox="0 0 475 568" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g style="mix-blend-mode:luminosity" opacity="0.42" clip-path="url(#clip0_328_1415)">
+<path opacity="0.6" d="M396.323 108.977L438.7 158.761L-40.1772 567.631L-82.5537 517.847L396.323 108.977Z" fill="url(#paint0_linear_328_1415)" fill-opacity="0.38"/>
+<path opacity="0.6" d="M319.443 3.10534L361.82 52.8892L-117.057 461.759L-159.433 411.975L319.443 3.10534Z" fill="url(#paint1_linear_328_1415)"/>
+<path opacity="0.6" d="M432.623 -8.00006L475 41.7838L-3.8768 450.654L-46.2533 400.87L432.623 -8.00006Z" fill="url(#paint2_linear_328_1415)" fill-opacity="0.68"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_328_1415" x1="456.693" y1="116.336" x2="-121.525" y2="226.131" gradientUnits="userSpaceOnUse">
+<stop offset="0.259064" stop-color="#B47BFF" stop-opacity="0"/>
+<stop offset="1" stop-color="#B47BFF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_328_1415" x1="379.812" y1="10.4643" x2="-198.405" y2="120.259" gradientUnits="userSpaceOnUse">
+<stop offset="0.259064" stop-color="#B47BFF" stop-opacity="0"/>
+<stop offset="1" stop-color="#B47BFF"/>
+</linearGradient>
+<linearGradient id="paint2_linear_328_1415" x1="492.993" y1="-0.640704" x2="-85.2247" y2="109.155" gradientUnits="userSpaceOnUse">
+<stop offset="0.259064" stop-color="#B47BFF" stop-opacity="0"/>
+<stop offset="1" stop-color="#B47BFF"/>
+</linearGradient>
+<clipPath id="clip0_328_1415">
+<rect width="635" height="576" fill="white" transform="matrix(-1 0 0 1 475 -8)"/>
+</clipPath>
+</defs>
+</svg>
