@@ -12,39 +12,76 @@
   --sysarc-navy: #3b4a5c;
   --sysarc-navy-dark: #0b2341;
   --sysarc-navy-btn: #0e456e;
+  --sysarc-navy-btn-hv: #125788;
   --sysarc-plum: #5e1d46;
   --sysarc-plum-dark: #441232;
+  --sysarc-plum-hv: #8d4471;
   --sysarc-cyan: #00b4d8;
   --sysarc-badge-bg: #fae1f1;
-  --sysarc-badge-border: #c47caa;
+  --sysarc-badge-border: #fae1f1;
   --sysarc-acc-border: #dfe2ed;
-  --sysarc-text-body: #495057;
+  --sysarc-text-body: #3b4a5c;
   --sysarc-text-muted: #6c757d;
   --sysarc-card-bg: #ffffff;
 }
 
+body {
+  font-family: 'Ilisarniq', sans-serif !important;
+  color: var(--sysarc-text-body);
+}
+
 /* --------------------------------------------------------------------------
-   2. HERO BANNER
+   2. HERO BANNER (.innerPageHero.loanManagementBanner)
    -------------------------------------------------------------------------- */
 .innerPageHero.loanManagementBanner {
-  background-color: #0c1a30;
+  background-color: #0c1a30 !important;
   background-image: url('../images/loan_management_bg.jpg') !important;
   background-repeat: no-repeat !important;
   background-position: right center !important;
   background-size: cover !important;
-  min-height: 380px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  padding: 60px 0 65px 0;
+  min-height: 500px !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+  padding: 60px 0 65px 0 !important;
+  overflow: hidden;
+}
+
+.innerPageHero.loanManagementBanner::before {
+  content: "";
+  background: url("../images/hero_bg_strip.svg") no-repeat center top;
+  position: absolute;
+  bottom: 15px;
+  width: 380px;
+  left: 0;
+  height: 500px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.innerPageHero.loanManagementBanner::after {
+  content: "";
+  background: url("../images/white-wave-bg.svg") no-repeat top center;
+  background-size: 105% !important;
+  position: absolute;
+  bottom: -3px;
+  width: 100%;
+  left: 0;
+  height: 4rem;
+  transform: rotate(180deg);
+  z-index: 9;
+  pointer-events: none;
 }
 
 .innerPageHero.loanManagementBanner h1 {
-  font-size: 2.75rem;
-  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 2.8rem) !important;
+  font-weight: 400 !important;
   color: #ffffff !important;
-  line-height: 1.25;
-  margin-bottom: 18px;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 1.5rem !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  max-width: 700px;
 }
 
 .innerPageHero.loanManagementBanner h1 em {
@@ -54,117 +91,426 @@
 }
 
 .innerPageHero.loanManagementBanner p {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 1.05rem;
-  line-height: 1.6;
-  margin-bottom: 25px;
-  max-width: 680px;
+  color: #ffffff !important;
+  font-size: 1.125rem !important;
+  font-weight: 300 !important;
+  line-height: 1.6 !important;
+  margin-bottom: 25px !important;
+  max-width: 600px !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.innerPageHero.loanManagementBanner .btn-hero-primary,
+.innerPageHero.loanManagementBanner .fl-button {
+  font-size: 1rem !important;
+  line-height: 20px !important;
+  padding: 8px 16px 11.2px !important;
+  border: 1px solid #ffffff !important;
+  background-color: var(--sysarc-plum, #5e1d46) !important;
+  color: #ffffff !important;
+  border-radius: 100px !important;
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 400 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  transition: all 0.3s ease;
+  min-width: 150px;
+  text-align: center;
+}
+
+.innerPageHero.loanManagementBanner .btn-hero-primary:hover,
+.innerPageHero.loanManagementBanner .fl-button:hover {
+  background-color: var(--sysarc-plum-hv, #8d4471) !important;
+  color: #ffffff !important;
 }
 
 /* --------------------------------------------------------------------------
-   3. PRODUCT HIGHLIGHT / WHAT MAKES LMS STAND OUT (.faqSecLight)
+   3. LENDperfect LOAN MANAGEMENT SYSTEM (.loanManageSystem)
+   -------------------------------------------------------------------------- */
+.loanManageSystem {
+  background: linear-gradient(160deg, #ffffff, #ffffff, #ffffff, #eceffd, #fdeeef) !important;
+  padding: 45px 0 120px 0 !important;
+  position: relative !important;
+}
+
+.loanManageSystem::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  background: url("../images/white-wave-bg.svg") no-repeat top center;
+  width: 100%;
+  height: 4.5rem;
+  background-size: 103%;
+  transform: rotate(180deg);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.loanManageSystem .section-title h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem) !important;
+  font-weight: 400 !important;
+  color: var(--sysarc-navy, #3b4a5c) !important;
+  line-height: 1.25 !important;
+  margin-bottom: 16px !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  text-align: center;
+}
+
+.loanManageSystem .section-title h2 strong,
+.loanManageSystem .section-title h2 .primaryText {
+  font-weight: 600 !important;
+  color: var(--sysarc-navy, #3b4a5c) !important;
+}
+
+.loanManageSystem .section-title h2 .perfectTxt {
+  font-style: italic !important;
+  color: var(--sysarc-plum, #5e1d46) !important;
+  font-weight: 400 !important;
+}
+
+.loanManageSystem .productSlider {
+  margin-top: 26px;
+}
+
+.loanManageSystem .tablet-mockup-wrapper {
+  max-width: 656px;
+  margin: 0 auto;
+}
+
+.loanManageSystem .productScreensData {
+  padding-top: 20px;
+}
+
+.loanManageSystem .productScreensData p {
+  text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  line-height: 1.6;
+  color: var(--sysarc-navy, #3b4a5c);
+  font-size: 0.9375rem;
+  margin-bottom: 1rem;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.loanManageSystem .productScreensData p strong {
+  font-weight: 600;
+}
+
+.loanManageSystem .productScreensData p .perfectTxt {
+  font-style: italic;
+  color: var(--sysarc-plum, #5e1d46);
+}
+
+.loanManageSystem .lmsFundImg img {
+  max-width: 290px;
+  height: auto;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   4. BUSINESS BENEFITS (.bussinessBenefitsSec.loanManagementBenefits)
+   -------------------------------------------------------------------------- */
+.bussinessBenefitsSec.loanManagementBenefits {
+  padding: 20px 0 50px 0 !important;
+  background: #ffffff !important;
+}
+
+.badge.primary-badge,
+.primary-badge {
+  background-color: var(--sysarc-badge-bg, #fae1f1) !important;
+  color: var(--sysarc-navy, #3b4a5c) !important;
+  border-radius: 100px !important;
+  padding: 6.4px 12.8px 9.6px !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  display: inline-block !important;
+  margin-bottom: 12px !important;
+  border: none !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.loanManagementBenefits .section-title h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem) !important;
+  font-weight: 400 !important;
+  color: var(--sysarc-navy, #3b4a5c) !important;
+  line-height: 1.25 !important;
+  margin-bottom: 8px !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.loanManagementBenefits .section-title h2 span {
+  color: var(--sysarc-plum, #5e1d46);
+}
+
+.loanManagementBenefits .section-title p {
+  font-size: 1rem;
+  color: var(--sysarc-navy, #3b4a5c);
+  max-width: 760px;
+  margin: 0 auto 30px auto;
+  line-height: 1.6;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.businessCard {
+  box-shadow: 7px 8px rgba(229, 232, 250, 0.702) !important;
+  border: 2px solid #dee1f3 !important;
+  padding: 20px !important;
+  border-radius: 12px !important;
+  height: 100% !important;
+  cursor: pointer;
+  background: #ffffff;
+  transition: all 0.3s ease-in-out;
+}
+
+.businessCard:hover {
+  background-color: rgba(237, 239, 251, 0.443) !important;
+  transform: translateY(-10px) !important;
+}
+
+.businessCard .icon {
+  width: 60px;
+  height: 60px;
+  border: 1px solid #e2e5f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.businessCard .icon img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.businessCard p {
+  margin: 0;
+  max-width: 400px;
+  color: var(--sysarc-navy, #3b4a5c);
+  padding-top: 0.8rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  font-weight: 400;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. FEATURE HIGHLIGHTS (.highlightFeatureSec)
+   -------------------------------------------------------------------------- */
+.highlightFeatureSec {
+  padding: 50px 0 40px 0 !important;
+  background: linear-gradient(180deg, #F0F0F0 0%, #F9F9F9 100%) !important;
+  position: relative !important;
+}
+
+.highlightFeatureSec::before {
+  content: "";
+  background: url("../images/white-wave-bg.svg") no-repeat top center;
+  background-size: 103%;
+  position: absolute;
+  top: -1px;
+  width: 100%;
+  left: 0;
+  height: 56px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.highlightFeatureSec .section-title h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem) !important;
+  font-weight: 400 !important;
+  color: var(--sysarc-navy, #3b4a5c) !important;
+  margin-bottom: 16px !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.highlightFeatureSec .section-title h2 span {
+  color: var(--sysarc-plum, #5e1d46);
+}
+
+.highlightFeatureSec .section-title p {
+  text-align: justify !important;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  line-height: 1.65 !important;
+  font-size: 0.9375rem;
+  color: var(--sysarc-navy, #3b4a5c);
+  margin-bottom: 20px;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.highlightFeatureSec .section-title img {
+  max-height: 380px;
+  margin-top: 10px;
+}
+
+.sliders-stage {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+}
+
+.slider-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.arrow-btn {
+  width: 32px;
+  height: 32px;
+  background-color: #1c1e2b !important;
+  border: 1px solid #d3d4d4 !important;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  margin: 6px 0;
+  color: #ffffff !important;
+  transition: all 0.2s ease;
+}
+
+.arrow-btn:hover {
+  background-color: var(--sysarc-plum, #5e1d46) !important;
+  border-color: var(--sysarc-plum, #5e1d46) !important;
+}
+
+.arrow-btn i {
+  color: #ffffff !important;
+  font-size: 14px;
+}
+
+.slider-viewport {
+  height: 564px;
+  overflow: hidden;
+  position: relative;
+}
+
+.productCard {
+  width: 274px;
+  min-height: 177px;
+  padding: 25px;
+  margin: 11.2px 0;
+  border: 1px solid rgb(230, 230, 230);
+  border-radius: 20px;
+  background: rgb(255, 255, 255);
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.productCard:hover {
+  transform: translateY(-5px);
+}
+
+.productCard .icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+}
+
+.productCard .icon img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.productCard p {
+  font-size: 0.9375rem;
+  color: var(--sysarc-navy, #3b4a5c);
+  margin: 0;
+  line-height: 1.45;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. WHAT MAKES LENDperfect LMS STAND OUT (.faqSecLight)
    -------------------------------------------------------------------------- */
 .faqSec.faqSecLight {
   background: linear-gradient(180deg, #FFFFFF 0%, #F9F9F9 100%) !important;
-  padding: 85px 0;
+  padding: 60px 0 !important;
   position: relative;
-  color: var(--sysarc-navy);
-}
-
-.faqSecLight .primary-badge,
-.faqSecLight .badge.primary-badge {
-  display: inline-block !important;
-  position: static !important;
-  transform: none !important;
-  animation: none !important;
-  background-color: var(--sysarc-badge-bg) !important;
-  border: 1px solid var(--sysarc-badge-border) !important;
-  color: var(--sysarc-plum) !important;
-  border-radius: 100px !important;
-  padding: 6px 18px !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  font-family: 'Ilisarniq', sans-serif !important;
-  letter-spacing: 0.02em !important;
-  text-transform: capitalize !important;
-  margin-bottom: 18px !important;
-  white-space: nowrap !important;
-  box-shadow: none !important;
+  color: var(--sysarc-navy, #3b4a5c);
 }
 
 .faqSecLight h2 {
   font-size: 32px !important;
+  line-height: 40px !important;
   font-weight: 400 !important;
-  color: var(--sysarc-navy) !important;
-  line-height: 1.35 !important;
-  margin-bottom: 18px !important;
+  color: var(--sysarc-navy, #3b4a5c) !important;
+  margin-bottom: 16px !important;
   font-family: 'Ilisarniq', sans-serif !important;
 }
 
 .faqSecLight h2 span {
-  color: var(--sysarc-plum) !important;
-  font-family: 'Ilisarniq', sans-serif !important;
-  font-weight: 600 !important;
+  color: var(--sysarc-plum, #5e1d46) !important;
+  font-weight: 400 !important;
 }
 
 .faqSecLight h2 span em {
-  font-family: 'Ilisarniq', sans-serif !important;
   font-style: italic !important;
   font-weight: 400 !important;
-  color: var(--sysarc-plum) !important;
+  color: var(--sysarc-plum, #5e1d46) !important;
 }
 
 .faqSecLight p {
-  font-size: 1.05rem;
-  color: var(--sysarc-text-body);
-  line-height: 1.7;
-  margin-bottom: 28px;
-  max-width: 520px;
+  font-size: 16px !important;
+  line-height: 23.2px !important;
+  color: var(--sysarc-navy, #3b4a5c) !important;
+  margin-bottom: 16px !important;
   font-family: 'Ilisarniq', sans-serif !important;
 }
 
 .faqSecLight p .perfectTxt,
 .faqSecLight p em {
-  font-family: 'Ilisarniq', sans-serif !important;
   font-style: italic !important;
-  color: var(--sysarc-plum) !important;
+  color: var(--sysarc-plum, #5e1d46) !important;
 }
 
 .faqSecLight .btn-blue,
 .btn-blue {
-  display: inline-block;
-  background-color: var(--sysarc-navy-btn, #0e456e) !important;
-  border: 1px solid var(--sysarc-navy-btn, #0e456e) !important;
+  display: inline-block !important;
+  background-color: var(--sysarc-navy-btn, #0E456E) !important;
   color: #ffffff !important;
-  font-weight: 500;
-  font-size: 15px;
-  font-family: 'Ilisarniq', sans-serif !important;
-  padding: 10px 30px;
   border-radius: 100px !important;
+  padding: 8px 16px 12px !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  border: none !important;
   text-decoration: none !important;
   transition: all 0.3s ease;
-  box-shadow: none !important;
+  min-width: 150px;
+  text-align: center;
 }
 
 .faqSecLight .btn-blue:hover,
 .btn-blue:hover {
-  background-color: #082d49 !important;
-  border-color: #082d49 !important;
+  background-color: var(--sysarc-navy-btn-hv, #125788) !important;
   color: #ffffff !important;
-  transform: translateY(-2px);
 }
 
 /* Accordion in Light Palette */
 .faqSecLight .fl-accordion {
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
 .faqSecLight .fl-accordion-item {
-  border: 1px solid var(--sysarc-acc-border) !important;
+  border: 1px solid var(--sysarc-acc-border, #dfe2ed) !important;
   border-radius: 12px !important;
-  background: #ffffff !important;
+  margin-bottom: 20px !important;
+  padding: 20px !important;
+  background: transparent !important;
   box-shadow: none !important;
   overflow: hidden;
   transition: all 0.25s ease;
@@ -175,20 +521,20 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 24px;
+  padding: 0 !important;
   cursor: pointer;
   background: transparent !important;
   border: none;
-  color: var(--sysarc-navy-btn) !important;
+  color: #212121 !important;
   user-select: none;
   text-align: left;
 }
 
 .faqSecLight .fl-accordion-button-label {
   font-family: 'Ilisarniq', sans-serif !important;
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--sysarc-navy-btn) !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  color: #212121 !important;
   text-decoration: none;
 }
 
@@ -213,16 +559,18 @@
 
 .faqSecLight .fl-accordion-content {
   display: none;
-  padding: 0 24px 20px 24px;
-  color: var(--sysarc-text-body);
-  font-size: 0.95rem;
-  line-height: 1.65;
+  padding: 12px 0 0 0 !important;
+  color: #212121 !important;
+  font-size: 16px !important;
+  line-height: 1.6;
   font-family: 'Ilisarniq', sans-serif !important;
 }
 
 .faqSecLight .fl-accordion-content p {
-  font-size: 0.95rem;
+  font-size: 16px;
+  color: #212121;
   margin-bottom: 0.8rem;
+  line-height: 1.6;
 }
 
 .faqSecLight .fl-accordion-content ul {
@@ -233,23 +581,16 @@
 .faqSecLight .fl-accordion-content ul li {
   list-style-type: disc;
   margin-bottom: 6px;
-  font-size: 0.93rem;
-  color: var(--sysarc-text-body);
+  font-size: 15px;
+  color: #212121;
 }
 
 .faqSecLight .fl-accordion-item.active .fl-accordion-content {
-  display: block;
-  animation: fadeInDown 0.25s ease forwards;
-}
-
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
+  display: block !important;
 }
 
 /* --------------------------------------------------------------------------
-   4. CONTACT CTA RIBBON BANNER (.contentPanel_banner_section / .contactCta)
-   1:1 Exact Match with Live Reference Site
+   7. CONTACT CTA RIBBON BANNER (.contentPanel_banner_section / .contactCta)
    -------------------------------------------------------------------------- */
 .contentPanel_banner_section {
   padding: 0 !important;
@@ -280,11 +621,9 @@
   min-width: 100%;
   -o-object-fit: cover;
   object-fit: cover;
-  -o-object-position: center center;
-  object-position: center center;
   width: 100%;
   background: linear-gradient(90deg, rgb(15, 61, 104) 0%, rgb(91, 38, 76) 100%) !important;
-  padding: 25px 0 35px 0 !important;
+  padding: 20px 0 35px 0 !important;
   position: relative;
   overflow: hidden;
 }
@@ -323,7 +662,7 @@
   flex-direction: column !important;
   align-items: center !important;
   text-align: center !important;
-  padding: 10px 15px !important;
+  padding: 10px !important;
   position: relative;
   z-index: 10;
 }
@@ -335,9 +674,9 @@
 
 .contactCta .fl-cta-title {
   color: #ffffff !important;
-  font-size: 1.6rem !important;
-  font-weight: 500 !important;
-  margin-bottom: 15px !important;
+  font-size: 25.6px !important;
+  font-weight: 400 !important;
+  margin: 0 0 15px 0 !important;
   letter-spacing: -0.01em !important;
   font-family: 'Ilisarniq', sans-serif !important;
   text-align: center !important;
@@ -355,170 +694,191 @@
   background-color: var(--sysarc-plum, #5e1d46) !important;
   color: #ffffff !important;
   border-radius: 100px !important;
-  padding: 0.6rem 2rem !important;
+  padding: 9.6px 12.8px 12.8px !important;
   font-size: 1rem !important;
   min-width: 150px;
   font-weight: 500 !important;
   font-family: 'Ilisarniq', sans-serif !important;
   text-decoration: none !important;
   transition: all 0.3s ease-in-out;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-align: center;
 }
 
 .contactCta .btn-contact-cta:hover,
 .contactCta .fl-button:hover {
-  background-color: #4a1336 !important;
+  background-color: var(--sysarc-plum-hv, #8d4471) !important;
   color: #ffffff !important;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
 /* --------------------------------------------------------------------------
-   5. CLIENT TESTIMONIALS (.testimonial-section .bottomWaveVector)
+   8. CLIENT TESTIMONIALS (.testimonial-section.bottomWaveVector)
    -------------------------------------------------------------------------- */
 .testimonial-section.bottomWaveVector {
-  background: url('../images/testimonial_bg_new.jpg') no-repeat center center / cover !important;
-  position: relative;
-  padding: 85px 0 125px 0 !important;
+  background: url('../images/testimonial_bg_new.jpg') no-repeat center bottom / cover !important;
+  position: relative !important;
+  padding: 50px 0 120px 0 !important;
   overflow: hidden;
 }
 
-.bottomWaveVector::after {
+.testimonial-section.bottomWaveVector::after {
   content: "";
   position: absolute;
   left: 0;
   bottom: -2px;
   width: 100%;
-  height: 60px;
-  background: url("../images/white-wave-bg.svg") repeat-x bottom center;
-  background-size: contain;
+  height: 72px;
+  background: url("../images/white-wave-bg.svg") no-repeat top center;
+  background-size: 103%;
+  transform: rotate(180deg);
+  z-index: 2;
   pointer-events: none;
 }
 
 .testimonial-section .section-title h2 {
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: var(--sysarc-navy);
-  margin-bottom: 10px;
+  font-size: 32px !important;
+  font-weight: 400 !important;
+  color: var(--sysarc-navy, #3b4a5c) !important;
+  margin-bottom: 5px !important;
   font-family: 'Ilisarniq', sans-serif !important;
+  text-align: center;
 }
 
 .testimonial-section .section-title p {
-  font-size: 1.05rem;
-  color: var(--sysarc-text-muted);
-  margin-bottom: 40px;
+  font-size: 16px !important;
+  color: var(--sysarc-navy, #3b4a5c) !important;
+  margin-bottom: 35px !important;
   font-family: 'Ilisarniq', sans-serif !important;
+  text-align: center;
 }
 
-.testimonial-card {
+.testimonial-section .testimonial-card {
   background: #ffffff;
-  border-radius: 16px;
-  padding: 28px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-  border: 1px solid #eef2f6;
+  border: 1px solid #dde4ea;
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem 1.25rem 1.25rem;
   display: flex;
   flex-direction: column;
+  gap: 0.9rem;
   height: 100%;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s ease-in-out;
 }
 
-.testimonial-card:hover {
+.testimonial-section .testimonial-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.09);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
 }
 
-.testimonial-top {
+.testimonial-section .testimonial-top {
   display: flex;
   align-items: center;
-  margin-bottom: 16px;
+  gap: 0.85rem;
 }
 
-.testimonial-logo {
-  margin-right: 14px;
+.testimonial-section .testimonial-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  background: #eff1f6;
+  border: 1px solid #eff1f6;
+  overflow: hidden;
+  padding: 4px;
 }
 
-.testimonial-logo img {
-  width: 52px;
-  height: 52px;
+.testimonial-section .testimonial-logo img {
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  border-radius: 50%;
 }
 
-.testimonial-meta .bank-name {
-  font-size: 1.02rem;
+.testimonial-section .bank-name {
+  color: var(--sysarc-navy, #3b4a5c);
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--sysarc-navy-dark, #0b2341);
-  margin-bottom: 4px;
+  line-height: 1.25;
   font-family: 'Ilisarniq', sans-serif !important;
-  line-height: 1.35;
 }
 
-.testimonial-meta .rating {
+.testimonial-section .rating {
   display: flex;
   gap: 3px;
+  margin-top: 3px;
 }
 
-.testimonial-meta .rating .starIcon {
-  width: 15px;
-  height: 15px;
-  background: url('../images/star-yellow.svg') no-repeat center center;
-  background-size: contain;
+.testimonial-section .rating .starIcon {
+  width: 18px;
+  height: 18px;
+  background: url('../images/star-yellow.svg') no-repeat center;
+  background-size: 16px;
   display: inline-block;
 }
 
-.impact-box {
-  background: #f1f4f9;
-  border-radius: 10px;
-  padding: 10px 14px;
+.testimonial-section .impact-box {
+  background: #eff1f6;
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 0.7rem;
 }
 
-.impact-icon img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
+.testimonial-section .impact-icon {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.impact-content .impact-label {
+.testimonial-section .impact-icon img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.testimonial-section .impact-content .impact-label {
   font-size: 0.75rem;
-  color: var(--sysarc-text-muted);
+  color: #0E456E;
   font-weight: 500;
+  opacity: 0.8;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  font-family: 'Ilisarniq', sans-serif !important;
 }
 
-.impact-content .impact-value {
+.testimonial-section .impact-content .impact-value {
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--sysarc-navy-dark, #0b2341);
-  line-height: 1.25;
+  color: #0E456E;
+  line-height: 1.3;
+  font-family: 'Ilisarniq', sans-serif !important;
 }
 
-.testimonial-content p {
-  font-size: 0.92rem;
-  color: #555e68;
-  line-height: 1.7;
+.testimonial-section .testimonial-content p {
+  font-size: 0.9375rem;
+  color: var(--sysarc-navy, #3b4a5c);
+  line-height: 1.6;
   margin-bottom: 0;
   text-align: left;
+  font-family: 'Ilisarniq', sans-serif !important;
 }
 
 /* --------------------------------------------------------------------------
-   6. CASE STUDY SECTION (.caseStudy)
+   9. CASE STUDY SECTION (.caseStudy)
    -------------------------------------------------------------------------- */
 .caseStudy {
-  padding: 70px 0 85px 0;
-  background: #ffffff;
+  padding: 40px 0 60px 0 !important;
+  background: linear-gradient(rgb(255, 255, 255), rgb(249, 249, 249)) !important;
 }
 
 .caseStudy .section-title h2 {
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: var(--sysarc-navy, #3b4a5c);
-  margin-bottom: 8px;
+  font-size: 32px !important;
+  font-weight: 400 !important;
+  color: var(--sysarc-navy, #3b4a5c) !important;
+  margin-bottom: 5px !important;
   font-family: 'Ilisarniq', sans-serif !important;
 }
 
@@ -527,52 +887,75 @@
 }
 
 .caseStudy .section-title p {
-  font-size: 1rem;
-  color: var(--sysarc-text-muted, #6c757d);
-  font-family: 'Ilisarniq', sans-serif !important;
+  font-size: 16px !important;
+  color: var(--sysarc-navy, #3b4a5c) !important;
   margin: 0;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.caseStudy .btn-blue.btn {
+  background-color: #0E456E !important;
+  color: #ffffff !important;
+  border-radius: 100px !important;
+  padding: 8px 20px 11.2px !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  border: none !important;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.caseStudy .btn-blue.btn:hover {
+  background-color: var(--sysarc-navy-btn-hv, #125788) !important;
+  color: #ffffff !important;
 }
 
 .case-study-posts {
   list-style: none;
-  padding: 0;
-  margin: 25px 0 0 0;
+  padding: 19.2px 0 0 0 !important;
+  margin: 0 !important;
+  display: flex;
 }
 
 .case-study-posts .listing-item {
-  background: #ffffff;
-  border-radius: 14px;
-  border: 1px solid #eef2f6;
+  width: 390px !important;
+  max-width: 100%;
+  border: 1px solid #dadada !important;
+  border-radius: 12.8px !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05) !important;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .case-study-posts .listing-item:hover {
   transform: translateY(-5px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08) !important;
 }
 
 .case-study-posts .listing-item .image img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
+  width: 100% !important;
+  height: 250px !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
   display: block;
 }
 
 .case-study-posts .listing-item .title {
-  display: block;
-  padding: 18px 20px;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--sysarc-navy-dark, #0b2341);
-  text-decoration: none;
+  display: block !important;
+  padding: 20px !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  color: var(--sysarc-navy, #3b4a5c) !important;
+  text-decoration: none !important;
   font-family: 'Ilisarniq', sans-serif !important;
   transition: color 0.2s ease;
 }
 
 .case-study-posts .listing-item .title:hover {
-  color: var(--sysarc-plum, #5e1d46);
+  color: var(--sysarc-plum, #5e1d46) !important;
 }
 
 .case-study-posts .listing-item .title i {
@@ -580,28 +963,36 @@
   color: var(--sysarc-plum, #5e1d46);
 }
 
+.case-study-posts .listing-item .excerpt-dash,
+.case-study-posts .listing-item .excerpt {
+  display: none !important;
+}
+
 /* --------------------------------------------------------------------------
-   7. RESPONSIVE BEHAVIOR
+   10. RESPONSIVE BEHAVIOR
    -------------------------------------------------------------------------- */
 @media (max-width: 991px) {
   .innerPageHero.loanManagementBanner {
-    padding: 50px 0;
-    min-height: auto;
+    padding: 50px 0 !important;
+    min-height: auto !important;
   }
   .innerPageHero.loanManagementBanner h1 {
-    font-size: 2.2rem;
+    font-size: 2.2rem !important;
   }
   .contactCta .fl-cta-title {
     font-size: 1.35rem !important;
   }
   .testimonial-section.bottomWaveVector {
-    padding: 60px 0 100px 0 !important;
+    padding: 50px 0 100px 0 !important;
+  }
+  .sliders-stage {
+    gap: 1rem;
   }
 }
 
 @media (max-width: 767px) {
   .innerPageHero.loanManagementBanner h1 {
-    font-size: 1.85rem;
+    font-size: 1.85rem !important;
   }
   .contactCta::before,
   .contactCta::after {
@@ -609,5 +1000,8 @@
   }
   .contactCta .fl-cta-title {
     font-size: 1.2rem !important;
+  }
+  .case-study-posts .listing-item {
+    width: 100% !important;
   }
 }
