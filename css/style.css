@@ -8320,3 +8320,237 @@ width: 100%;
   font-style: normal;
   cursor: pointer;
 }
+
+/* ==========================================================================
+   LENDperfect LOS Page Styles (Hero Banner & Key Benefits Section)
+   ========================================================================== */
+.innerPageHero.dlpOnlineStpSemiStpHero {
+  background-color: #0c1a30 !important;
+  background-image: url('../images/dlp-stp-hero-banner.jpg') !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+  background-attachment: scroll !important;
+  background-size: cover !important;
+  min-height: 500px !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+  padding: 60px 0 65px 0 !important;
+  overflow: hidden;
+}
+
+.innerPageHero.dlpOnlineStpSemiStpHero::before {
+  content: "";
+  background: url("../images/hero_bg_strip.svg") no-repeat center top;
+  position: absolute;
+  bottom: 15px;
+  width: 380px;
+  left: 0;
+  height: 500px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.innerPageHero.dlpOnlineStpSemiStpHero::after {
+  content: "";
+  background: url("../images/white-wave-bg.svg") no-repeat top center;
+  background-size: 105% !important;
+  position: absolute;
+  bottom: -3px;
+  width: 100%;
+  left: 0;
+  height: 4rem;
+  transform: rotate(180deg);
+  z-index: 9;
+  pointer-events: none;
+}
+
+.innerPageHero.dlpOnlineStpSemiStpHero .hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.dlpOnlineStpSemiStpHero h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem) !important;
+  font-weight: 400 !important;
+  color: #ffffff !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 1.5rem !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  max-width: 900px;
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.dlpOnlineStpSemiStpHero h1 em,
+.innerPageHero.dlpOnlineStpSemiStpHero h1 span,
+.innerPageHero.dlpOnlineStpSemiStpHero h1 .perfectTxt {
+  font-style: italic !important;
+  color: #ffffff !important;
+  font-weight: 400 !important;
+}
+
+.innerPageHero.dlpOnlineStpSemiStpHero p {
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  font-weight: 300 !important;
+  line-height: 1.6 !important;
+  margin-bottom: 25px !important;
+  max-width: 730px !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.dlpOnlineStpSemiStpHero .btn-hero-primary,
+.innerPageHero.dlpOnlineStpSemiStpHero .fl-button {
+  font-size: 1rem !important;
+  line-height: 20px !important;
+  padding: 8px 16px 11.2px !important;
+  border: 1px solid #ffffff !important;
+  background-color: var(--sysarc-plum, #5e1d46) !important;
+  color: #ffffff !important;
+  border-radius: 100px !important;
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 400 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  transition: all 0.3s ease;
+  min-width: 150px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.innerPageHero.dlpOnlineStpSemiStpHero .btn-hero-primary:hover,
+.innerPageHero.dlpOnlineStpSemiStpHero .fl-button:hover {
+  background-color: var(--sysarc-plum-hv, #8d4471) !important;
+  color: #ffffff !important;
+}
+
+/* Key Benefits Section */
+.loanManageSystem.whiteBlueRedGradientBg.losKeyBenefitsMainSec {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 45px 0 120px 0 !important;
+  background: linear-gradient(rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0) 20%),
+              linear-gradient(135deg, rgb(247, 248, 251) 0%, rgb(244, 246, 251) 10%, rgb(229, 231, 246) 40%, rgb(243, 238, 253) 65%, rgb(253, 238, 245) 85%, rgb(251, 233, 241) 100%) !important;
+}
+
+.loanManageSystem.whiteBlueRedGradientBg.losKeyBenefitsMainSec::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: -2px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: 72px !important;
+  background: url("../images/white-wave-bg.svg") 0 0 / 103% auto no-repeat !important;
+  transform: rotate(180deg) !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+.losKeyBenefitsMainSec .container {
+  max-width: 950px !important;
+  margin: 0 auto !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+.losKeyBenefitsMainSec .primary-badge {
+  display: inline-block !important;
+  position: static !important;
+  animation: none !important;
+  transform: none !important;
+  padding: 6.4px 12.8px 9.6px !important;
+  margin-bottom: 12.8px !important;
+  background: rgb(250, 225, 241) !important;
+  border: 1px solid rgb(196, 124, 170) !important;
+  border-radius: 100px !important;
+  color: rgb(59, 74, 92) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.losKeyBenefitsList {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  padding-top: 10px !important;
+}
+
+.losKeyBenefitsList .benefitsCol {
+  background: rgba(255, 254, 255, 0.494) !important;
+  color: #0e456e !important;
+  padding: 14px 20px 20px !important;
+  border-radius: 8px !important;
+  transition: 0.3s ease-in-out !important;
+}
+
+.losKeyBenefitsList .benefitsCol:hover {
+  transform: translate(7px, 0px) !important;
+  background: rgba(255, 254, 255, 0.796) !important;
+}
+
+.losKeyBenefitsList .benefitsCol p {
+  margin: 0 !important;
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+  color: #0e456e !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.losKeyBenefitsList .benefitsCol strong {
+  font-weight: 600 !important;
+  display: block !important;
+  margin-bottom: 2px !important;
+  color: #0e456e !important;
+}
+
+.losBenefitsVector {
+  padding-top: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.losBenefitsVector img {
+  max-width: 90% !important;
+  width: 100% !important;
+  margin-bottom: -16px !important;
+  height: auto !important;
+  transition: transform 0.3s ease;
+}
+
+.losBenefitsVector img:hover {
+  animation: 0.7s ease-in-out both losWobble;
+}
+
+@keyframes losWobble {
+  0%, 100% { transform: translateX(0%); }
+  15% { transform: translateX(-6px) rotate(-2deg); }
+  30% { transform: translateX(5px) rotate(2deg); }
+  45% { transform: translateX(-3px) rotate(-1deg); }
+  60% { transform: translateX(2px) rotate(1deg); }
+  75% { transform: translateX(-1px) rotate(-0.5deg); }
+}
+
+@media (max-width: 767.98px) {
+  .innerPageHero.dlpOnlineStpSemiStpHero {
+    min-height: 420px !important;
+    padding: 50px 0 60px 0 !important;
+  }
+  .innerPageHero.dlpOnlineStpSemiStpHero h1 {
+    font-size: 2rem !important;
+  }
+  .losKeyBenefitsMainSec {
+    padding: 30px 0 90px 0 !important;
+  }
+  .losBenefitsVector {
+    padding-top: 24px !important;
+  }
+}
