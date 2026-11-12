@@ -462,20 +462,19 @@
         </div>
       </div>
 
-      <div class="row">
-        <div class="col-lg-4 col-md-6 col-12">
-          <ul class="case-study-posts">
-            <li class="listing-item">
-              <a class="image" href="case-studies.html">
-                <img src="images/digital-transformation.jpg" alt="LENDperfect Suite Case Study - Largest government-owned bank">
-              </a>
-              <a class="title" href="case-studies.html">
-                LEND<i>perfect</i> Suite – Case Study
-              </a>
-            </li>
-          </ul>
+        <div class="row">
+          <div class="col-sm-12">
+            <ul class="case-study-posts">
+              <li class="listing-item">
+                <a class="image" href="case-studies.html">
+                  <img fetchpriority="high" decoding="async" width="2448" height="1224" src="images/digital-transformation.jpg" class="attachment-medium size-medium wp-post-image" alt="digital-transformation">
+                </a>
+                <a class="title" href="case-studies.html">LEND<i>perfect</i> Suite &#8211; Case Study</a>
+                <a href="case-studies.html"> <span class="excerpt-dash">-</span> <span class="excerpt">Largest government-owned bank automates their&hellip; <span class="excerpt-more">&hellip;</span></span></a>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
     </div>
   </div>
 </section>
@@ -882,7 +881,15 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 <!-- Zoho SalesIQ Live Chat Integration -->
-<script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script>
+<script>
+window.$zoho = window.$zoho || {};
+$zoho.salesiq = $zoho.salesiq || {
+  ready: function() {
+    var fallback = document.getElementById('sysarcAssistanceWrap');
+    if (fallback) fallback.style.display = 'none';
+  }
+};
+</script>
 <script id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc=siqa9714da0fa9356bc68b522371a5f7d359e90cab10e8ee117f163ee746f6fbaad0197335e83365b3ef4fbc18fec0c9b96" defer></script>
 
 </body>

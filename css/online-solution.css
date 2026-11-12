@@ -572,6 +572,9 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   padding: 0 !important;
 }
 
+.fl-node-6875103b81d8a.contactCta,
+.contentPanel_banner_section .contactCta,
+.contentPanel_banner.contactCta,
 .contactCta {
   height: 100%;
   -webkit-mask-image: url("../images/image_mask.svg");
@@ -593,18 +596,24 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   position: relative;
 }
 
-.contactCta::before {
-  background: url("../images/cta-right-bg.png");
+.contactCta::before,
+.contactCta:before {
+  background: url("../images/cta-right-bg.png") no-repeat center;
+  background-size: cover;
   right: 0;
 }
 
-.contactCta::after {
-  background: url("../images/cta-left-bg.svg");
+.contactCta::after,
+.contactCta:after {
+  background: url("../images/cta-left-bg.svg") no-repeat center;
+  background-size: cover;
   left: 0;
 }
 
 .contactCta::before,
-.contactCta::after {
+.contactCta:before,
+.contactCta::after,
+.contactCta:after {
   content: "";
   position: absolute;
   height: 100%;
@@ -951,6 +960,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   gap: 1.5rem;
 }
 
+.caseStudy .case-study-posts li,
 .case-study-posts .listing-item {
   box-shadow: 0px 3px 6px 0px rgba(0,0,0,.05);
   border: 1px solid #dadada;
@@ -959,12 +969,14 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   margin: 0;
   padding: 0;
   overflow: hidden;
+  width: 33.3333%;
   max-width: 440px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.caseStudy .case-study-posts li:hover,
 .case-study-posts .listing-item:hover {
-  transform: translateY(-5px);
+  transform: translateY(-10px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
 }
 
@@ -1036,6 +1048,63 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   .retail_section_online .tablet-shell:hover {
     transform: none;
   }
+
+  /* CTA Ribbon Responsive Match with Live custom-responsive.css */
+  .fl-node-6875103b81d8a.contactCta,
+.contentPanel_banner_section .contactCta,
+.contentPanel_banner.contactCta,
+.contactCta {
+    padding: 12px 1rem 24px 1rem !important;
+    background-position: center !important;
+    background: linear-gradient(90deg, rgb(15, 61, 104) 0%, rgb(91, 38, 76) 100%) !important;
+  }
+  .contactCta:before,
+  .contactCta::before {
+    display: none !important;
+  }
+  .contactCta .fl-cta-wrap {
+    padding: 10px 20px !important;
+  }
+  .contactCta .fl-cta-wrap .fl-cta-text .fl-cta-title,
+  .contactCta .fl-cta-title {
+    font-size: 1.25rem !important;
+    letter-spacing: .2px !important;
+  }
+  .contactCta .fl-cta-wrap .fl-cta-text-content p {
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+  }
+  .contactCta .fl-cta-wrap .fl-cta-button {
+    padding-top: 5px !important;
+  }
+  .contactCta .fl-cta-wrap .fl-cta-button .fl-button,
+  .contactCta .btn-contact-cta {
+    font-size: 1rem !important;
+    padding: .6rem 1rem !important;
+    min-width: 138px !important;
+  }
+
+  /* Testimonials Mobile / Tablet Background from Live Site */
+  .testimonial-section {
+    padding: 35px 0 !important;
+    background: url("../images/testimonial_bg_mob.png") no-repeat center bottom !important;
+    background-size: cover !important;
+  }
+  .testimonial-section:after,
+  .testimonial-section::after {
+    display: none !important;
+  }
+  .testimonial-section .testimonial-card {
+    border-radius: 10px !important;
+    padding: 1rem !important;
+  }
+
+  /* Case Study Responsive */
+  .caseStudy .case-study-posts li,
+  .case-study-posts .listing-item {
+    width: 50% !important;
+    max-width: 100% !important;
+  }
 }
 
 @media (max-width: 767px) {
@@ -1058,11 +1127,22 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   .contactCta::after {
     display: none !important;
   }
+  .contactCta .fl-cta-wrap .fl-cta-button .fl-button,
+  .contactCta .btn-contact-cta {
+    font-size: 1rem !important;
+    padding: .6rem 1rem !important;
+    min-width: 138px !important;
+  }
   .caseStudy .section-title .row {
     text-align: center !important;
   }
   .caseStudy .btn-see-all {
     margin-top: 15px;
+  }
+  .caseStudy .case-study-posts li,
+  .case-study-posts .listing-item {
+    width: 100% !important;
+    max-width: 100% !important;
   }
 }
 

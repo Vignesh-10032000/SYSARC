@@ -3271,83 +3271,345 @@ width: 220px;
 /************ case-studies page End **********/
 
 /************ Webinars page Start **********/
-.webinars_list{}
-.webinars_list li{
-      border-radius: 1.5rem;
-    background-color: #fff8fc;
-    padding: 2.5rem;
-    position: sticky;
-    top: 90px;
-    border: 3px solid #f9eef4;
-    margin-bottom: 4rem;
-    display: flex;
-    gap: 10px;
-}
-.webinars_list li:nth-child(even){
-  background-color: #ecf0f2;
-  border-color: #dfe7ec;
-}
-
-.webinars_list_left{
-width: 33.33%;
-height: 280px;
-background: #fff;
-    padding: 10px;
-    box-shadow: 0 1px 4px rgba(66, 66, 66, .06), 0 10px 20px rgba(66, 66, 66, .1);
-    border-radius: 8px;
-    transition: all .2s ease-in-out;
-    position: relative;
-}
-.webinars_list_left img{
-  width: 100%;
-  height: 100%;
-}
-
-.webinars_list_right{
-  width: 66.66%;
-  padding-left: 2rem;
-}
-.webinars_list_right h2{
-      color: var(--bodycolor);
-    margin-top: -5px;
-    line-height: 1.3;
-    font-size: 2rem;
-}
-.webinars_list_right h5{
-  color: var(--Raspberry);
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-.webinars_list_right h5 strong{
-  color: var(--bodycolor);
-   font-weight: 600;
-}
-.webinars_list_right p{
-  color: #7a7878;
-  font-size: 14px;
-}
-.webinars_list_right a.fl-button{
-  background-color: var(--Raspberry);
-  color: #fff;
-  min-width: 160px;
+/* ============================================================
+   Webinars Hero Banner (Exact SysArc Live WordPress Match)
+============================================================ */
+.webinars_hero_banner,
+.innerPageBanner.teamPageHero {
+  display: block;
+  background: url('../images/paper-bg.jpg') repeat;
+  background-color: #05416b;
+  background-size: auto;
+  background-blend-mode: color-burn;
+  position: relative;
   text-align: center;
-  font-size: 1rem;
+  padding: 40px 0 80px 0;
+  width: 100%;
+}
+
+.webinars_hero_banner::before,
+.webinars_hero_banner::after,
+.innerPageBanner.teamPageHero::before,
+.innerPageBanner.teamPageHero::after {
+  display: none !important;
+}
+
+.webinars_hero_banner .container,
+.innerPageBanner.teamPageHero .fl-row-content-wrap .fl-col-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.webinars_hero_banner h1,
+.innerPageBanner.teamPageHero .fl-heading-text,
+.innerPageBanner.teamPageHero h1 {
+  color: #ffffff !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  font-size: clamp(2rem, 4vw, 2.8rem) !important; /* 44.8px */
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  margin: 0 0 8px 0 !important;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+.webinars_hero_banner p,
+.innerPageBanner.teamPageHero .fl-html,
+.innerPageBanner.teamPageHero p {
+  color: #ffffff !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  font-size: 1.125rem !important; /* 18px */
+  font-weight: 300 !important;
+  line-height: 1.45 !important;
+  max-width: 860px;
+  margin: 0 auto !important;
+  text-align: center;
+}
+
+.webinars_hero_banner_bottom,
+.webinars_hero_banner .fl-row-content-wrap:after,
+.innerPageBanner.teamPageHero .fl-row-content-wrap:after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2.5rem; /* 40px */
+  background: url('../images/white-wave-small2-bg.svg') repeat-x bottom center;
+  background-size: 250px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ============================================================
+   Webinars Intro Section (webinarTopSec)
+============================================================ */
+.webinarTopSec,
+.webinars_intro_sec {
+  background: #ffffff;
+  padding: 30px 0 0px 0;
+}
+
+.webinarTopSec .container,
+.webinars_intro_sec .container {
+  width: 84%;
+  max-width: 1200px;
+  min-width: 1140px;
+  margin: 0 auto;
+}
+
+.webinarTopSec p,
+.webinars_intro_sec p {
+  color: var(--bodycolor) !important;
+  font-family: 'Ilisarniq', sans-serif !important;
+  font-size: 0.9375rem !important; /* 15px */
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  text-align: justify !important;
+  text-justify: inter-word;
+  margin: 0 0 1rem 0 !important;
+  padding: 0 0 16px 0 !important;
+}
+
+.webinarTopSec p:last-child,
+.webinars_intro_sec p:last-child {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* ============================================================
+   Webinars List Section (webinarList)
+============================================================ */
+.webinarList,
+.webinars_section {
+  background: linear-gradient(360deg, #f9f9f9 0%, #fff 100%);
+  padding: 30px 0 60px 0;
+}
+
+.webinarList .container,
+.webinars_section .container {
+  width: 84%;
+  max-width: 1200px;
+  min-width: 1140px;
+  margin: 0 auto;
+}
+
+.webinars_list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.webinars_list li,
+.webinarList .fl-row-content-wrap .fl-row-content .fl-col-group {
+  border-radius: 1.5rem !important; /* 24px */
+  background-color: #fff8fc !important;
+  border: 3px solid #f9eef4 !important;
+  padding: 2.5rem !important; /* 40px */
+  margin: 0 0 4rem 0 !important;
+  display: flex !important;
+  align-items: center;
+  gap: 20px;
+  position: sticky;
+  top: 90px;
+  box-shadow: none;
+  transition: transform 0.3s ease;
+}
+
+.webinars_list li:nth-child(even),
+.webinarList .fl-row-content-wrap .fl-row-content .fl-col-group:nth-child(even) {
+  background-color: #ecf0f2 !important;
+  border-color: #dfe7ec !important;
+}
+
+.webinars_list li:last-child,
+.webinarList .fl-row-content-wrap .fl-row-content .fl-col-group:last-child {
+  margin-bottom: 1rem !important;
+}
+
+.webinars_list_left,
+.webinarList .fl-col-small {
+  width: 351px !important;
+  max-width: 33.333% !important;
+  flex: 0 0 351px !important;
+  height: 280px !important;
+  background: #ffffff !important;
+  padding: 10px !important;
+  box-shadow: rgba(66, 66, 66, 0.06) 0px 1px 4px 0px, rgba(66, 66, 66, 0.1) 0px 10px 20px 0px !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.webinars_list_left img,
+.webinarList .fl-photo-img {
+  width: 100% !important;
+  height: 260px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 4px !important;
+  display: block;
+}
+
+.webinars_list_right {
+  flex: 1 1 auto;
+  width: calc(100% - 351px);
+  padding-left: 2rem !important;
+}
+
+.webinars_list_right h2,
+.webinarList .fl-col-content .fl-module-rich-text .fl-rich-text h2 {
+  color: var(--bodycolor) !important;
+  margin-top: -5px !important;
+  margin-bottom: 15px !important;
+  line-height: 1.3 !important;
+  font-size: 1.75rem !important; /* 28px */
+  font-family: "Ilisarniq", sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.4px;
+}
+
+.webinars_list_right h5,
+.webinarList .fl-col-content .fl-module-rich-text .fl-rich-text h5 {
+  color: var(--Raspberry) !important;
+  font-family: "Ilisarniq", sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 1.125rem !important; /* 18px */
+  line-height: 1.4 !important;
+  margin-bottom: 10px !important;
+}
+
+.webinars_list_right h5 strong,
+.webinarList .fl-col-content .fl-module-rich-text .fl-rich-text h5 strong {
+  color: var(--bodycolor) !important;
+  font-weight: 600 !important;
+}
+
+.webinars_list_right p,
+.webinarList .fl-col-content .fl-module-rich-text .fl-rich-text p {
+  color: var(--bodycolor) !important;
+  font-family: "Ilisarniq", sans-serif !important;
+  font-size: 0.9375rem !important; /* 15px */
+  line-height: 1.65 !important;
+  text-align: justify !important;
+  text-justify: inter-word;
+  margin-bottom: 1.25rem !important;
+}
+
+.webinars_list_right p strong,
+.webinarList .fl-col-content .fl-module-rich-text .fl-rich-text strong {
+  font-weight: 600 !important;
+}
+
+.webinars_list_right a.fl-button,
+.webinarList .fl-button-wrap .fl-button {
+  background-color: var(--Raspberry) !important;
+  color: #ffffff !important;
+  min-width: 150px !important;
+  text-align: center;
+  font-family: "Ilisarniq", sans-serif !important;
+  font-size: 0.9375rem !important; /* 15px */
+  font-weight: 400 !important;
+  line-height: 22px !important;
   display: inline-block;
-  padding: 9px 6px;
-  border-radius: 20px;
-  margin-top:10px
+  padding: 8px 24px 11px 24px !important;
+  border-radius: 100px !important;
+  text-decoration: none !important;
+  border: none !important;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  box-shadow: none !important;
 }
-.webinars_list_right a.fl-button:hover{
-      background-color: var(--Raspberry-hv) !important;
-    color: #fff;
-    animation: wobble .7s ease-in-out both;
+
+.webinars_list_right a.fl-button:hover,
+.webinarList .fl-button-wrap .fl-button:hover {
+  background-color: var(--Raspberry-hv) !important;
+  color: #ffffff !important;
+  animation: wobble 0.7s ease-in-out both;
 }
+
 @keyframes wobble {
-    0% {transform: rotate(0deg) translateZ(0)}
-    25% {transform: rotate(3deg) translateZ(0)}
-    50% {transform: rotate(-2deg) translateZ(0)}
-    75% {transform: rotate(1deg) translateZ(0)}
-    100% {transform: rotate(0deg) translateZ(0)}
+  0% {transform: rotate(0deg) translateZ(0)}
+  25% {transform: rotate(3deg) translateZ(0)}
+  50% {transform: rotate(-2deg) translateZ(0)}
+  75% {transform: rotate(1deg) translateZ(0)}
+  100% {transform: rotate(0deg) translateZ(0)}
+}
+
+/* Responsive Styles */
+@media (max-width: 1199px) {
+  .webinarTopSec .container,
+  .webinars_intro_sec .container,
+  .webinarList .container,
+  .webinars_section .container {
+    min-width: auto;
+    width: 92%;
+  }
+}
+
+@media (max-width: 991px) {
+  .webinars_hero_banner,
+  .innerPageBanner.teamPageHero {
+    padding: 30px 0 60px 0;
+  }
+  .webinars_hero_banner h1,
+  .innerPageBanner.teamPageHero h1 {
+    font-size: 1.85rem !important;
+  }
+  .webinars_hero_banner p,
+  .innerPageBanner.teamPageHero p {
+    font-size: 1rem !important;
+  }
+  .webinarTopSec,
+  .webinars_intro_sec {
+    padding: 20px 0 0 0;
+  }
+  .webinarList,
+  .webinars_section {
+    padding: 10px 0 40px 0;
+  }
+  .webinars_list li,
+  .webinarList .fl-row-content-wrap .fl-row-content .fl-col-group {
+    flex-direction: column !important;
+    padding: 1.5rem !important;
+    gap: 15px !important;
+    position: relative !important;
+    top: 0 !important;
+    margin-bottom: 2rem !important;
+    border-radius: 1rem !important;
+  }
+  .webinars_list_left,
+  .webinarList .fl-col-small {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+    height: auto !important;
+  }
+  .webinars_list_left img,
+  .webinarList .fl-photo-img {
+    height: 200px !important;
+  }
+  .webinars_list_right {
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-top: 0.5rem;
+  }
+  .webinars_list_right h2 {
+    font-size: 1.4rem !important;
+    margin-top: 0 !important;
+  }
+  .webinars_list_right a.fl-button {
+    min-width: 140px !important;
+    font-size: 14px !important;
+  }
 }
 
 /************ Webinars page End **********/
