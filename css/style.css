@@ -5807,49 +5807,55 @@ width: 100%;
 }
 
 
-.market_section{
-  padding:0px 0px 50px 0px;
+.lendingInstitution {
+  padding-top: 30px;
 }
-.market_section_list{
+.lendingInstitution .section-title h2 {
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--bodycolor);
+  font-family: 'Ilisarniq', sans-serif !important;
+  font-weight: 400 !important;
+  text-align: center;
+  margin-bottom: 16px !important;
+}
+.lendingInstitution .section-title h2 span {
+  color: var(--Raspberry);
+  font-weight: 400;
+}
+.lendingInstitution .section-title h2 .perfectTxt,
+.lendingInstitution .section-title h2 span.perfectTxt {
+  font-style: italic;
+  color: var(--Raspberry);
+}
+.lendingInstitution .section-title p {
+  font-size: 16px;
+  line-height: 23.2px;
+  color: var(--bodycolor);
+  font-family: 'Ilisarniq', sans-serif !important;
+  text-align: center;
+  margin: 0 !important;
+}
+.lendingInstitutionRow {
+  padding: 2rem;
+  background: rgba(241, 244, 249, 0.75);
+  margin: 2rem 0px 4rem;
+  border-radius: 2.5rem;
+}
+.lendingInstitutionCard {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  background-color:rgba(241,244,249,0.7490196078);
-  padding:20px;
-  border-radius: 20px;
-  position: relative;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
   gap: 10px;
+  position: relative;
+  padding: 1.25rem !important;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
-/* .market_section_list::after{
-  content: '';
-  display: block;
-  background-color:#f5f7fb;
-  height: 100%;
-  width: 20px;
-  position: absolute;
-  top: 0;
-  right: 1px;
-}
-.market_section_list::before{
-  content: '';
-  display: block;
-  background-color:#f5f7fb;
-  height: 20px;
-  width: 100%;
-  position: absolute;
-  bottom: 1px;
-  left: 0;
-} */
-
-.market_section_list li{
-  width: 24%;
-  padding:20px;
-  border:1px solid #ced7e6;
-  border-radius: 5px;
-  cursor: pointer;
-}
-.market_section_list li .market_icon{
+.lendingInstitutionCard .icon {
   background: #eaedef;
   width: 60px;
   height: 60px;
@@ -5857,24 +5863,175 @@ width: 100%;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  padding:5px;
 }
-.market_section_list li .market_icon img{
+.lendingInstitutionCard .icon img {
   width: auto;
 }
-.market_section_list li h5{
+.lendingInstitutionCard h5 {
   color: var(--bodycolor);
-  font-size: 1rem;
-  margin: 10px 0 10px 0;
+  margin: 10px 0px 0px !important;
+  font-size: 1.125rem !important;
+  font-weight: 400 !important;
+  font-family: 'Ilisarniq', sans-serif !important;
 }
-.market_section_list li p{
-    margin: 0;
+.lendingInstitutionCard p {
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--bodycolor);
+  margin: 0px !important;
+  font-size: 0.9375rem;
+  font-family: 'Ilisarniq', sans-serif !important;
+}
+.lendingInstitutionCard p .perfectTxt,
+.lendingInstitutionCard p span.perfectTxt {
+  font-style: italic;
+}
+.lendingInstitutionCard:nth-of-type(1),
+.lendingInstitutionCard:nth-of-type(2),
+.lendingInstitutionCard:nth-of-type(3) {
+  border-right: 1px solid rgb(206, 215, 230);
+  border-bottom: 1px solid rgb(206, 215, 232);
+}
+.lendingInstitutionCard:nth-of-type(1)::after,
+.lendingInstitutionCard:nth-of-type(2)::after,
+.lendingInstitutionCard:nth-of-type(3)::after {
+  content: "";
+  background: url("../images/star_icon.svg") center center no-repeat;
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  right: -9px;
+  bottom: -10px;
+  z-index: 2;
+}
+.lendingInstitutionCard:nth-of-type(4) {
+  border-bottom: 1px solid rgb(206, 215, 230);
+}
+.lendingInstitutionCard:nth-of-type(5),
+.lendingInstitutionCard:nth-of-type(6),
+.lendingInstitutionCard:nth-of-type(7) {
+  border-right: 1px solid rgb(206, 215, 230);
+}
+
+@media screen and (max-width: 1200px) {
+  .lendingInstitutionCard:nth-of-type(2),
+  .lendingInstitutionCard:nth-of-type(6) {
+    border-right: 0px;
+  }
+  .lendingInstitutionCard:nth-of-type(2)::after,
+  .lendingInstitutionCard:nth-of-type(6)::after {
+    display: none;
+  }
+  .lendingInstitutionCard:nth-of-type(5) {
+    border-bottom: 1px solid rgb(206, 215, 230);
+  }
+  .lendingInstitutionCard:nth-of-type(5)::after {
+    content: "";
+    background: url("../images/star_icon.svg") center center no-repeat;
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    right: -9px;
+    bottom: -10px;
+    z-index: 2;
+  }
+  .lendingInstitutionCard:nth-of-type(6) {
+    border-bottom: 1px solid rgb(206, 215, 230);
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .lendingInstitutionCard {
+    border-right: 1px solid rgb(206, 215, 230);
+    border-bottom: 1px solid rgb(206, 215, 232);
+  }
+  .lendingInstitutionCard::after {
+    content: "";
+    background: url("../images/star_icon.svg") center center no-repeat;
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    right: -10px;
+    bottom: -10px;
+    z-index: 2;
+  }
+  .lendingInstitutionCard:nth-of-type(2),
+  .lendingInstitutionCard:nth-of-type(4),
+  .lendingInstitutionCard:nth-of-type(6),
+  .lendingInstitutionCard:nth-of-type(8) {
+    border-right: 0px !important;
+  }
+  .lendingInstitutionCard:nth-of-type(2)::after,
+  .lendingInstitutionCard:nth-of-type(4)::after,
+  .lendingInstitutionCard:nth-of-type(6)::after,
+  .lendingInstitutionCard:nth-of-type(8)::after {
+    opacity: 0;
+  }
+  .lendingInstitutionCard:nth-of-type(7),
+  .lendingInstitutionCard:nth-of-type(8) {
+    border-bottom: 0px !important;
+  }
+  .lendingInstitutionCard:nth-of-type(7)::after,
+  .lendingInstitutionCard:nth-of-type(8)::after {
+    opacity: 0;
+  }
+  .lendingInstitution .section-title h2 br {
+    display: none !important;
+  }
+  .lendingInstitution .section-title p {
+    text-align: center;
+  }
+  .lendingInstitutionCard h5 {
+    font-size: 1rem !important;
+  }
+  .lendingInstitutionRow {
+    margin: 30px 0px 40px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .lendingInstitution {
+    padding-top: 0px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .lendingInstitution .section-title h2,
+  .lendingInstitution .section-title p {
+    text-align: left;
+  }
+  .lendingInstitutionRow {
+    margin: 0px;
+    padding: 18px 15px 40px;
+    background: transparent;
+  }
+  .lendingInstitutionRow .lendingInstitutionCard {
+    background: rgba(241, 244, 249, 0.75);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    gap: 5px;
+    border: 0px !important;
+  }
+  .lendingInstitutionRow .lendingInstitutionCard .icon {
+    width: 50px;
+    height: 50px;
+    background-color: #ffffff;
+  }
+  .lendingInstitutionRow .lendingInstitutionCard .icon img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+  }
+  .lendingInstitutionRow .lendingInstitutionCard p {
     font-size: 14px;
-    font-weight: 400;
-    color: var(--bodycolor);
-}
-.market_section_list li:hover{
-  border-color: var(--bodycolor);
+  }
+  .lendingInstitutionRow .lendingInstitutionCard:last-child {
+    margin-bottom: 0px !important;
+  }
+  .lendingInstitutionRow .lendingInstitutionCard::after {
+    opacity: 0 !important;
+  }
 }
 
 .functions_section{
