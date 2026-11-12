@@ -549,7 +549,6 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 /* --------------------------------------------------------------------------
    5. CONTACT CTA RIBBON BANNER (.contentPanel_banner_section / .contactCta)
    1:1 Exact Match with Live Reference Site (sysarcinfomatix.com/online-solution/)
-   Features Distressed Paper Mask & Honeycomb Background
    -------------------------------------------------------------------------- */
 .fl-node-6875103b81d87 > .fl-row-content-wrap,
 .contentPanel_banner_section .fl-row-content-wrap,
@@ -592,30 +591,25 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   background: linear-gradient(90deg, rgb(15, 61, 104) 0%, rgb(91, 38, 76) 100%) !important;
   padding: 20px 0 35px 0 !important;
   position: relative;
-  overflow: hidden;
 }
 
 .contactCta::before {
-  content: "";
-  background: url("../images/cta-right-bg.png") no-repeat right center;
-  background-size: cover;
+  background: url("../images/cta-right-bg.png");
   right: 0;
-  position: absolute;
-  height: 100%;
-  top: 0;
-  bottom: 0;
-  width: 300px;
-  pointer-events: none;
-  z-index: 1;
 }
 
 .contactCta::after {
-  content: "";
-  background: url("../images/cta-left-bg.svg") no-repeat left center;
-  background-size: cover;
+  background: url("../images/cta-left-bg.svg");
   left: 0;
+}
+
+.contactCta::before,
+.contactCta::after {
+  content: "";
   position: absolute;
   height: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
   top: 0;
   bottom: 0;
   width: 300px;
@@ -629,7 +623,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   flex-direction: column !important;
   align-items: center !important;
   text-align: center !important;
-  padding: 0 !important;
+  padding: 10px 15px !important;
   position: relative;
   z-index: 10;
 }
@@ -648,7 +642,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   letter-spacing: -0.01em !important;
   font-family: 'Ilisarniq', sans-serif !important;
   text-align: center !important;
-  line-height: 1.35 !important;
+  line-height: 1.3 !important;
 }
 
 .contactCta .fl-cta-wrap .fl-cta-button,
@@ -669,21 +663,12 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   border-radius: 100px !important;
   padding: 0.6rem 0.8rem 0.8rem 0.8rem !important;
   font-size: 1rem !important;
-  min-width: 150px !important;
+  min-width: 150px;
   font-weight: 500 !important;
   font-family: 'Ilisarniq', sans-serif !important;
   text-decoration: none !important;
-  transition: all 0.3s ease-in-out !important;
-}
-
-.contactCta .fl-cta-wrap .fl-cta-button .fl-button:hover,
-.contactCta .btn-contact-cta:hover,
-.contactCta .fl-button:hover {
-  background-color: var(--Raspberry-hv, #8d4471) !important;
-  color: #ffffff !important;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-  animation: wobble 0.7s ease-in-out both;
+  transition: all 0.3s ease-in-out;
+  box-shadow: none !important;
 }
 
 .contactCta .btn-contact-cta:hover,
@@ -1334,7 +1319,6 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 }
 
 /* --------------------------------------------------------------------------
-   /* --------------------------------------------------------------------------
    11. FLOATING CONTACT WIDGETS (WhatsApp + Zoho SalesIQ Live Assistance)
    1:1 Exact Parity with Live Reference Site (sysarcinfomatix.com/online-solution/)
    -------------------------------------------------------------------------- */
@@ -1354,52 +1338,46 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   animation: chaty-animation-bounce 5s cubic-bezier(.84,-.54,.31,1.19) infinite;
 }
 
-/* Chaty WhatsApp Widget - 1:1 Live Match */
-.chaty-widget.right-position {
-  position: fixed !important;
-  right: 20px !important;
-  bottom: 95px !important;
-  z-index: 997 !important;
+.sysarc-floating-contact-widgets {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  font-family: 'Ilisarniq', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   pointer-events: auto;
 }
 
-.chaty-widget .chaty-channel-link,
-.chaty-widget .chaty-i-trigger,
-.chaty-widget .chaty-channels {
-  display: block;
-}
-
-.chaty-widget .chaty-channel-link a,
+/* WhatsApp Floating Channel (Exact Chaty Design) */
 .sysarc-float-whatsapp {
   width: 56px;
   height: 56px;
   border-radius: 50%;
   background-color: #49E670;
-  display: flex !important;
+  display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   text-decoration: none;
   position: relative;
-  cursor: pointer;
 }
 
-.chaty-widget .chaty-channel-link a:hover,
 .sysarc-float-whatsapp:hover {
   transform: scale(1.08);
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
 }
 
-.chaty-widget .chaty-channel-link a svg,
 .sysarc-float-whatsapp svg {
   width: 39px;
   height: 39px;
   display: block;
 }
 
-/* Chaty Tooltip */
-.chaty-tooltiptext,
+/* WhatsApp Tooltip */
 .sysarc-wa-tooltip {
   position: absolute;
   right: calc(100% + 12px);
@@ -1415,11 +1393,9 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.2s ease, visibility 0.2s ease;
-  font-family: 'Ilisarniq', sans-serif !important;
   font-weight: 500;
 }
 
-.chaty-tooltiptext::after,
 .sysarc-wa-tooltip::after {
   content: "";
   position: absolute;
@@ -1431,120 +1407,12 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   border-color: transparent transparent transparent #333333;
 }
 
-.chaty-widget .chaty-channel-link a:hover .chaty-tooltiptext,
 .sysarc-float-whatsapp:hover .sysarc-wa-tooltip {
   opacity: 1;
   visibility: visible;
 }
 
-/* Zoho SalesIQ Float Widget - 1:1 Live Match */
-.zsiq-float {
-  position: fixed !important;
-  bottom: 10px !important;
-  right: 10px !important;
-  z-index: 996 !important;
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  background-color: var(--AzureBlue, #0E456E);
-  border-radius: 50%;
-  box-shadow: 0 4px 16px rgba(14, 69, 110, 0.35);
-  cursor: pointer;
-  transition: transform 0.25s ease, background-color 0.25s ease;
-  border: none;
-  color: #ffffff;
-}
-
-.zsiq-float:hover {
-  background-color: #072a44;
-  transform: scale(1.06);
-}
-
-.zsiq-chat-icn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.zsiq-float-tooltip {
-  position: absolute;
-  right: 70px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: #ffffff;
-  border-radius: 8px;
-  padding: 8px 14px 8px 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
-  border: 1px solid #e2e8f0;
-  line-height: 1.35;
-  white-space: nowrap;
-  animation: floatTooltipFade 0.3s ease;
-}
-
-.zsiq-float-tooltip::after {
-  content: "";
-  position: absolute;
-  right: -6px;
-  top: 50%;
-  transform: translateY(-50%) rotate(45deg);
-  width: 10px;
-  height: 10px;
-  background: #ffffff;
-  border-right: 1px solid #e2e8f0;
-  border-top: 1px solid #e2e8f0;
-}
-
-.zsiq-float-tooltip .zsiq-clr3 {
-  font-size: 13px;
-  font-weight: 700;
-  color: #1e293b;
-  font-family: 'Ilisarniq', sans-serif !important;
-}
-
-.zsiq-float-tooltip .zsiq-clr6 {
-  font-size: 11px;
-  color: #64748b;
-  margin-top: 1px;
-  font-family: 'Ilisarniq', sans-serif !important;
-}
-
-.zsiq-tultip-close {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  width: 18px;
-  height: 18px;
-  background: #e2e8f0;
-  color: #475569;
-  border-radius: 50%;
-  font-size: 13px;
-  line-height: 16px;
-  text-align: center;
-  font-style: normal;
-  cursor: pointer;
-}
-
-.zsiq-tultip-close:hover {
-  background: #cbd5e1;
-  color: #1e293b;
-}
-
-/* Fallback Wrapper for Multi-platform Stacking */
-.sysarc-floating-contact-widgets {
-  position: fixed;
-  right: 20px;
-  bottom: 10px;
-  z-index: 999999;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 15px;
-  font-family: 'Ilisarniq', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  pointer-events: auto;
-}
-
+/* Zoho SalesIQ Live Assistance Chat Widget */
 .sysarc-float-assistance {
   display: flex;
   align-items: center;
@@ -1639,38 +1507,25 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   to { opacity: 1; transform: translateX(0); }
 }
 
-@media (max-width: 768px) {
-  .chaty-widget.right-position {
-    right: 16px !important;
-    bottom: 80px !important;
+@media (max-width: 576px) {
+  .sysarc-floating-contact-widgets {
+    right: 16px;
+    bottom: 16px;
+    gap: 8px;
   }
-  .chaty-widget .chaty-channel-link a,
   .sysarc-float-whatsapp {
     width: 48px;
     height: 48px;
   }
-  .chaty-widget .chaty-channel-link a svg,
   .sysarc-float-whatsapp svg {
     width: 32px;
     height: 32px;
   }
-  .zsiq-float {
-    right: 16px !important;
-    bottom: 16px !important;
-    width: 50px;
-    height: 50px;
-  }
-  .zsiq-float-tooltip,
-  .sysarc-assistance-tooltip {
-    display: none;
-  }
-  .sysarc-floating-contact-widgets {
-    right: 16px;
-    bottom: 16px;
-    gap: 10px;
-  }
   .sysarc-assistance-btn {
     width: 48px;
     height: 48px;
+  }
+  .sysarc-assistance-tooltip {
+    display: none;
   }
 }
