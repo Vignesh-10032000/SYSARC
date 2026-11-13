@@ -43,3 +43,16 @@ footer.footerSec .wp-block-column {
     flex-basis: 100% !important;
   }
 }
+
+#pum-806.pum-overlay {
+  background-color: rgba(0, 0, 0, 0.58);
+}
+
+#pum-806 form[data-static-form] .nf-field-container {
+  margin-bottom: 5px;
+}
+
+form[data-static-form] .static-form-status[data-error]:not(:empty) {
+  margin-top: 0.75rem;
+  color: #a11919;
+}

@@ -45,7 +45,7 @@ if ($path === '/mailer.php') {
     return;
 }
 // Never expose local configuration, repository files, source tools or PHP admin pages.
-if (preg_match('~(^|/)(\.|scratch|tools|PHPMailer|contact_leads\.sql|db_|view-leads|mailer__)~i', $path)) {
+if (preg_match('~(^|/)(\.|scratch|tools|PHPMailer|contact_leads\.sql|db_|view-leads|mailer__|mail\.log$)~i', $path)) {
     http_response_code(404);
     echo 'Not found';
     return;

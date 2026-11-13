@@ -84,7 +84,7 @@ class PreviewTests(unittest.TestCase):
     def test_private_files_are_not_served(self):
         for path in ['/.git/config', '/smtp_config.php', '/db_config.php',
                      '/tools/export_reference.py', '/scratch/parity/inventory.json',
-                     '/view-leads.php', '/PHPMailer/SMTP.php']:
+                     '/view-leads.php', '/PHPMailer/SMTP.php', '/mail.log']:
             with self.subTest(path=path):
                 self.assertEqual(requests.get(BASE + path, timeout=10).status_code, 404)
 

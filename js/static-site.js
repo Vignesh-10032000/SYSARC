@@ -40,6 +40,17 @@
         form.requestSubmit();
       }
     }, true);
+    for (const checkbox of form.querySelectorAll('.listcheckbox-wrap input[type=checkbox]')) {
+      const label = checkbox.labels[0];
+      if (!label) continue;
+      const syncCheckbox = () => label.classList.toggle('nf-checked-label', checkbox.checked);
+      checkbox.addEventListener('change', syncCheckbox);
+      syncCheckbox();
+      if (checkbox.value === 'qa-and-amp-amp-testing') {
+        label.textContent = 'QA & Testing';
+        checkbox.value = 'qa-and-testing';
+      }
+    }
     form.addEventListener('input', event => setFieldError(event.target, false));
     form.addEventListener('keydown', event => {
       if (form.classList.contains('fl-subscribe-form') && event.key === 'Enter' && event.target.matches('input')) {
@@ -55,8 +66,12 @@
       const invalid = inputs.filter(input => !input.checkValidity());
       inputs.forEach(input => setFieldError(input, !input.checkValidity()));
       const status = form.querySelector('.static-form-status');
+      status?.removeAttribute('data-error');
       if (invalid.length) {
-        if (status) status.textContent = 'Please correct the errors before submitting this form.';
+        if (status) {
+          status.setAttribute('data-error', '');
+          status.textContent = 'Please correct the errors before submitting this form.';
+        }
         invalid[0].focus();
         return;
       }
@@ -68,7 +83,7 @@
       if (submit) submit.disabled = true;
       if (status) status.textContent = 'Submitting…';
       try {
-        const response = await fetch('/mailer.php', {
+        const response = await fetch(form.action, {
           method: 'POST', body: data,
           headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json'},
           signal: AbortSignal.timeout(20000),
@@ -93,7 +108,12 @@
           window.location.assign(form.dataset.redirect || successPage);
         }
       } catch (error) {
-        if (status) status.textContent = error.name === 'TimeoutError' ? 'The request timed out. Please try again.' : error.message;
+        if (status) {
+          status.setAttribute('data-error', '');
+          status.textContent = error.name === 'TimeoutError'
+            ? 'The request timed out. Please try again.'
+            : error.message;
+        }
       } finally {
         form.dataset.submitting = 'false';
         if (submit) submit.disabled = false;
