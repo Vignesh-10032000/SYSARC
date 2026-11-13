@@ -86,53 +86,6 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 /* --------------------------------------------------------------------------
    2. HERO BANNER (.innerPageHero / .loanManagementBanner)
    -------------------------------------------------------------------------- */
-.fl-node-6875103b81d73 > .fl-row-content-wrap,
-.innerPageHero.onlineSolutionBanner,
-.innerPageHero.loanManagementBanner {
-  background-color: #0c1a30 !important;
-  background-image: url('../images/online-solution-banner.jpg') !important;
-  background-repeat: no-repeat !important;
-  background-position: right center !important;
-  background-attachment: scroll !important;
-  background-size: cover !important;
-  min-height: 500px !important;
-  display: flex !important;
-  align-items: center !important;
-  position: relative !important;
-  padding: 0 !important;
-  overflow: hidden;
-}
-
-.innerPageHero {
-  position: relative;
-}
-
-.innerPageHero:before {
-  content: "";
-  background: url("../images/hero_bg_strip.svg") no-repeat center top;
-  position: absolute;
-  bottom: 15px;
-  width: 380px;
-  left: 0;
-  height: 500px;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.innerPageHero::after {
-  content: "";
-  background: url("../images/white-wave-bg.svg") no-repeat top center;
-  background-size: 105% !important;
-  position: absolute;
-  bottom: -3px;
-  width: 100%;
-  left: 0;
-  height: 4rem;
-  transform: rotate(180deg);
-  pointer-events: none;
-  z-index: 2;
-}
-
 .innerPageHero .hero-content {
   max-width: 780px;
   position: relative;
@@ -259,6 +212,11 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   color: var(--sysarc-text-body);
   text-align: center;
   font-family: 'Ilisarniq', sans-serif !important;
+}
+
+.onlineSliderBtmSpace .section-title p {
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* 3D Tablet Presentation matching live site (Single Tablet Frame) */
@@ -391,60 +349,25 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   animation: none !important;
   background-color: var(--sysarc-badge-bg, #fae1f1) !important;
   border: 1px solid var(--sysarc-badge-border, #c47caa) !important;
-  color: var(--sysarc-plum, #5e1d46) !important;
   border-radius: 100px !important;
   padding: 6px 18px !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  font-family: 'Ilisarniq', sans-serif !important;
-  letter-spacing: 0.02em !important;
   text-transform: capitalize !important;
   margin-bottom: 18px !important;
   white-space: nowrap !important;
   box-shadow: none !important;
 }
 
-.faqSecLight h2,
 .faqSec h2 {
-  font-size: 32px !important;
-  font-weight: 400 !important;
-  color: var(--sysarc-navy) !important;
-  line-height: 1.35 !important;
   margin-bottom: 18px !important;
-  font-family: 'Ilisarniq', sans-serif !important;
 }
 
-.faqSecLight h2 span,
-.faqSec h2 span {
-  color: var(--sysarc-plum) !important;
-  font-family: 'Ilisarniq', sans-serif !important;
-  font-weight: 600 !important;
-}
-
-.faqSecLight h2 span em,
-.faqSec h2 span em {
-  font-family: 'Ilisarniq', sans-serif !important;
-  font-style: italic !important;
-  font-weight: 400 !important;
-  color: var(--sysarc-plum) !important;
-}
-
-.faqSecLight p,
-.faqSec p {
-  font-size: 1.05rem;
-  color: var(--sysarc-text-body);
-  line-height: 1.7;
+.faqSec .section-title p {
   margin-bottom: 28px;
   max-width: 520px;
-  font-family: 'Ilisarniq', sans-serif !important;
 }
 
-.faqSecLight p .perfectTxt,
-.faqSecLight p em,
-.faqSec p .perfectTxt {
-  font-family: 'Ilisarniq', sans-serif !important;
-  font-style: italic !important;
-  color: var(--sysarc-plum) !important;
+.faqSec .section-title p .perfectTxt {
+  color: inherit !important;
 }
 
 .faqSecLight .btn-blue,
@@ -454,9 +377,6 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   background-color: var(--sysarc-navy-btn, #0e456e) !important;
   border: 1px solid var(--sysarc-navy-btn, #0e456e) !important;
   color: #ffffff !important;
-  font-weight: 500;
-  font-size: 15px;
-  font-family: 'Ilisarniq', sans-serif !important;
   padding: 10px 30px;
   border-radius: 100px !important;
   text-decoration: none !important;
@@ -511,7 +431,6 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 .fl-accordion .fl-accordion-item .fl-accordion-button .fl-accordion-button-label,
 .faqSecLight .fl-accordion-button-label {
   font-family: 'Ilisarniq', sans-serif !important;
-  font-size: 1.125rem;
   font-weight: 400;
   color: var(--AzureBlue, #0e456e) !important;
   text-decoration: none;
@@ -673,13 +592,8 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 .contactCta .fl-cta-wrap .fl-cta-text .fl-cta-title,
 .contactCta .fl-cta-title {
   color: #ffffff !important;
-  font-size: 1.6rem !important; /* 25.6px exact live match */
-  font-weight: 400 !important;
   margin-bottom: 15px !important;
-  letter-spacing: -0.01em !important;
-  font-family: 'Ilisarniq', sans-serif !important;
   text-align: center !important;
-  line-height: 1.3 !important;
 }
 
 .contactCta .fl-cta-wrap .fl-cta-button,
@@ -1158,15 +1072,8 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   .innerPageHero h1 {
     font-size: 2.25rem;
   }
-  .innerPageHero {
-    min-height: 440px;
-    padding: 100px 0 60px 0;
-  }
   .faqSecLight {
     padding: 60px 0;
-  }
-  .faqSecLight h2 {
-    font-size: 1.9rem;
   }
   .retail_section_online .tablet-shell,
   .retailProductSlider .fl-module-content {
@@ -1254,9 +1161,6 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   }
   .retail_section_online .section-title {
     font-size: 1.75rem;
-  }
-  .faqSecLight h2 {
-    font-size: 1.65rem;
   }
   .contactCta .fl-cta-title {
     font-size: 1.25rem !important;
