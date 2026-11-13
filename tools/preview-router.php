@@ -73,7 +73,12 @@ if (preg_match('~^/blog/page/([0-9]+)/?$~', $path, $match)) {
     return;
 }
 if (preg_match('~^/blog/([a-zA-Z0-9_-]+)/?$~', $path, $match)) {
-    header('Location: https://sysarcinfomatix.com/' . $match[1] . '/', true, 301);
+    $slug = $match[1];
+    $localArticles = ['the-neo-kids-in-town', 'the-world-of-apis', 'safe-case-study'];
+    $destination = in_array($slug, $localArticles, true)
+        ? '/' . $slug
+        : 'https://sysarcinfomatix.com/' . $slug . '/';
+    header('Location: ' . $destination, true, 301);
     return;
 }
 if (preg_match('~^/blog(?:\.html|/.*)?$~', $path) || $path === '/blog-detail.html') {

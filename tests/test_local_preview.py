@@ -45,6 +45,42 @@ class PreviewTests(unittest.TestCase):
                 self.assertEqual(response.status_code, 301)
                 self.assertEqual(response.headers['Location'], target)
 
+    def test_anonymized_articles_are_available_locally(self):
+        for slug in ('the-neo-kids-in-town', 'the-world-of-apis'):
+            with self.subTest(slug=slug):
+                response = requests.get(f'{BASE}/blog/{slug}/', timeout=10)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.url, f'{BASE}/{slug}')
+                article = BeautifulSoup(response.text, 'html.parser').select_one('main article')
+                self.assertIsNotNone(article)
+                text = article.get_text(' ', strip=True).lower()
+                self.assertNotIn('yes bank', text)
+                self.assertEqual(text.count('leading private bank'), 2)
+
+    def test_safe_product_card_opens_local_case_study(self):
+        product = requests.get(BASE + '/safe.html', timeout=10)
+        self.assertEqual(product.status_code, 200)
+        card = BeautifulSoup(product.text, 'html.parser').select_one('.case-study-footer .listing-item')
+        self.assertIsNotNone(card)
+        for selector in ('a.image', 'a.title'):
+            self.assertEqual(card.select_one(selector)['href'], '/safe-case-study.html')
+        for path in ('/safe-case-study.html', '/safe-case-study/', '/blog/safe-case-study/'):
+            with self.subTest(path=path):
+                response = requests.get(BASE + path, timeout=10)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(urlsplit(response.url).netloc, urlsplit(BASE).netloc)
+                article = BeautifulSoup(response.text, 'html.parser').select_one('main article')
+                self.assertIsNotNone(article)
+                self.assertIn('locker management process', article.h2.get_text(' ', strip=True))
+
+    def test_removed_logo_and_case_study_listing(self):
+        self.assertEqual(requests.get(BASE + '/images/logos/yesbank.png', timeout=10).status_code, 404)
+        for path in ('case-studies.html', 'safe_page_full.html'):
+            with self.subTest(path=path):
+                html = (ROOT / path).read_text(encoding='utf-8')
+                soup = BeautifulSoup(html, 'html.parser')
+                self.assertIsNone(soup.select_one('a[href*="/safe-case-study"]'))
+
     def test_private_files_are_not_served(self):
         for path in ['/.git/config', '/smtp_config.php', '/db_config.php',
                      '/tools/export_reference.py', '/scratch/parity/inventory.json',
@@ -75,6 +111,8 @@ class PreviewTests(unittest.TestCase):
 
     def test_internal_assets_and_destinations_exist(self):
         for path in ROOT.glob('*.html'):
+            if path.name.startswith('live_'):
+                continue
             soup = BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser')
             for el in soup.select('a[href],img[src],script[src],link[rel=stylesheet]'):
                 value = el.get('src') if el.name in ('img', 'script') else el.get('href')

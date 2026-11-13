@@ -13,6 +13,7 @@ CACHE = ROOT / 'scratch' / 'parity'
 WP = 'https://sysarcinfomatix.com/'
 REMOTE_SLUGS = {'qa_testing': 'qa-testing', 'services_channel_sales': 'services-channel-sales'}
 SKIP = {'blog.html', 'blog-detail.html', 'coming-soon.html', 'safe_page_full.html',
+        'the-neo-kids-in-town.html', 'the-world-of-apis.html', 'safe-case-study.html',
         'digital_lending_platform--Online.html', 'loan_monitoring_solutions--credit-monitoring.html',
         'standard--loan-management-system.html', 'lendperfect los corporate msme.html'}
 

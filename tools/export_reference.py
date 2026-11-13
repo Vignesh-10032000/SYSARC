@@ -42,6 +42,7 @@ class Exporter:
         self.pages = [r for r in inventory if r.get('status') == 200]
         self.routes = {'/': 'index.html'}
         self.routes.update({urlparse(r['remote']).path: r['file'] for r in self.pages})
+        self.routes['/safe-case-study/'] = 'safe-case-study.html'
         policy = ROOT / 'data/client-logo-policy.json'
         self.logo_policy = json.loads(policy.read_text(encoding='utf-8')) if policy.exists() else {}
 
@@ -224,6 +225,16 @@ class Exporter:
         # Match Chromium's HTML5 repair of nested paragraphs and malformed legacy markup.
         soup = BeautifulSoup((CACHE / (Path(filename).stem + '.html')).read_text(encoding='utf-8'), 'html5lib')
         self.preserve_client_logos(soup, filename)
+        if filename == 'case-studies.html':
+            for card in soup.select('.listing-item:has(a[href*="/safe-case-study"])'):
+                listing = card.parent
+                card.decompose()
+                if not listing.select_one('.listing-item'):
+                    module = listing.find_parent(class_='caseStudyGrp')
+                    heading = module.find_previous_sibling(class_='fl-node-6870c65f609b1')
+                    if heading:
+                        heading.decompose()
+                    module.decompose()
         for el in soup.select('link[rel="https://api.w.org/"],link[rel=EditURI],link[rel=shortlink],meta[name=generator]'):
             el.decompose()
         for el in list(soup.select('script')):
