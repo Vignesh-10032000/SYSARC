@@ -94,6 +94,13 @@ AddDefaultCharset UTF-8
     AddType font/otf .otf
 </IfModule>
 
+# Revalidate HTML on navigation so returning visitors pick up new deployments.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|htm)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
 # Caching headers for performance
 <IfModule mod_expires.c>
     ExpiresActive On
