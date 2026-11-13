@@ -27,6 +27,11 @@ SCRIPT_ASSET = re.compile(r'https?://sysarcinfomatix\.com/(?:wp-content|wp-inclu
 SKIP_IDS = ('nf-', 'tmpl-nf-', 'backbone-', 'underscore-', 'contact-form-7-', 'swv-', 'wp-i18n-', 'wp-hooks-')
 
 
+def versioned_asset(path):
+    digest = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+    return f'/{path}?v={digest}'
+
+
 class Exporter:
     def __init__(self, output, refresh_css=False):
         self.output = output
@@ -363,9 +368,9 @@ class Exporter:
                     target = self.asset(url)
                     value = value.replace(url, target).replace(url.replace('/', '\\/'), target)
                 el[attr] = value
-        script = soup.new_tag('script', src='/js/static-site.js')
+        script = soup.new_tag('script', src=versioned_asset('js/static-site.js'))
         soup.body.append(script)
-        soup.head.append(soup.new_tag('link', rel='stylesheet', href='/css/static-site.css'))
+        soup.head.append(soup.new_tag('link', rel='stylesheet', href=versioned_asset('css/static-site.css')))
         serialized = '\n'.join(line.rstrip() for line in str(soup).splitlines()) + '\n'
         (self.output / filename).write_text(serialized, encoding='utf-8')
         print('Built', filename, flush=True)
