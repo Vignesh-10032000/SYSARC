@@ -47,7 +47,7 @@ class Exporter:
         self.logo_policy = json.loads(policy.read_text(encoding='utf-8')) if policy.exists() else {}
 
     def preserve_client_logos(self, soup, filename):
-        """Client-logo membership intentionally follows the pre-audit local site."""
+        """Keep the approved logos in each customer or partner gallery."""
         def replace_items(container, selector, images):
             items = container.select(selector)
             if not items:
@@ -72,12 +72,26 @@ class Exporter:
                 replace_items(groups[0], '.swiper-slide', self.logo_policy['home_ticker'])
                 replace_items(groups[1], '.swiper-slide', self.logo_policy['home_clients'] * 2)
         elif filename == 'customers-partners.html' and self.logo_policy:
-            galleries = soup.select('.fl-module-gallery .fl-gallery')
-            groups = self.logo_policy['customer_groups']
-            # WordPress combines the original public/private customer lists in its first gallery.
-            wanted = [groups[0] + groups[1], groups[2], groups[3]]
-            for gallery, images in zip(galleries, wanted):
-                replace_items(gallery, '.fl-gallery-item', images)
+            galleries = (
+                ('[role="tabpanel"][data-index="0"] [data-post-id="334"] .fl-gallery', '.fl-gallery-item'),
+                ('[role="tabpanel"][data-index="0"] [data-post-id="6045"] .fl-gallery', '.fl-gallery-item'),
+                ('[role="tabpanel"][data-index="1"] [data-post-id="339"] .fl-gallery', '.fl-gallery-item'),
+                ('#channel_partner_logos .fl-mosaicflow-content', '.fl-mosaicflow-item'),
+            )
+            for (gallery_selector, item_selector), images in zip(galleries, self.logo_policy['customer_groups'], strict=True):
+                gallery = soup.select_one(gallery_selector)
+                if gallery is not None:
+                    items = {
+                        '/assets/reference' + urlparse(item.img['src']).path: item
+                        for item in gallery.select(item_selector) if item.img
+                    }
+                    if all(image['src'] in items for image in images):
+                        for item in gallery.select(item_selector):
+                            item.extract()
+                        for image in images:
+                            gallery.append(items[image['src']])
+                    else:
+                        replace_items(gallery, item_selector, images)
 
     def css_url(self, raw, base):
         if raw.startswith(('data:', '#', '%23')):
@@ -112,9 +126,11 @@ class Exporter:
     def asset(self, url):
         if not url or url.startswith(('data:', '#', 'blob:')):
             return url
-        if url.startswith('/images/'):
+        for asset_directory in ('images', 'assets/reference'):
+            if not url.startswith('/' + asset_directory + '/'):
+                continue
             source = (ROOT / url.lstrip('/')).resolve()
-            if source.is_file() and source.is_relative_to(ROOT / 'images'):
+            if source.is_file() and source.is_relative_to(ROOT / asset_directory):
                 target = self.output / url.lstrip('/')
                 if target.resolve() != source and not target.exists():
                     target.parent.mkdir(parents=True, exist_ok=True)
@@ -183,13 +199,26 @@ class Exporter:
         return url.geturl()
 
     def static_form(self, container):
-        template = self.forms.get(container.get('id'))
+        container_id = container.get('id', '')
+        template_id = re.sub(r'_\d+(?=-cont$)', '', container_id)
+        template = self.forms.get(template_id)
         if not template:
             return
         replacement = BeautifulSoup(template, 'html.parser').select_one('.nf-form-cont')
+        suffix = container_id.removesuffix('-cont').removeprefix(template_id.removesuffix('-cont'))
+        if suffix:
+            # Match Ninja Forms' instance IDs so labels and popup scripts target this copy.
+            instance_id = re.compile(r'^(nf-(?:form-(?:title-|errors-)?|(?:label-)?field-(?:hp-)?|error-))(\d+)(?=-|$)')
+            for element in [replacement, *replacement.find_all()]:
+                for attr in ('id', 'for', 'aria-labelledby', 'aria-describedby'):
+                    if attr in element.attrs:
+                        element[attr] = ' '.join(instance_id.sub(r'\g<1>\g<2>' + suffix, token)
+                                                  for token in element[attr].split())
+                if element.has_attr('data-field-id'):
+                    element['data-field-id'] += suffix
         form = replacement.select_one('form')
         form['action'], form['method'], form['data-static-form'] = '/mailer.php', 'post', ''
-        form['data-form-type'] = {'nf-form-5-cont':'contact', 'nf-form-3-cont':'demo'}.get(container.get('id'), 'quote')
+        form['data-form-type'] = {'nf-form-5-cont':'contact', 'nf-form-3-cont':'demo'}.get(template_id, 'quote')
         for field in form.select('input,textarea,select'):
             label = field.find_parent(class_='nf-field-container')
             label = label.select_one('.nf-field-label') if label else None

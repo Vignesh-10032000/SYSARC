@@ -20,10 +20,15 @@ class PreviewTests(unittest.TestCase):
         for container, expected in zip(groups, [policy['home_ticker'], policy['home_clients'] * 2]):
             self.assertEqual([e['src'] for e in container.select('.sp-lc-logo img')], [e['src'] for e in expected])
         customers = BeautifulSoup((ROOT / 'customers-partners.html').read_text(encoding='utf-8'), 'html.parser')
-        wanted = [policy['customer_groups'][0] + policy['customer_groups'][1], policy['customer_groups'][2], policy['customer_groups'][3]]
-        galleries = customers.select('.fl-module-gallery .fl-gallery')
-        self.assertEqual(len(galleries), len(wanted))
-        for gallery, expected in zip(galleries, wanted):
+        indian, global_customers = customers.select('.fl-tabs-panel-content[role="tabpanel"]')
+        public, private = indian.select('.fl-gallery')
+        self.assertEqual([heading.get_text(' ', strip=True) for heading in indian.select('h3')],
+                         ['Public Sector Customers', 'Private Sector Customers'])
+        global_gallery, = global_customers.select('.fl-gallery')
+        partners = customers.select_one('#channel_partner_logos .channelPartnerLogos')
+        self.assertIsNone(partners.find_parent(class_='fl-tabs-panel-content'))
+        for gallery, expected in zip((public, private, global_gallery, partners),
+                                     policy['customer_groups'], strict=True):
             self.assertEqual([e['src'] for e in gallery.select('img')], [e['src'] for e in expected])
 
     def test_routes_and_aliases(self):

@@ -82,153 +82,153 @@
   "customer_groups": [
     [
       {
-        "src": "/images/logos/Punjab_National_Bank.svg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/Punjab_National_Bank.svg",
         "alt": "Punjab_National_Bank"
       },
       {
-        "src": "/images/logos/canara-bank.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/canara-bank-150x150.jpg",
         "alt": "Canara_Bank"
       },
       {
-        "src": "/images/logos/Public-sector-union-bank.png",
+        "src": "/assets/reference/wp-content/uploads/2019/05/Public-sector-union-bank-150x101.png",
         "alt": "Union_Bank"
       },
       {
-        "src": "/images/logos/uco-bank.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/uco-bank.jpg",
         "alt": "UCO_Bank"
       },
       {
-        "src": "/images/logos/iob-bank.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/iob-bank-150x150.jpg",
         "alt": "IOB_Bank"
       },
       {
-        "src": "/images/logos/central-bank-of-india.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/central-bank-of-india-150x62.jpg",
         "alt": "Central_Bank_of_India"
       },
       {
-        "src": "/images/logos/paschim-banga-gramin-bank.svg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/paschim-banga-gramin-bank.svg",
         "alt": "paschim-banga-gramin-bank"
       },
       {
-        "src": "/images/logos/PSB_logo.png",
+        "src": "/assets/reference/wp-content/uploads/2025/08/PSB_logo-1.png",
         "alt": "PSB_logo"
       },
       {
-        "src": "/images/logos/kgb-logo.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/kgb-logo-1.jpg",
         "alt": "KGB_Bank"
       }
     ],
     [
       {
-        "src": "/images/logos/Kotak.jpg",
+        "src": "/assets/reference/wp-content/uploads/2019/05/Kotak.jpg",
         "alt": "Kotak_Bank"
       },
       {
-        "src": "/images/logos/axis-bank-logo.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/axis-bank-logo.jpg",
         "alt": "Axis_Bank"
       },
       {
-        "src": "/images/logos/taab-logo.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/taab-logo.jpg",
         "alt": "Taab_Bank"
       },
       {
-        "src": "/images/logos/kvb-logo.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/kvb-logo.jpg",
         "alt": "KVB_Bank"
       },
       {
-        "src": "/images/logos/Federal_bank_India.svg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/Federal_bank_India.svg",
         "alt": "Federal_Bank_India"
       },
       {
-        "src": "/images/logos/karnatka-bank.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/karnatka-bank.jpg",
         "alt": "Karnatka_Bank"
       },
       {
-        "src": "/images/logos/jk-bank.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/jk-bank.jpg",
         "alt": "JK_Bank"
       },
       {
-        "src": "/images/logos/ujjivan.jpg",
+        "src": "/assets/reference/wp-content/uploads/2019/05/ujjivan-150x105.jpg",
         "alt": "Ujjivan_Bank"
       },
       {
-        "src": "/images/logos/janasmall.jpg",
+        "src": "/assets/reference/wp-content/uploads/2019/06/janasmall-150x136.jpg",
         "alt": "Jana_Small_Finance_Bank"
       },
       {
-        "src": "/images/logos/northern-bank.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/northern-bank.jpg",
         "alt": "Northern_Bank"
       },
       {
-        "src": "/images/logos/dhanlaxmi-bank.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/dhanlaxmi-bank.jpg",
         "alt": "Dhanlaxmi_Bank"
       },
       {
-        "src": "/images/logos/idbi_logo.jpeg",
+        "src": "/assets/reference/wp-content/uploads/2019/05/12-150x150.jpeg",
         "alt": "IDBI_Bank"
       },
       {
-        "src": "/images/logos/tafe-bank.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/tafe-bank.jpg",
         "alt": "TAFE_Bank"
       },
       {
-        "src": "/images/logos/rbl-bank.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/rbl-bank.jpg",
         "alt": "RBL_Bank"
       }
     ],
     [
       {
-        "src": "/images/logos/fhlbank_atlanta.png",
+        "src": "/assets/reference/wp-content/uploads/2019/05/f9-150x150.png",
         "alt": "fhlbank_atlanta"
       },
       {
-        "src": "/images/logos/fhlbank_indianapolis.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/fhl-bank.jpg",
         "alt": "fhlbank_indianapolis"
       },
       {
-        "src": "/images/logos/adcb_logo.jpg",
+        "src": "/assets/reference/wp-content/uploads/2019/05/adcb-1.jpg",
         "alt": "ADCB_Logo"
       },
       {
-        "src": "/images/logos/almasraf_logo.jpg",
+        "src": "/assets/reference/wp-content/uploads/2025/08/almasraf.jpg",
         "alt": "Almasraf_Logo"
       },
       {
-        "src": "/images/logos/siddhartha_bank_logo.jpg",
+        "src": "/assets/reference/wp-content/uploads/2019/05/siddhartha_bank_fb-e1578892516984-150x150.jpg",
         "alt": "Siddhartha_Bank_Logo"
       }
     ],
     [
       {
-        "src": "/images/logos/ibm_logo.jpg",
+        "src": "/assets/reference/wp-content/uploads/2019/05/3.jpg",
         "alt": "IBM_Logo"
       },
       {
-        "src": "/images/logos/wipro_logo.jpg",
+        "src": "/assets/reference/wp-content/uploads/2019/05/7.jpg",
         "alt": "Wipro_Logo"
       },
       {
-        "src": "/images/logos/Signzy.png",
+        "src": "/assets/reference/wp-content/uploads/2019/08/Signzy.png",
         "alt": "Signzy_Logo"
       },
       {
-        "src": "/images/logos/Probe-42_logo.png",
+        "src": "/assets/reference/wp-content/uploads/2019/08/Probe-42.png",
         "alt": "Probe-42_Logo"
       },
       {
-        "src": "/images/logos/Perfios_logo.png",
+        "src": "/assets/reference/wp-content/uploads/2019/08/Perfios.png",
         "alt": "Perfios_logo"
       },
       {
-        "src": "/images/logos/Legal-desk_logo.jpg",
+        "src": "/assets/reference/wp-content/uploads/2019/08/Legal-desk.jpg",
         "alt": "Legal-desk_Logo"
       },
       {
-        "src": "/images/logos/Crime-check_logo.png",
+        "src": "/assets/reference/wp-content/uploads/2019/08/Crime-check.png",
         "alt": "Crime-check_Logo"
       },
       {
-        "src": "/images/logos/Corpository_logo.png",
+        "src": "/assets/reference/wp-content/uploads/2019/08/Corpository.png",
         "alt": "Corpository_Logo"
       }
     ]

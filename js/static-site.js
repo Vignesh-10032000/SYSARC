@@ -128,3 +128,135 @@
     });
   });
 })();
+
+{
+  const chatIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h14a2 2 0 0 1 2 2v14l-4-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 8h10 M7 12h6"/></svg>';
+  const homeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>';
+  const closeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+  const support = document.createElement('aside');
+  support.className = 'site-support';
+  support.setAttribute('aria-label', 'Site support');
+  support.innerHTML = `
+    <button type="button" class="site-support-trigger" popovertarget="site-support-panel" aria-label="Open support chat">
+      <span class="site-support-prompt" aria-hidden="true">
+        <strong>Need Assistance?</strong>
+        We're here to help.
+      </span>
+      <span class="site-support-chat-icon">${chatIcon}</span>
+      <span class="site-support-close-icon">${closeIcon}</span>
+    </button>
+    <section id="site-support-panel" class="site-support-panel" popover aria-label="SysArc Support">
+      <div class="site-support-home">
+        <div class="site-support-hero">
+          <h2>Hi there!</h2>
+          <p>Start a conversation with our team.</p>
+        </div>
+        <div class="site-support-cards">
+          <button type="button" class="site-support-card site-support-start">
+            <span class="site-support-start-icon">${chatIcon}</span>
+            <span>Chat with us now <small>Local preview</small></span>
+          </button>
+          <div class="site-support-card site-support-history">
+            <h3>${chatIcon} Previous conversations</h3>
+            <p>No previous conversation</p>
+            <button type="button" hidden>Continue conversation</button>
+          </div>
+        </div>
+      </div>
+      <div class="site-support-conversation" hidden>
+        <header>
+          <button type="button" class="site-support-back" aria-label="Back to Home">&larr;</button>
+          <h2>Conversation</h2>
+        </header>
+        <div class="site-support-messages" role="log" aria-label="Preview messages"></div>
+        <p class="site-support-notice">Messages stay in this tab. <a href="/contact-us.html">Contact Us</a> to reach our team.</p>
+        <form class="site-support-compose">
+          <textarea rows="1" maxlength="1000" placeholder="Type a message…" aria-label="Message" required></textarea>
+          <button type="submit" aria-label="Save preview message">Send</button>
+        </form>
+      </div>
+      <nav class="site-support-navigation" aria-label="Support views">
+        <button type="button" aria-pressed="true">${homeIcon} Home</button>
+        <button type="button" aria-pressed="false">${chatIcon} Conversation</button>
+      </nav>
+      <footer class="site-support-footer">Chat preview · Live chat pending</footer>
+    </section>
+  `;
+  document.body.append(support);
+
+  const panel = support.querySelector('.site-support-panel');
+  const trigger = support.querySelector('.site-support-trigger');
+  const home = support.querySelector('.site-support-home');
+  const conversation = support.querySelector('.site-support-conversation');
+  const history = support.querySelector('.site-support-history');
+  const resume = history.querySelector('button');
+  const log = support.querySelector('.site-support-messages');
+  const compose = support.querySelector('.site-support-compose');
+  const input = compose.querySelector('textarea');
+  const [homeButton, conversationButton] = support.querySelectorAll('.site-support-navigation button');
+  const storageKey = 'sysarc-support-preview-messages';
+  let messages = [];
+
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey) || '[]');
+    if (Array.isArray(saved)) messages = saved.filter(message => typeof message === 'string');
+  } catch {
+    // The preview can still run when browser storage is unavailable.
+  }
+
+  function renderMessages() {
+    log.replaceChildren();
+    if (!messages.length) {
+      const empty = document.createElement('p');
+      empty.textContent = 'Start with a message.';
+      log.append(empty);
+    }
+    for (const message of messages) {
+      const bubble = document.createElement('p');
+      bubble.className = 'site-support-message';
+      bubble.textContent = message;
+      log.append(bubble);
+    }
+    history.querySelector('p').hidden = messages.length > 0;
+    resume.hidden = !messages.length;
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function showConversation(active) {
+    home.hidden = active;
+    conversation.hidden = !active;
+    homeButton.setAttribute('aria-pressed', String(!active));
+    conversationButton.setAttribute('aria-pressed', String(active));
+    if (active) {
+      log.scrollTop = log.scrollHeight;
+      input.focus();
+    } else {
+      homeButton.focus();
+    }
+  }
+
+  panel.addEventListener('toggle', () => {
+    const open = panel.matches(':popover-open');
+    trigger.setAttribute('aria-label', open ? 'Close support chat' : 'Open support chat');
+  });
+  homeButton.addEventListener('click', () => showConversation(false));
+  support.querySelector('.site-support-back').addEventListener('click', () => showConversation(false));
+  for (const button of [conversationButton, resume, support.querySelector('.site-support-start')]) {
+    button.addEventListener('click', () => showConversation(true));
+  }
+  compose.addEventListener('submit', event => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+    messages.push(message);
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(messages));
+    } catch {
+      // Keep the messages visible in this page if storage is unavailable.
+    }
+    input.value = '';
+    renderMessages();
+    input.focus();
+  });
+  renderMessages();
+}
