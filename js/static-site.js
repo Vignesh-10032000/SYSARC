@@ -32,7 +32,10 @@
   }
 
   document.querySelectorAll('form[data-static-form]').forEach(form => {
+    const isWebinar = form.dataset.formType === 'webinar';
     form.noValidate = true;
+    // Prevent history navigation from restoring a completed registration's fields.
+    if (isWebinar) form.autocomplete = 'off';
     form.addEventListener('click', event => {
       if (event.target.closest('.fl-form-button a')) {
         event.preventDefault();
@@ -77,11 +80,12 @@
       }
       const data = new FormData(form);
       data.set('form_type', form.dataset.formType || 'quote');
-      if (form.dataset.formType === 'webinar') data.set('webinar_title', document.title);
+      if (isWebinar) data.set('webinar_title', document.title);
       const submit = form.querySelector('[type=submit]');
       form.dataset.submitting = 'true';
       if (submit) submit.disabled = true;
       if (status) status.textContent = 'Submitting…';
+      let redirect;
       try {
         const response = await fetch(form.action, {
           method: 'POST', body: data,
@@ -105,7 +109,9 @@
           }
           if (status) status.textContent = success || careerSuccess ? '' : 'Thank you for your message. It has been sent.';
         } else {
-          window.location.assign(form.dataset.redirect || successPage);
+          if (isWebinar) form.reset();
+          if (status) status.textContent = '';
+          redirect = form.dataset.redirect || successPage;
         }
       } catch (error) {
         if (status) {
@@ -118,6 +124,7 @@
         form.dataset.submitting = 'false';
         if (submit) submit.disabled = false;
       }
+      if (redirect) window.location.assign(redirect);
     });
   });
 })();
