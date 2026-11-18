@@ -122,6 +122,67 @@ function saveLead(PDO $pdo, array $data)
 }
 
 /**
+ * Directory used for the file-based lead backup. Override with LEADS_BACKUP_DIR (ideally a path
+ * outside the web root).
+ *
+ * @return string
+ */
+function getLeadBackupDirectory()
+{
+    $configured = defined('LEADS_BACKUP_DIR') ? LEADS_BACKUP_DIR : getenv('LEADS_BACKUP_DIR');
+    return $configured ? rtrim((string) $configured, '/\\') : __DIR__ . '/lead-backups';
+}
+
+/**
+ * Last-resort lead storage for when the database is not configured or unreachable.
+ *
+ * Without this, a submission is lost whenever SMTP also fails and the visitor sees "could not be
+ * sent". Leads are appended as JSON lines to a monthly file. The file is a .php file that exits on
+ * its first line and the directory is denied by .htaccess, so the contents are never served.
+ *
+ * @param array $data Form data array
+ * @return string|null File name the lead was written to, or null if it could not be stored
+ */
+function saveLeadToFile(array $data)
+{
+    $dir = getLeadBackupDirectory();
+
+    if (!is_dir($dir) && !@mkdir($dir, 0750, true) && !is_dir($dir)) {
+        error_log("Failed to create lead backup directory: {$dir}");
+        return null;
+    }
+
+    $htaccess = $dir . '/.htaccess';
+    if (!is_file($htaccess)) {
+        @file_put_contents($htaccess, "Require all denied\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
+    }
+
+    $file = $dir . '/leads-' . date('Y-m') . '.php';
+    $prefix = is_file($file) ? '' : "<?php http_response_code(404); exit; ?>\n";
+
+    $record = [
+        'created_at'  => date('c'),
+        'first_name'  => $data['first_name'] ?? '',
+        'last_name'   => $data['last_name'] ?? '',
+        'email'       => $data['email'] ?? '',
+        'phone'       => $data['phone'] ?? '',
+        'company'     => $data['company'] ?? '',
+        'message'     => $data['message'] ?? '',
+        'ip_address'  => substr($_SERVER['REMOTE_ADDR'] ?? '', 0, 45),
+        'user_agent'  => substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 255),
+        'mail_status' => 'pending',
+    ];
+
+    $line = json_encode($record, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PARTIAL_OUTPUT_ON_ERROR);
+    if ($line === false || @file_put_contents($file, $prefix . $line . "\n", FILE_APPEND | LOCK_EX) === false) {
+        error_log("Failed to write lead backup: {$file}");
+        return null;
+    }
+
+    return basename($file);
+}
+
+/**
  * Updates the mail delivery status for a lead in the database.
  *
  * @param PDO $pdo

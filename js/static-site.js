@@ -260,3 +260,27 @@
   });
   renderMessages();
 }
+
+/* Back-to-top button (#backTwoTop, styled .bacto_top).
+   The theme's custom.js animated scrollTop with jQuery over 2.5s while the stylesheet also sets
+   `html { scroll-behavior: smooth }`. The two fought each other, so after a click the page sat
+   still for ~2s (or stalled part-way) before jumping to the top, which looked broken. Handle the
+   click once, natively, in the capture phase so the jQuery handler never runs. */
+{
+  const selector = '#backTwoTop';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const button = document.querySelector(selector);
+  if (button) {
+    // `javascript:void();` is a syntax error and gives screen readers no usable name.
+    button.setAttribute('href', '#top');
+    button.setAttribute('role', 'button');
+    button.setAttribute('aria-label', 'Back to top');
+    button.setAttribute('title', 'Back to top');
+  }
+  document.addEventListener('click', event => {
+    if (!event.target.closest(selector)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.scrollTo({ top: 0, left: 0, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+  }, true);
+}

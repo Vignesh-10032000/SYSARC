@@ -371,6 +371,13 @@ class Exporter:
         script = soup.new_tag('script', src=versioned_asset('js/static-site.js'))
         soup.body.append(script)
         soup.head.append(soup.new_tag('link', rel='stylesheet', href=versioned_asset('css/static-site.css')))
+        # The Responsive Menu plugin defaults must come *before* the theme's header.css (as on the
+        # WordPress site) so the theme's mobile menu styles win. Importing them from static-site.css
+        # put them last in the cascade and overrode the theme.
+        header_css = soup.select_one('link#header-styles-css')
+        if header_css and not soup.select_one('link#responsive-menu-local-css'):
+            header_css.insert_before(soup.new_tag('link', rel='stylesheet', id='responsive-menu-local-css',
+                                                  media='all', href=versioned_asset('css/responsive-menu-local.css')))
         serialized = '\n'.join(line.rstrip() for line in str(soup).splitlines()) + '\n'
         (self.output / filename).write_text(serialized, encoding='utf-8')
         print('Built', filename, flush=True)

@@ -22,3 +22,6 @@ wp_*.json
 snippet.txt
 cta_snippet.txt
 Untitled spreadsheet.xlsx
+
+# File-based lead backup written by db_handler.php when MySQL is unavailable (contains visitor PII)
+lead-backups/

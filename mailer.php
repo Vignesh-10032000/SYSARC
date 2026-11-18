@@ -260,6 +260,39 @@ try {
 
 /*
 |--------------------------------------------------------------------------
+| File Backup (Save Lead When The Database Is Unavailable)
+|--------------------------------------------------------------------------
+| If MySQL is not configured or the insert failed, keep the lead in a protected
+| file so a temporary SMTP problem can never lose a submission.
+*/
+
+$leadBackup = null;
+
+if (!$leadId) {
+    $leadBackup = saveLeadToFile([
+        'first_name' => $firstName,
+        'last_name'  => $lastName,
+        'email'      => $email,
+        'phone'      => $phone,
+        'company'    => $company,
+        'message'    => $message
+    ]);
+
+    file_put_contents(
+        __DIR__ . '/mail.log',
+        date('Y-m-d H:i:s') . ($leadBackup
+            ? " | LEAD BACKUP | Stored in {$leadBackup} for {$email}"
+            : " | LEAD BACKUP ERROR | Could not store lead for {$email}") . PHP_EOL,
+        FILE_APPEND
+    );
+}
+
+// True when the submission is safely recorded somewhere (database or backup file).
+$leadRecorded = ($leadId || $leadBackup);
+
+
+/*
+|--------------------------------------------------------------------------
 | Build email
 |--------------------------------------------------------------------------
 */
@@ -389,14 +422,16 @@ try {
     // Log error
     file_put_contents(
         __DIR__ . '/mail.log',
-        date('Y-m-d H:i:s') . " | SMTP ERROR | " . $errorMsg . PHP_EOL,
+        date('Y-m-d H:i:s') . " | SMTP ERROR | " . $errorMsg
+            . ($smtpPass === '' ? ' | SMTP_PASS is empty: create smtp_config.php (see smtp_config.sample.php) or set the SMTP_PASS environment variable' : '')
+            . PHP_EOL,
         FILE_APPEND
     );
 
     error_log('PHPMailer Error: ' . $errorMsg);
 
-    // If the lead was saved in the database, assure the user their message was safely recorded
-    if ($leadId) {
+    // If the lead was recorded (database or backup file), assure the user their message was received
+    if ($leadRecorded) {
         if ($isAjax) {
             echo json_encode([
                 'success' => true,

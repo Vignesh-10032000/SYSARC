@@ -1,4 +1,6 @@
-@import url('responsive-menu-local.css');
+/* NOTE: css/responsive-menu-local.css (the Responsive Menu plugin defaults) is linked from each
+   page *before* the theme's header.css, as it was on the WordPress site. Importing it here put it
+   last in the cascade, so the plugin defaults overrode the theme's mobile menu styles. */
 
 /* Preserve the inline icon sizing applied by the reference site's emoji runtime. */
 img.wp-smiley,
@@ -60,6 +62,35 @@ footer.footerSec .wp-block-column {
 form[data-static-form] .static-form-status[data-error]:not(:empty) {
   margin-top: 0.75rem;
   color: #a11919;
+}
+
+/* Form validation / submit feedback.
+   The Ninja Forms stylesheet that styled these messages is not part of the static site, so they
+   rendered as large, black, centred text. */
+form[data-static-form] .nf-error-wrap {
+  margin: 4px 0 0;
+  padding: 0 2px;
+  color: #a11919;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+}
+form[data-static-form] .nf-error-wrap:empty {
+  display: none;
+}
+/* The theme forces `border-color` with !important on an id selector, so flag invalid fields with a
+   ring instead of a border colour. */
+form[data-static-form] .nf-error .ninja-forms-field,
+form[data-static-form] .ninja-forms-field[aria-invalid="true"] {
+  box-shadow: 0 0 0 1px #a11919;
+}
+/* Clear the floated checkbox columns (Get Quote popup) so the message spans the full form width
+   instead of being squeezed into the last column. */
+form[data-static-form] .static-form-status {
+  clear: both;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
 .site-support {
@@ -422,5 +453,57 @@ body:has(#zsiq_float #zs_fl_chat) .site-support-panel,
 
   .site-support-panel {
     width: calc(100% - 2 * var(--support-inset));
+  }
+}
+
+/* Mobile menu: keep each submenu toggle inside its own row.
+   The plugin positions the toggle absolutely at the top of the <li> with a fixed 39px height, but
+   the theme's rows are taller, so the toggle sat off-centre and flush against the screen edge. A
+   two-column grid makes the toggle exactly as tall as its link row and centres the arrow. */
+@media (max-width: 991px) {
+  #rmp-menu-wrap-5147 .rmp-menu li.rmp-menu-item-has-children {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+  }
+  #rmp-menu-wrap-5147 .rmp-menu li.rmp-menu-item-has-children > .rmp-menu-item-link {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #rmp-menu-wrap-5147 .rmp-menu li.rmp-menu-item-has-children > .rmp-menu-subarrow {
+    grid-column: 2;
+    grid-row: 1;
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid #eee;
+    border-radius: 0;
+    background: #fff;
+    color: var(--Raspberry, #5b264c);
+    font-size: 14px;
+    line-height: 1;
+  }
+  /* Sub-level rows have no divider (theme: border-bottom none), so their toggles must not either. */
+  #rmp-menu-wrap-5147 .rmp-menu .rmp-submenu li.rmp-menu-item-has-children > .rmp-menu-subarrow {
+    border-bottom: 0;
+  }
+  #rmp-menu-wrap-5147 .rmp-menu li.rmp-menu-item-has-children > .rmp-menu-subarrow:hover,
+  #rmp-menu-wrap-5147 .rmp-menu li.rmp-menu-item-has-children > .rmp-menu-subarrow:focus-visible {
+    background: #f4f7fa;
+    color: var(--AzureBlue, #0f3d68);
+  }
+  #rmp-menu-wrap-5147 .rmp-menu li.rmp-menu-item-has-children > .rmp-menu-subarrow.rmp-menu-subarrow-active {
+    background: #fff;
+    transform: rotate(180deg);
+  }
+  #rmp-menu-wrap-5147 .rmp-menu li.rmp-menu-item-has-children > .rmp-submenu {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 }
