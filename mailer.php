@@ -316,9 +316,83 @@ $body .= "\nMessage:\n";
 $body .= $message . "\n";
 
 
+/**
+ * Send the browser response and finish the HTTP request so the visitor is not
+ * held waiting for SMTP (often 2–8s for Office365, twice when sending an ACK).
+ */
+function finishClientResponse(bool $isAjax, bool $success, string $message, int $status = 200): void
+{
+    ignore_user_abort(true);
+    if (function_exists('set_time_limit')) {
+        @set_time_limit(60);
+    }
+
+    while (ob_get_level() > 0) {
+        @ob_end_clean();
+    }
+
+    if ($isAjax) {
+        $payload = json_encode(['success' => $success, 'message' => $message]);
+        if (!headers_sent()) {
+            http_response_code($status);
+            header('Content-Type: application/json');
+            header('Content-Length: ' . strlen($payload));
+            header('Connection: close');
+        }
+        echo $payload;
+    } else {
+        if (!headers_sent()) {
+            if ($success) {
+                header('Location: form-submission-success-page.html');
+            } else {
+                http_response_code($status);
+                header('Content-Type: application/json');
+            }
+        }
+        if (!$success) {
+            echo json_encode(['success' => false, 'message' => $message]);
+        }
+    }
+
+    if (function_exists('litespeed_finish_request')) {
+        litespeed_finish_request();
+    } elseif (function_exists('fastcgi_finish_request')) {
+        fastcgi_finish_request();
+    } else {
+        @flush();
+    }
+}
+
+
 /*
 |--------------------------------------------------------------------------
-| Send using SMTP (PHPMailer)
+| Respond first when the lead is safely recorded, then send mail
+|--------------------------------------------------------------------------
+| The browser used to wait for two sequential SMTP round-trips (sales + ACK).
+| Once the lead is stored (DB or backup file), return success immediately and
+| deliver email in the background on the same request.
+*/
+
+$clientAlreadyAnswered = false;
+
+if ($leadRecorded) {
+    finishClientResponse(
+        $isAjax,
+        true,
+        "Thanks {$firstName}! Your message has been received. Our team will reach out to you shortly."
+    );
+    $clientAlreadyAnswered = true;
+    file_put_contents(
+        __DIR__ . '/mail.log',
+        date('Y-m-d H:i:s') . " | RESPONSE SENT | Lead stored; delivering email in background for {$email}" . PHP_EOL,
+        FILE_APPEND
+    );
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Send using SMTP (PHPMailer) — one connection, sales + ACK
 |--------------------------------------------------------------------------
 */
 
@@ -332,14 +406,12 @@ try {
     $mail->Password   = $smtpPass;
     $mail->SMTPSecure = ($smtpPort === 465) ? PHPMailer::ENCRYPTION_SMTPS : PHPMailer::ENCRYPTION_STARTTLS;
     $mail->Port       = $smtpPort;
-    $mail->Timeout    = 15;
+    $mail->Timeout    = 8;
+    $mail->SMTPKeepAlive = true;
 
-    // From & To
     $mail->setFrom($smtpUser, $siteName);
     $mail->addAddress($recipientEmail, $recipientName);
     $mail->addReplyTo($email, $fullName);
-
-    // Email content
     $mail->isHTML(false);
     $mail->Subject = $subject;
     $mail->Body    = $body;
@@ -349,43 +421,31 @@ try {
 
     $mail->send();
 
-    // Update lead in DB to 'sent'
     if ($pdo && $leadId) {
         updateLeadMailStatus($pdo, $leadId, 'sent');
     }
 
-    // Log success
     file_put_contents(
         __DIR__ . '/mail.log',
         date('Y-m-d H:i:s') . " | SMTP SUCCESS | To={$recipientEmail} | Sender={$email}" . PHP_EOL,
         FILE_APPEND
     );
 
-    // Send automatic confirmation / acknowledgement to submitter
+    // Reuse the same SMTP connection for the submitter acknowledgement.
     try {
-        $confirmMail = new PHPMailer(true);
-        $confirmMail->isSMTP();
-        $confirmMail->Host       = $smtpHost;
-        $confirmMail->SMTPAuth   = true;
-        $confirmMail->Username   = $smtpUser;
-        $confirmMail->Password   = $smtpPass;
-        $confirmMail->SMTPSecure = ($smtpPort === 465) ? PHPMailer::ENCRYPTION_SMTPS : PHPMailer::ENCRYPTION_STARTTLS;
-        $confirmMail->Port       = $smtpPort;
-        $confirmMail->Timeout    = 15;
-
-        $confirmMail->setFrom($smtpUser, $siteName);
-        $confirmMail->addAddress($email, $fullName);
-        $confirmMail->isHTML(false);
-        $confirmMail->Subject = "Thank you for contacting Sysarc Infomatix";
-        $confirmMail->Body    = "Dear {$firstName},\n\nThank you for reaching out to Sysarc Infomatix.\n\nWe have received your submission with the following details:\n"
+        $mail->clearAddresses();
+        $mail->clearReplyTos();
+        $mail->clearAttachments();
+        $mail->addAddress($email, $fullName);
+        $mail->Subject = "Thank you for contacting Sysarc Infomatix";
+        $mail->Body    = "Dear {$firstName},\n\nThank you for reaching out to Sysarc Infomatix.\n\nWe have received your submission with the following details:\n"
             . "Company: {$company}\n"
             . "Phone: {$phone}\n\n"
             . "Our team will review your inquiry and get in touch with you shortly.\n\n"
             . "Best regards,\n"
             . "Sysarc Infomatix Team\n"
             . "https://sysarcinfomatix.com\n";
-
-        $confirmMail->send();
+        $mail->send();
 
         file_put_contents(
             __DIR__ . '/mail.log',
@@ -400,26 +460,28 @@ try {
         );
     }
 
-    // Success response
-    if ($isAjax) {
-        echo json_encode([
-            'success' => true,
-            'message' => "Thanks {$firstName}! Your message has been sent successfully."
-        ]);
-    } else {
-        header('Location: form-submission-success-page.html');
+    $mail->smtpClose();
+
+    if (!$clientAlreadyAnswered) {
+        finishClientResponse(
+            $isAjax,
+            true,
+            "Thanks {$firstName}! Your message has been sent successfully."
+        );
     }
     exit;
 
 } catch (Exception $e) {
     $errorMsg = $mail->ErrorInfo ?: $e->getMessage();
+    try {
+        $mail->smtpClose();
+    } catch (\Throwable $ignored) {
+    }
 
-    // Update lead in DB to 'failed'
     if ($pdo && $leadId) {
         updateLeadMailStatus($pdo, $leadId, 'failed', $errorMsg);
     }
 
-    // Log error
     file_put_contents(
         __DIR__ . '/mail.log',
         date('Y-m-d H:i:s') . " | SMTP ERROR | " . $errorMsg
@@ -430,27 +492,15 @@ try {
 
     error_log('PHPMailer Error: ' . $errorMsg);
 
-    // If the lead was recorded (database or backup file), assure the user their message was received
-    if ($leadRecorded) {
-        if ($isAjax) {
-            echo json_encode([
-                'success' => true,
-                'message' => "Thanks {$firstName}! Your message has been received. Our team will reach out to you shortly."
-            ]);
-        } else {
-            header('Location: form-submission-success-page.html');
-        }
+    if ($clientAlreadyAnswered) {
+        exit;
+    }
+
+    // Lead was not recorded: visitor only succeeds if SMTP itself succeeded above.
+    if ($isAjax) {
+        finishClientResponse($isAjax, false, 'Sorry, the message could not be sent. Please try again later.', 500);
     } else {
-        if ($isAjax) {
-            http_response_code(500);
-            echo json_encode([
-                'success' => false,
-                'message' => 'Sorry, the message could not be sent. Please try again later.'
-            ]);
-        } else {
-            http_response_code(503);
-            echo json_encode(['success' => false, 'message' => 'Sorry, the message could not be sent. Please try again later.']);
-        }
+        finishClientResponse($isAjax, false, 'Sorry, the message could not be sent. Please try again later.', 503);
     }
     exit;
 }

@@ -90,7 +90,13 @@ class MailerFailureTests(unittest.TestCase):
         self.assertIn('Services: channel-sales', lead['message'])
         self.assertIn('Require all denied', written['lead-backups/.htaccess'])
         self.assertIn('LEAD BACKUP |', written['mail.log'])
+        self.assertIn('RESPONSE SENT', written['mail.log'],
+                      'visitor must get the success response before SMTP finishes')
         self.assertIn('SMTP ERROR', written['mail.log'])
+        self.assertLess(
+            written['mail.log'].index('RESPONSE SENT'),
+            written['mail.log'].index('SMTP ERROR'),
+            'HTTP response must be finished before the slow SMTP attempt')
 
     def test_non_ajax_smtp_failure_with_backup_redirects_instead_of_erroring(self):
         result, status, written = self.run_mailer(CONTACT, False)

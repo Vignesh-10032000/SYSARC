@@ -85,12 +85,12 @@
       form.dataset.submitting = 'true';
       if (submit) submit.disabled = true;
       if (status) status.textContent = 'Submitting…';
-      let redirect;
       try {
+        // The server now returns as soon as the lead is stored; SMTP runs after the response.
         const response = await fetch(form.action, {
           method: 'POST', body: data,
           headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json'},
-          signal: AbortSignal.timeout(20000),
+          signal: AbortSignal.timeout(12000),
         });
         let result;
         try { result = await response.json(); }
@@ -108,10 +108,14 @@
             careerSuccess.setAttribute('aria-hidden', 'false');
           }
           if (status) status.textContent = success || careerSuccess ? '' : 'Thank you for your message. It has been sent.';
+          form.dataset.submitting = 'false';
+          if (submit) submit.disabled = false;
         } else {
           if (isWebinar) form.reset();
-          if (status) status.textContent = '';
-          redirect = form.dataset.redirect || successPage;
+          if (status) status.textContent = 'Redirecting…';
+          // replace() avoids a back-button return to a mid-submit form and navigates immediately.
+          window.location.replace(form.dataset.redirect || successPage);
+          return;
         }
       } catch (error) {
         if (status) {
@@ -120,11 +124,9 @@
             ? 'The request timed out. Please try again.'
             : error.message;
         }
-      } finally {
         form.dataset.submitting = 'false';
         if (submit) submit.disabled = false;
       }
-      if (redirect) window.location.assign(redirect);
     });
   });
 })();
