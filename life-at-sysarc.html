@@ -163,7 +163,41 @@ f.parentNode.insertBefore(j,f);
 <style id="core-block-supports-inline-css"></style>
 <link href="/assets/reference/wp-content/plugins/cookie-law-info/legacy/public/css/cookie-law-info-table.css" id="cookie-law-info-table-css" media="all" rel="stylesheet"/>
 
-<link href="/css/static-site.css?v=63c9cee92a5b" rel="stylesheet"/></head>
+<link href="/css/static-site.css?v=63c9cee92a5b" rel="stylesheet"/>
+<style id="life-slideshow-side-buttons">
+/* Life@SysArc event slider: two round side arrows, and drop the cached panel photo. */
+.eventCelebrationSec .productSliderNew .fl-slideshow-image-nav-left,
+.eventCelebrationSec .productSliderNew .fl-slideshow-image-nav-right {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 36px !important;
+  height: auto !important;
+  top: 0 !important;
+  bottom: 42px;
+  background: none !important;
+  z-index: 8;
+}
+.eventCelebrationSec .productSliderNew .fl-slideshow-image-nav-left { left: -18px !important; }
+.eventCelebrationSec .productSliderNew .fl-slideshow-image-nav-right { right: -18px !important; }
+.eventCelebrationSec .productSliderNew .fl-slideshow-image-nav-left a,
+.eventCelebrationSec .productSliderNew .fl-slideshow-image-nav-right a {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  display: block !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50%;
+  background: #fff url("/assets/reference/wp-content/themes/bb-theme-child/img/arrow-icon-new.svg") center / 14px no-repeat !important;
+  box-shadow: 0 0 24px 5px rgba(0, 0, 0, 0.15);
+}
+.eventCelebrationSec .productSliderNew .fl-slideshow-image-nav-left a {
+  transform: scaleX(-1);
+}
+</style>
+</head>
 
 <body class="wp-singular page-template-default page page-id-6253 wp-theme-bb-theme wp-child-theme-bb-theme-child fl-builder mega-menu-header fl-framework-base fl-preset-default fl-full-width fl-search-active" itemscope="itemscope" itemtype="https://schema.org/WebPage">
 
@@ -2021,7 +2055,7 @@ loadGTM();
 
 <script id="yui3-js" src="/assets/reference/wp-content/plugins/bb-plugin/js/yui3.min.js"></script>
 <script id="fl-slideshow-js" src="/assets/reference/wp-content/plugins/bb-plugin/js/fl-slideshow.min.js"></script>
-<script id="fl-builder-layout-6253-js" src="/assets/reference/wp-content/uploads/bb-plugin/cache/6253-layout.js"></script>
+<script id="fl-builder-layout-6253-js" src="/assets/reference/wp-content/uploads/bb-plugin/cache/6253-layout.js?v=panel-removed"></script>
 
 
 
