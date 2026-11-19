@@ -11,7 +11,7 @@ Page: https://sysarkinfomatrix.gminedev.org/contact-us.html
 1. Open the page on desktop. Click **SEND MESSAGE** with every field empty.
 2. Expect: each required field shows "This is a required field." directly under it, small (13px),
    red, left-aligned with the field edge; the field gets a thin red ring.
-3. Expect: "Please correct the errors before submitting this form." is red and centred under the button.
+3. Expect: "Please enter required fields and submit" is red and centred under the button. The same wording is used on the Get Quote form.
 4. Type in First Name -> its error disappears immediately; the others stay.
 5. Before clicking Send, no blank gaps/messages should be visible between fields.
 6. Repeat at tablet (768px) and phone (390px) widths using browser dev tools.

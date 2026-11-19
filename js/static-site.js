@@ -73,7 +73,7 @@
       if (invalid.length) {
         if (status) {
           status.setAttribute('data-error', '');
-          status.textContent = 'Please correct the errors before submitting this form.';
+          status.textContent = 'Please enter required fields and submit';
         }
         invalid[0].focus();
         return;

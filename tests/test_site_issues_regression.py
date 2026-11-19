@@ -159,7 +159,7 @@ class ContactFormStyleTests(BrowserCase):
             const cs = getComputedStyle(s);
             return {{text: s.textContent, color: cs.color, align: cs.textAlign, top: s.getBoundingClientRect().top - b.bottom,
                      center: Math.abs((t.left + t.right) / 2 - (b.left + b.right) / 2)}} }}""")
-        self.assertEqual(info['text'], 'Please correct the errors before submitting this form.')
+        self.assertEqual(info['text'], 'Please enter required fields and submit')
         self.assertEqual(info['color'], RED)
         self.assertEqual(info['align'], 'center')
         self.assertGreater(info['top'], 0)
@@ -255,7 +255,7 @@ class GetQuoteTests(BrowserCase):
         page.evaluate(f"document.querySelector('{QUOTE_FORM}').requestSubmit()")
         page.wait_for_timeout(500)
         self.assertEqual(calls, [])
-        self.assertIn('Please correct the errors', page.inner_text(f'{QUOTE_FORM} .static-form-status'))
+        self.assertIn('Please enter required fields and submit', page.inner_text(f'{QUOTE_FORM} .static-form-status'))
 
 
 # --------------------------------------------------------------------------------------------
