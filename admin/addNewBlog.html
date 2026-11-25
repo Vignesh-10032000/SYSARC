@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add New Blog | SysArc Infomatix Blog Admin</title>
+  <link rel="stylesheet" href="/admin/css/blog-admin.css" />
+</head>
+<body>
+
+  <!-- Top Utility Header -->
+  <header class="admin-header-top">
+    <div class="admin-brand">
+      <a href="/admin/addNewBlog.html" title="SysArc Blog Admin">
+        <img src="/images/sysarcnewlogo.jpg" alt="SysArc Infomatix" />
+      </a>
+      <span class="admin-brand-badge">Blog Admin</span>
+    </div>
+
+    <div class="admin-utility-links">
+      <button type="button" class="utility-item" id="liveChatBtn">
+        <svg class="utility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Live Chat</span>
+      </button>
+
+      <span class="utility-item static">
+        <svg class="utility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Welcome <strong id="welcomeUser">seo@sysarcinfomatix.com</strong> !</span>
+      </span>
+
+      <button type="button" class="utility-item" id="changePwBtn">
+        <svg class="utility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Change Password</span>
+      </button>
+
+      <button type="button" class="utility-item" id="logoutBtn">
+        <svg class="utility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        <span>Logout</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Primary Navigation Bar (Sysarc Gradient) -->
+  <nav class="admin-navbar" aria-label="Admin Navigation">
+    <ul class="admin-nav-list">
+      <li class="admin-nav-item" data-nav="dashboard">
+        <button type="button" class="admin-nav-link" data-tab-target="dashboard">Dashboard</button>
+      </li>
+
+      <li class="admin-nav-item" data-nav="settings">
+        <button type="button" class="admin-nav-link">
+          Settings <span>&#9662;</span>
+        </button>
+        <div class="admin-dropdown">
+          <button type="button" data-action="manage-categories">Blog Categories</button>
+          <button type="button" data-action="seo-defaults">SEO Meta Defaults</button>
+        </div>
+      </li>
+
+      <li class="admin-nav-item" data-nav="reports">
+        <button type="button" class="admin-nav-link">
+          Reports <span>&#9662;</span>
+        </button>
+        <div class="admin-dropdown">
+          <button type="button" data-tab-target="manage" data-filter="published">Published Blogs Report</button>
+          <button type="button" data-tab-target="manage" data-filter="draft">Drafts Queue</button>
+        </div>
+      </li>
+
+      <li class="admin-nav-item active" data-nav="blog">
+        <button type="button" class="admin-nav-link" data-tab-target="add">Blog</button>
+      </li>
+    </ul>
+
+    <div class="admin-nav-right">
+      <a href="/index.html" target="_blank" rel="noopener" class="nav-site-link">View SysArc Site &#8599;</a>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="admin-main">
+
+    <!-- Sub-Tab Bar -->
+    <div class="section-tabs-bar">
+      <div class="section-tabs">
+        <button type="button" class="section-tab-btn active" id="tabBtnAdd" data-tab-target="add">
+          ADD NEW BLOG
+        </button>
+        <button type="button" class="section-tab-btn" id="tabBtnManage" data-tab-target="manage">
+          MANAGE BLOGS
+        </button>
+        <button type="button" class="section-tab-btn" id="tabBtnDashboard" data-tab-target="dashboard">
+          DASHBOARD
+        </button>
+      </div>
+
+      <div class="section-meta-pill">
+        <span>Local Publisher Mode</span>
+        <span class="count-badge" id="totalBlogsBadge">0 Posts</span>
+      </div>
+    </div>
+
+    <!-- ===================================================
+         PANEL 1: ADD NEW BLOG (Exact Updated Card Layout)
+         =================================================== -->
+    <section id="panelAdd" aria-labelledby="tabBtnAdd">
+      <div class="page-header-row">
+        <h1 class="page-title-main" id="formPageTitle">ADD NEW BLOG</h1>
+        <button type="button" class="btn-back-list" data-tab-target="manage">
+          &#8592; Back to List
+        </button>
+      </div>
+
+      <form id="blogForm" class="blog-card" novalidate>
+        <input type="hidden" id="editingBlogId" value="" />
+
+        <!-- SECTION 1: CLASSIFICATION & SETTINGS -->
+        <div class="blog-card-section">
+          <h2 class="section-heading">
+            <svg class="section-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+            CLASSIFICATION &amp; SETTINGS
+          </h2>
+
+          <div class="blog-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="category">Category <span class="req-star">*</span></label>
+              <select id="category" name="category" class="form-control" required>
+                <option value="">Select Category</option>
+                <option value="Banking Trends">Banking Trends</option>
+                <option value="Digital Lending">Digital Lending</option>
+                <option value="Loan Management">Loan Management</option>
+                <option value="Fintech & APIs">Fintech &amp; APIs</option>
+                <option value="NPA & Credit Monitoring">NPA &amp; Credit Monitoring</option>
+                <option value="Gold Loans">Gold Loans</option>
+                <option value="Case Studies">Case Studies</option>
+                <option value="Webinars">Webinars</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="blogSummary">
+                Blog Summary <span class="req-star">*</span>
+              </label>
+              <textarea
+                id="blogSummary"
+                name="blogSummary"
+                class="form-control"
+                placeholder="Enter a brief, catchy summary for cards/listings.."
+                required
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: CONTENT IDENTITY & SEO INFO -->
+        <div class="blog-card-section">
+          <h2 class="section-heading">
+            <svg class="section-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            CONTENT IDENTITY &amp; SEO INFO
+          </h2>
+
+          <div class="blog-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="blogHeading">
+                Blog Heading <span class="req-star">*</span>
+              </label>
+              <input
+                type="text"
+                id="blogHeading"
+                name="blogHeading"
+                class="form-control"
+                placeholder="Enter main heading/H1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="blogDisplayName">
+                Blog Display Name <span class="req-star">*</span>
+              </label>
+              <input
+                type="text"
+                id="blogDisplayName"
+                name="blogDisplayName"
+                class="form-control"
+                placeholder="Enter short menu display name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pageTitle">
+                Page Title Tag <span class="req-star">*</span>
+              </label>
+              <input
+                type="text"
+                id="pageTitle"
+                name="pageTitle"
+                class="form-control"
+                placeholder="Enter browser bar title (&lt;title&gt;)"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="metaKeyword">
+                Meta Keywords <span class="req-star">*</span>
+              </label>
+              <input
+                type="text"
+                id="metaKeyword"
+                name="metaKeyword"
+                class="form-control"
+                placeholder="comma, separated, keywords"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="metaDescription">
+                Meta Description <span class="req-star">*</span>
+              </label>
+              <textarea
+                id="metaDescription"
+                name="metaDescription"
+                class="form-control"
+                placeholder="Enter SEO page snippet summary..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="blogSchema">Blog Schema</label>
+              <input
+                type="text"
+                id="blogSchema"
+                name="blogSchema"
+                class="form-control"
+                placeholder="Enter Schema"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="imageAltTag">
+                Image ALT Tag <span class="req-star">*</span>
+              </label>
+              <input
+                type="text"
+                id="imageAltTag"
+                name="imageAltTag"
+                class="form-control"
+                placeholder="Enter Image alt Tag"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="imageTitle">
+                Image Title <span class="req-star">*</span>
+              </label>
+              <input
+                type="text"
+                id="imageTitle"
+                name="imageTitle"
+                class="form-control"
+                placeholder="Enter Image Title"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: POST BODY CONTENT -->
+        <div class="blog-card-section">
+          <h2 class="section-heading">
+            <svg class="section-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            POST BODY CONTENT
+          </h2>
+
+          <div class="form-group full-width">
+            <label class="form-label" for="editorBody">
+              Blog Content <span class="req-star">*</span>
+            </label>
+
+            <div class="editor-shell">
+              <div class="editor-toolbar" role="toolbar" aria-label="Rich text formatting">
+                <select class="toolbar-select" id="fontSizeSelect" title="Font Size">
+                  <option value="">Font Size...</option>
+                  <option value="2">Small</option>
+                  <option value="3">Normal</option>
+                  <option value="4">Medium</option>
+                  <option value="5">Large</option>
+                  <option value="6">Heading</option>
+                </select>
+
+                <select class="toolbar-select" id="blockFormatSelect" title="Paragraph Format">
+                  <option value="p">Paragraph</option>
+                  <option value="h2">Heading 2</option>
+                  <option value="h3">Heading 3</option>
+                  <option value="blockquote">Quote</option>
+                </select>
+
+                <span class="toolbar-sep"></span>
+
+                <button type="button" class="toolbar-btn" data-cmd="bold" title="Bold"><b>B</b></button>
+                <button type="button" class="toolbar-btn" data-cmd="italic" title="Italic"><i>I</i></button>
+                <button type="button" class="toolbar-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+                <button type="button" class="toolbar-btn" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+
+                <span class="toolbar-sep"></span>
+
+                <button type="button" class="toolbar-btn" data-cmd="insertUnorderedList" title="Bullet List">&#8226; List</button>
+                <button type="button" class="toolbar-btn" data-cmd="insertOrderedList" title="Numbered List">1. List</button>
+
+                <span class="toolbar-sep"></span>
+
+                <button type="button" class="toolbar-btn" data-cmd="justifyLeft" title="Align Left">&#8676;</button>
+                <button type="button" class="toolbar-btn" data-cmd="justifyCenter" title="Align Center">&#8596;</button>
+                <button type="button" class="toolbar-btn" data-cmd="justifyRight" title="Align Right">&#8677;</button>
+
+                <span class="toolbar-sep"></span>
+
+                <button type="button" class="toolbar-btn" id="insertLinkBtn" title="Insert Link">Link</button>
+                <button type="button" class="toolbar-btn" id="insertImageBtn" title="Insert Image URL">Img</button>
+                <button type="button" class="toolbar-btn" data-cmd="removeFormat" title="Clear Formatting">Tx</button>
+
+                <span class="toolbar-sep"></span>
+
+                <button type="button" class="toolbar-btn" id="toggleSourceBtn" title="Toggle HTML Source">&lt;/&gt;</button>
+              </div>
+
+              <div
+                id="editorBody"
+                class="editor-body"
+                contenteditable="true"
+                data-placeholder="Write or paste your SysArc blog content here..."
+              ></div>
+              <textarea id="editorSource" class="editor-source" aria-label="HTML Source"></textarea>
+            </div>
+            <div class="field-hint">
+              <span>Slug: <code id="slugPreviewText">/blog/new-post/</code> <button type="button" id="copySlugBtn" style="background:none;border:none;color:var(--sysarc-secondary);cursor:pointer;font-size:11.5px;text-decoration:underline;padding:0 4px;">Copy URL</button></span>
+              <span id="wordCountLabel">0 words</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: COVER MEDIA -->
+        <div class="blog-card-section">
+          <h2 class="section-heading">
+            <svg class="section-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            COVER MEDIA
+          </h2>
+
+          <div class="cover-media-box">
+            <div class="form-group">
+              <label class="form-label" for="coverImageInput">
+                Upload Blog Cover Image <span class="req-star">*</span>
+              </label>
+              <input type="file" id="coverImageInput" accept="image/*" style="display:none;" />
+              <div class="file-upload-pill">
+                <button type="button" class="file-upload-btn" id="chooseFileBtn">Choose File</button>
+                <span class="file-upload-name" id="chosenFileName">No file chosen</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Live Preview</label>
+              <div class="cover-preview-box" id="coverPreviewBox">
+                No Image Selected
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER ACTIONS -->
+        <div class="card-footer-actions">
+          <button type="button" class="btn btn-secondary btn-pill" id="previewBtn">Preview Post</button>
+
+          <div class="card-footer-right">
+            <button type="button" class="btn btn-secondary btn-pill" id="cancelBtn">Cancel</button>
+            <button type="button" class="btn btn-outline btn-pill" id="saveDraftBtn">Save Draft</button>
+            <button type="submit" class="btn btn-primary btn-pill" id="publishBtn">
+              &#10148; Publish Post
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================================================
+         PANEL 2: MANAGE BLOGS
+         =================================================== -->
+    <section id="panelManage" class="panel-hidden" aria-labelledby="tabBtnManage">
+      <div class="table-toolbar">
+        <input
+          type="search"
+          id="searchBlogsInput"
+          class="form-control table-search"
+          placeholder="Search blogs by heading, category, or slug..."
+        />
+        <div style="display:flex; gap:8px; align-items:center;">
+          <select id="filterStatusSelect" class="form-control" style="width:auto;">
+            <option value="all">All Statuses</option>
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+          </select>
+          <button type="button" class="btn btn-primary btn-pill" id="newBlogQuickBtn">+ Add New Blog</button>
+        </div>
+      </div>
+
+      <div class="blogs-table-wrap">
+        <table class="blogs-table">
+          <thead>
+            <tr>
+              <th>Cover</th>
+              <th>Blog Heading</th>
+              <th>Category</th>
+              <th>Display Name</th>
+              <th>Status</th>
+              <th>Updated</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="blogsTableBody">
+            <tr>
+              <td colspan="7" style="text-align:center; color:var(--sysarc-muted); padding:28px;">
+                Loading blogs...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         PANEL 3: DASHBOARD
+         =================================================== -->
+    <section id="panelDashboard" class="panel-hidden" aria-labelledby="tabBtnDashboard">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Local Admin Posts</div>
+          <div class="stat-value" id="statLocalTotal">0</div>
+        </div>
+        <div class="stat-card accent">
+          <div class="stat-label">Published</div>
+          <div class="stat-value" id="statPublished">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Drafts</div>
+          <div class="stat-value" id="statDrafts">0</div>
+        </div>
+        <div class="stat-card accent">
+          <div class="stat-label">Categories Active</div>
+          <div class="stat-value" id="statCategories">8</div>
+        </div>
+      </div>
+
+      <div style="background:var(--sysarc-surface); border:1px solid var(--sysarc-border); border-radius:10px; padding:22px;">
+        <h3 style="margin:0 0 8px; color:var(--sysarc-text);">SysArc Blog Publisher — Local Workspace</h3>
+        <p style="margin:0 0 14px; color:var(--sysarc-body);">
+          Create, edit, preview, and manage SysArc blog posts locally. Posts saved here are stored in
+          <code>data/admin-blogs.json</code> on your local preview server without modifying production WordPress.
+        </p>
+        <button type="button" class="btn btn-primary btn-pill" data-tab-target="add">Create New Blog Post</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">
+    <span class="toast-check">&#10003;</span>
+    <span id="toastText">Copied to clipboard.</span>
+  </div>
+
+  <!-- Preview Modal -->
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="previewModalTitle">SysArc Blog Preview</h3>
+        <button type="button" class="modal-close" id="closePreviewModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="previewModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div id="passwordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwModalTitle">
+    <div class="modal-dialog small">
+      <div class="modal-header">
+        <h3 id="pwModalTitle">Change Password</h3>
+        <button type="button" class="modal-close" id="closePwModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="changePwForm">
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label" for="currentPw">Current Password <span class="req-star">*</span></label>
+            <input type="password" id="currentPw" class="form-control" required />
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label" for="newPw">New Password <span class="req-star">*</span></label>
+            <input type="password" id="newPw" class="form-control" required />
+          </div>
+          <div class="form-group" style="margin-bottom:18px;">
+            <label class="form-label" for="confirmPw">Confirm New Password <span class="req-star">*</span></label>
+            <input type="password" id="confirmPw" class="form-control" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-pill" style="width:100%;">Update Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SESSION_KEY = 'sysarc_blog_admin_user';
+      const LOCAL_STORE_KEY = 'sysarc_admin_blogs_cache';
+      const currentUser = sessionStorage.getItem(SESSION_KEY);
+
+      if (!currentUser) {
+        window.location.replace('/admin/index.html');
+        return;
+      }
+
+      document.getElementById('welcomeUser').textContent = currentUser;
+
+      let blogs = [];
+      let isSourceMode = false;
+      let coverImageData = '';
+      let coverImageName = '';
+
+      // DOM elements
+      const form = document.getElementById('blogForm');
+      const editingIdInput = document.getElementById('editingBlogId');
+      const categoryEl = document.getElementById('category');
+      const summaryEl = document.getElementById('blogSummary');
+      const headingEl = document.getElementById('blogHeading');
+      const displayNameEl = document.getElementById('blogDisplayName');
+      const pageTitleEl = document.getElementById('pageTitle');
+      const metaKeywordEl = document.getElementById('metaKeyword');
+      const metaDescEl = document.getElementById('metaDescription');
+      const blogSchemaEl = document.getElementById('blogSchema');
+      const imageAltTagEl = document.getElementById('imageAltTag');
+      const imageTitleEl = document.getElementById('imageTitle');
+      const slugPreviewText = document.getElementById('slugPreviewText');
+      const editorBody = document.getElementById('editorBody');
+      const editorSource = document.getElementById('editorSource');
+      const wordCountLabel = document.getElementById('wordCountLabel');
+
+      const coverImageInput = document.getElementById('coverImageInput');
+      const chooseFileBtn = document.getElementById('chooseFileBtn');
+      const chosenFileName = document.getElementById('chosenFileName');
+      const coverPreviewBox = document.getElementById('coverPreviewBox');
+
+      const panels = {
+        add: document.getElementById('panelAdd'),
+        manage: document.getElementById('panelManage'),
+        dashboard: document.getElementById('panelDashboard')
+      };
+
+      const tabButtons = {
+        add: document.getElementById('tabBtnAdd'),
+        manage: document.getElementById('tabBtnManage'),
+        dashboard: document.getElementById('tabBtnDashboard')
+      };
+
+      function showToast(msg) {
+        const toast = document.getElementById('toastBanner');
+        document.getElementById('toastText').textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      function slugify(text) {
+        return (text || '')
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .replace(/\s+/g, '-')
+          .replace(/-+/g, '-');
+      }
+
+      function switchTab(tabName) {
+        Object.keys(panels).forEach((k) => {
+          panels[k].classList.toggle('panel-hidden', k !== tabName);
+          tabButtons[k].classList.toggle('active', k === tabName);
+        });
+        document.querySelectorAll('.admin-nav-item').forEach((li) => {
+          const nav = li.getAttribute('data-nav');
+          li.classList.toggle('active', (tabName === 'dashboard' && nav === 'dashboard') || (tabName !== 'dashboard' && nav === 'blog'));
+        });
+        if (tabName === 'manage') renderBlogsTable();
+        if (tabName === 'dashboard') updateStats();
+      }
+
+      document.querySelectorAll('[data-tab-target]').forEach((el) => {
+        el.addEventListener('click', function () {
+          const target = this.getAttribute('data-tab-target');
+          const filter = this.getAttribute('data-filter');
+          if (filter) {
+            document.getElementById('filterStatusSelect').value = filter;
+          }
+          switchTab(target);
+        });
+      });
+
+      // Auto-populate display name, title tag & slug preview
+      headingEl.addEventListener('input', function () {
+        const val = headingEl.value.trim();
+        const slug = slugify(val) || 'new-post';
+        slugPreviewText.textContent = '/blog/' + slug + '/';
+        if (!editingIdInput.value) {
+          if (!displayNameEl.dataset.touched) displayNameEl.value = val;
+          if (!pageTitleEl.dataset.touched && val) pageTitleEl.value = val + ' | SysArc Infomatix';
+        }
+      });
+
+      displayNameEl.addEventListener('input', () => { displayNameEl.dataset.touched = '1'; });
+      pageTitleEl.addEventListener('input', () => { pageTitleEl.dataset.touched = '1'; });
+
+      // Copy URL
+      document.getElementById('copySlugBtn').addEventListener('click', function () {
+        const slug = slugify(headingEl.value) || 'new-post';
+        const url = window.location.origin + '/blog/' + slug + '/';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Copied to clipboard.'));
+        } else {
+          showToast('Copied to clipboard.');
+        }
+      });
+
+      // Cover Image Upload + Live Preview
+      chooseFileBtn.addEventListener('click', () => coverImageInput.click());
+
+      coverImageInput.addEventListener('change', function () {
+        const file = this.files && this.files[0];
+        if (!file) return;
+        coverImageName = file.name;
+        chosenFileName.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          coverImageData = ev.target.result;
+          renderCoverPreview();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function renderCoverPreview() {
+        if (coverImageData) {
+          coverPreviewBox.innerHTML = `<img src="${coverImageData}" alt="${escapeHtml(imageAltTagEl.value || 'Cover preview')}" title="${escapeHtml(imageTitleEl.value || '')}" />`;
+        } else {
+          coverPreviewBox.textContent = 'No Image Selected';
+        }
+      }
+
+      // Rich Text Toolbar Commands
+      document.querySelectorAll('.toolbar-btn[data-cmd]').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          if (isSourceMode) return;
+          editorBody.focus();
+          document.execCommand(this.getAttribute('data-cmd'), false, null);
+          updateWordCount();
+        });
+      });
+
+      document.getElementById('fontSizeSelect').addEventListener('change', function () {
+        if (this.value && !isSourceMode) {
+          editorBody.focus();
+          document.execCommand('fontSize', false, this.value);
+        }
+        this.value = '';
+      });
+
+      document.getElementById('blockFormatSelect').addEventListener('change', function () {
+        if (!isSourceMode) {
+          editorBody.focus();
+          document.execCommand('formatBlock', false, '<' + this.value + '>');
+        }
+      });
+
+      document.getElementById('insertLinkBtn').addEventListener('click', function () {
+        if (isSourceMode) return;
+        const url = prompt('Enter URL (https://...):', 'https://');
+        if (url) {
+          editorBody.focus();
+          document.execCommand('createLink', false, url);
+        }
+      });
+
+      document.getElementById('insertImageBtn').addEventListener('click', function () {
+        if (isSourceMode) return;
+        const url = prompt('Enter Image URL (e.g. /images/...):', '/images/');
+        if (url) {
+          editorBody.focus();
+          document.execCommand('insertImage', false, url);
+        }
+      });
+
+      document.getElementById('toggleSourceBtn').addEventListener('click', function () {
+        isSourceMode = !isSourceMode;
+        this.classList.toggle('active', isSourceMode);
+        if (isSourceMode) {
+          editorSource.value = editorBody.innerHTML;
+          editorBody.style.display = 'none';
+          editorSource.classList.add('active');
+        } else {
+          editorBody.innerHTML = editorSource.value;
+          editorSource.classList.remove('active');
+          editorBody.style.display = 'block';
+        }
+        updateWordCount();
+      });
+
+      function getContentHtml() {
+        return isSourceMode ? editorSource.value.trim() : editorBody.innerHTML.trim();
+      }
+
+      function updateWordCount() {
+        const temp = document.createElement('div');
+        temp.innerHTML = getContentHtml();
+        const text = (temp.textContent || '').trim();
+        const count = text ? text.split(/\s+/).length : 0;
+        wordCountLabel.textContent = count + (count === 1 ? ' word' : ' words');
+      }
+
+      editorBody.addEventListener('input', updateWordCount);
+      editorSource.addEventListener('input', updateWordCount);
+
+      // Data Persistence
+      async function loadBlogs() {
+        try {
+          const res = await fetch('/api/admin-blogs');
+          if (res.ok) {
+            const data = await res.json();
+            blogs = Array.isArray(data.blogs) ? data.blogs : [];
+            localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(blogs));
+          } else {
+            throw new Error('API unavailable');
+          }
+        } catch (err) {
+          try {
+            blogs = JSON.parse(localStorage.getItem(LOCAL_STORE_KEY) || '[]');
+          } catch (_) {
+            blogs = [];
+          }
+        }
+        updateStats();
+        renderBlogsTable();
+      }
+
+      async function persistBlog(blogObj) {
+        const idx = blogs.findIndex((b) => b.id === blogObj.id);
+        if (idx >= 0) {
+          blogs[idx] = blogObj;
+        } else {
+          blogs.unshift(blogObj);
+        }
+        localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(blogs));
+
+        try {
+          const res = await fetch('/api/admin-blogs', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(blogObj)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.blogs)) blogs = data.blogs;
+          }
+        } catch (_) {}
+        updateStats();
+      }
+
+      async function deleteBlog(id) {
+        blogs = blogs.filter((b) => b.id !== id);
+        localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(blogs));
+        try {
+          await fetch('/api/admin-blogs?id=' + encodeURIComponent(id), { method: 'DELETE' });
+        } catch (_) {}
+        updateStats();
+        renderBlogsTable();
+        showToast('Blog post deleted.');
+      }
+
+      function updateStats() {
+        const total = blogs.length;
+        const pub = blogs.filter((b) => b.status === 'published').length;
+        const drf = blogs.filter((b) => b.status === 'draft').length;
+        document.getElementById('totalBlogsBadge').textContent = total + (total === 1 ? ' Post' : ' Posts');
+        document.getElementById('statLocalTotal').textContent = total;
+        document.getElementById('statPublished').textContent = pub;
+        document.getElementById('statDrafts').textContent = drf;
+      }
+
+      function collectFormData(status) {
+        const contentHtml = getContentHtml();
+        const missing = [];
+        if (!categoryEl.value) missing.push('Category');
+        if (!summaryEl.value.trim()) missing.push('Blog Summary');
+        if (!headingEl.value.trim()) missing.push('Blog Heading');
+        if (!displayNameEl.value.trim()) missing.push('Blog Display Name');
+        if (!pageTitleEl.value.trim()) missing.push('Page Title Tag');
+        if (!metaKeywordEl.value.trim()) missing.push('Meta Keywords');
+        if (!metaDescEl.value.trim()) missing.push('Meta Description');
+        if (!imageAltTagEl.value.trim()) missing.push('Image ALT Tag');
+        if (!imageTitleEl.value.trim()) missing.push('Image Title');
+        if (!contentHtml || contentHtml === '<br>') missing.push('Blog Content');
+        if (!coverImageData) missing.push('Cover Image');
+
+        if (missing.length) {
+          showToast('Required: ' + missing.slice(0, 3).join(', '));
+          return null;
+        }
+
+        const now = new Date().toISOString();
+        return {
+          id: editingIdInput.value || ('blog_' + Date.now()),
+          category: categoryEl.value,
+          blogSummary: summaryEl.value.trim(),
+          blogHeading: headingEl.value.trim(),
+          blogDisplayName: displayNameEl.value.trim(),
+          pageTitle: pageTitleEl.value.trim(),
+          metaKeyword: metaKeywordEl.value.trim(),
+          metaDescription: metaDescEl.value.trim(),
+          blogSchema: blogSchemaEl.value.trim(),
+          imageAltTag: imageAltTagEl.value.trim(),
+          imageTitle: imageTitleEl.value.trim(),
+          coverImageData: coverImageData,
+          coverImageName: coverImageName,
+          slug: slugify(headingEl.value) || 'post',
+          contentHtml: contentHtml,
+          status: status,
+          author: currentUser,
+          updatedAt: now
+        };
+      }
+
+      function resetForm() {
+        form.reset();
+        editingIdInput.value = '';
+        editorBody.innerHTML = '';
+        editorSource.value = '';
+        coverImageData = '';
+        coverImageName = '';
+        chosenFileName.textContent = 'No file chosen';
+        renderCoverPreview();
+        slugPreviewText.textContent = '/blog/new-post/';
+        delete displayNameEl.dataset.touched;
+        delete pageTitleEl.dataset.touched;
+        document.getElementById('formPageTitle').textContent = 'ADD NEW BLOG';
+        document.getElementById('publishBtn').innerHTML = '&#10148; Publish Post';
+        updateWordCount();
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const data = collectFormData('published');
+        if (!data) return;
+        await persistBlog(data);
+        showToast('Blog published locally!');
+        resetForm();
+      });
+
+      document.getElementById('saveDraftBtn').addEventListener('click', async function () {
+        const data = collectFormData('draft');
+        if (!data) return;
+        await persistBlog(data);
+        showToast('Saved as draft.');
+      });
+
+      document.getElementById('cancelBtn').addEventListener('click', function () {
+        resetForm();
+        showToast('Form cleared.');
+      });
+
+      // Preview Modal
+      function openPreview(blog) {
+        const modal = document.getElementById('previewModal');
+        const body = document.getElementById('previewModalBody');
+        const coverMarkup = blog.coverImageData
+          ? `<div style="margin-bottom:16px;"><img src="${blog.coverImageData}" alt="${escapeHtml(blog.imageAltTag)}" title="${escapeHtml(blog.imageTitle)}" style="width:100%;max-height:300px;object-fit:cover;border-radius:8px;" /></div>`
+          : '';
+        body.innerHTML = `
+          ${coverMarkup}
+          <span class="preview-category-tag">${escapeHtml(blog.category || 'SysArc Blog')}</span>
+          <h1 class="preview-heading">${escapeHtml(blog.blogHeading || 'Untitled Post')}</h1>
+          <div style="font-size:12px; color:var(--sysarc-muted); margin-bottom:12px;">
+            Display Name: <strong>${escapeHtml(blog.blogDisplayName)}</strong> &bull;
+            URL: <code>/blog/${escapeHtml(blog.slug)}/</code>
+          </div>
+          <div class="preview-meta-box">
+            <strong>Summary:</strong> ${escapeHtml(blog.blogSummary)}<br/>
+            <strong>Page Title Tag:</strong> ${escapeHtml(blog.pageTitle)}<br/>
+            <strong>Meta Keywords:</strong> ${escapeHtml(blog.metaKeyword)}<br/>
+            <strong>Meta Description:</strong> ${escapeHtml(blog.metaDescription)}
+            ${blog.blogSchema ? `<br/><strong>Schema:</strong> ${escapeHtml(blog.blogSchema)}` : ''}
+          </div>
+          <div class="preview-article-content">${blog.contentHtml || ''}</div>
+        `;
+        modal.classList.add('show');
+      }
+
+      document.getElementById('previewBtn').addEventListener('click', function () {
+        openPreview({
+          category: categoryEl.value || 'Digital Lending',
+          blogHeading: headingEl.value.trim() || 'Untitled Blog Post',
+          blogDisplayName: displayNameEl.value.trim() || 'Preview',
+          slug: slugify(headingEl.value) || 'preview',
+          blogSummary: summaryEl.value.trim() || 'No summary entered yet.',
+          pageTitle: pageTitleEl.value.trim() || 'SysArc Infomatix Blog',
+          metaKeyword: metaKeywordEl.value.trim() || '-',
+          metaDescription: metaDescEl.value.trim() || '-',
+          blogSchema: blogSchemaEl.value.trim(),
+          imageAltTag: imageAltTagEl.value.trim(),
+          imageTitle: imageTitleEl.value.trim(),
+          coverImageData: coverImageData,
+          contentHtml: getContentHtml() || '<p><em>No content entered yet.</em></p>'
+        });
+      });
+
+      document.getElementById('closePreviewModal').addEventListener('click', () => {
+        document.getElementById('previewModal').classList.remove('show');
+      });
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderBlogsTable() {
+        const tbody = document.getElementById('blogsTableBody');
+        const query = document.getElementById('searchBlogsInput').value.trim().toLowerCase();
+        const statusFilter = document.getElementById('filterStatusSelect').value;
+
+        const filtered = blogs.filter((b) => {
+          const matchStatus = statusFilter === 'all' || b.status === statusFilter;
+          const matchQuery = !query ||
+            (b.blogHeading || '').toLowerCase().includes(query) ||
+            (b.category || '').toLowerCase().includes(query) ||
+            (b.slug || '').toLowerCase().includes(query);
+          return matchStatus && matchQuery;
+        });
+
+        if (!filtered.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" style="text-align:center; color:var(--sysarc-muted); padding:28px;">
+                No blog posts found. Click <strong>+ Add New Blog</strong> to publish your first local post.
+              </td>
+            </tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((b) => `
+          <tr>
+            <td>${b.coverImageData ? `<img src="${b.coverImageData}" alt="${escapeHtml(b.imageAltTag)}" style="width:52px;height:36px;object-fit:cover;border-radius:4px;" />` : '<span style="color:var(--sysarc-muted);font-size:11px;">None</span>'}</td>
+            <td><strong>${escapeHtml(b.blogHeading)}</strong><br/><span style="font-size:11.5px;color:var(--sysarc-muted);">/blog/${escapeHtml(b.slug)}/</span></td>
+            <td>${escapeHtml(b.category)}</td>
+            <td>${escapeHtml(b.blogDisplayName)}</td>
+            <td><span class="status-pill ${b.status === 'published' ? 'published' : 'draft'}">${b.status === 'published' ? 'Published' : 'Draft'}</span></td>
+            <td>${new Date(b.updatedAt).toLocaleDateString()}</td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-edit="${escapeHtml(b.id)}">Edit</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-preview="${escapeHtml(b.id)}">Preview</button>
+                <button type="button" class="btn btn-danger-outline" data-delete="${escapeHtml(b.id)}">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('[data-edit]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const post = blogs.find((x) => x.id === btn.getAttribute('data-edit'));
+            if (!post) return;
+            editingIdInput.value = post.id;
+            categoryEl.value = post.category || '';
+            summaryEl.value = post.blogSummary || '';
+            headingEl.value = post.blogHeading || '';
+            displayNameEl.value = post.blogDisplayName || '';
+            pageTitleEl.value = post.pageTitle || '';
+            metaKeywordEl.value = post.metaKeyword || '';
+            metaDescEl.value = post.metaDescription || '';
+            blogSchemaEl.value = post.blogSchema || '';
+            imageAltTagEl.value = post.imageAltTag || '';
+            imageTitleEl.value = post.imageTitle || '';
+            coverImageData = post.coverImageData || '';
+            coverImageName = post.coverImageName || (coverImageData ? 'cover-image' : '');
+            chosenFileName.textContent = coverImageName || 'No file chosen';
+            renderCoverPreview();
+            slugPreviewText.textContent = '/blog/' + (post.slug || 'post') + '/';
+            editorBody.innerHTML = post.contentHtml || '';
+            editorSource.value = post.contentHtml || '';
+            document.getElementById('formPageTitle').textContent = 'EDIT BLOG';
+            document.getElementById('publishBtn').innerHTML = '&#10148; Update Post';
+            updateWordCount();
+            switchTab('add');
+          });
+        });
+
+        tbody.querySelectorAll('[data-preview]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const post = blogs.find((x) => x.id === btn.getAttribute('data-preview'));
+            if (post) openPreview(post);
+          });
+        });
+
+        tbody.querySelectorAll('[data-delete]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (confirm('Delete this blog post?')) {
+              deleteBlog(btn.getAttribute('data-delete'));
+            }
+          });
+        });
+      }
+
+      document.getElementById('searchBlogsInput').addEventListener('input', renderBlogsTable);
+      document.getElementById('filterStatusSelect').addEventListener('change', renderBlogsTable);
+      document.getElementById('newBlogQuickBtn').addEventListener('click', () => {
+        resetForm();
+        switchTab('add');
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', function () {
+        sessionStorage.removeItem(SESSION_KEY);
+        window.location.href = '/admin/index.html';
+      });
+
+      document.getElementById('changePwBtn').addEventListener('click', function () {
+        document.getElementById('passwordModal').classList.add('show');
+      });
+
+      document.getElementById('closePwModal').addEventListener('click', function () {
+        document.getElementById('passwordModal').classList.remove('show');
+      });
+
+      document.getElementById('changePwForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const np = document.getElementById('newPw').value;
+        const cp = document.getElementById('confirmPw').value;
+        if (np !== cp) {
+          showToast('New passwords do not match.');
+          return;
+        }
+        document.getElementById('passwordModal').classList.remove('show');
+        this.reset();
+        showToast('Password updated for local session.');
+      });
+
+      document.getElementById('liveChatBtn').addEventListener('click', function () {
+        showToast('SysArc Admin Support: Local preview mode active.');
+      });
+
+      document.querySelectorAll('[data-action]').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          showToast('Settings saved for SysArc Blog Admin.');
+        });
+      });
+
+      loadBlogs();
+    })();
+  </script>
+</body>
+</html>

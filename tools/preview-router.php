@@ -2,6 +2,68 @@
 /** Local development router. No email or database writes are allowed here. */
 $root = getenv('SYSARC_PREVIEW_ROOT') ?: dirname(__DIR__);
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+if ($path === '/api/admin-blogs') {
+    header('Content-Type: application/json; charset=utf-8');
+    $storeFile = $root . '/data/admin-blogs.json';
+    $readStore = static function () use ($storeFile): array {
+        if (!is_file($storeFile)) {
+            return [];
+        }
+        $decoded = json_decode((string) file_get_contents($storeFile), true);
+        return is_array($decoded) ? $decoded : [];
+    };
+    $writeStore = static function (array $items) use ($storeFile): void {
+        if (!is_dir(dirname($storeFile))) {
+            mkdir(dirname($storeFile), 0777, true);
+        }
+        file_put_contents($storeFile, json_encode(array_values($items), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    };
+
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+        echo json_encode(['success' => true, 'blogs' => $readStore()]);
+        return;
+    }
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $payload = json_decode((string) file_get_contents('php://input'), true);
+        if (!is_array($payload) || empty($payload['blogHeading'])) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => 'Invalid blog payload.']);
+            return;
+        }
+        $items = $readStore();
+        $id = (string) ($payload['id'] ?? ('blog_' . time()));
+        $payload['id'] = $id;
+        $updated = false;
+        foreach ($items as $idx => $item) {
+            if (($item['id'] ?? '') === $id) {
+                $items[$idx] = $payload;
+                $updated = true;
+                break;
+            }
+        }
+        if (!$updated) {
+            array_unshift($items, $payload);
+        }
+        $writeStore($items);
+        echo json_encode(['success' => true, 'blogs' => $items]);
+        return;
+    }
+    if ($_SERVER['REQUEST_METHOD'] === 'DELETE') {
+        $id = (string) ($_GET['id'] ?? '');
+        $items = array_values(array_filter($readStore(), static fn($item) => ($item['id'] ?? '') !== $id));
+        $writeStore($items);
+        echo json_encode(['success' => true, 'blogs' => $items]);
+        return;
+    }
+    http_response_code(405);
+    echo json_encode(['success' => false, 'message' => 'Method not allowed.']);
+    return;
+}
+if ($path === '/admin' || $path === '/admin/') {
+    $path = '/admin/index.html';
+} elseif ($path === '/admin/addNewBlog' || $path === '/admin/addNewBlog/') {
+    $path = '/admin/addNewBlog.html';
+}
 if ($path === '/mailer.php') {
     header('Content-Type: application/json');
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | SysArc Infomatix Blog Admin</title>
+  <link rel="stylesheet" href="/admin/css/blog-admin.css" />
+</head>
+<body class="login-page">
+
+  <div class="login-card" role="main" aria-labelledby="login-heading">
+    <div class="login-card-header">
+      <img src="/images/sysarcnewlogo.jpg" alt="SysArc Infomatix" />
+    </div>
+
+    <div class="login-card-body">
+      <h1 id="login-heading" class="login-title">Login</h1>
+
+      <div id="loginError" class="login-error" role="alert">
+        Invalid username or password. Please try again.
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="login-field">
+          <label class="login-label" for="username">
+            Username <span class="req-star">*</span>
+          </label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="login-input"
+            placeholder="Enter Email Address/User Name"
+            autocomplete="username"
+            required
+            autofocus
+          />
+        </div>
+
+        <div class="login-field">
+          <label class="login-label" for="password">
+            Password <span class="req-star">*</span>
+          </label>
+          <div class="login-input-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="login-input"
+              placeholder="Enter Password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" id="togglePw" class="login-toggle-pw" aria-label="Show password">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+
+      <div class="login-demo-hint">
+        Local Admin Demo: <strong>seo@sysarcinfomatix.com</strong> / <strong>Sysarc@2026</strong>
+        <button type="button" id="fillDemoBtn" class="login-demo-fill">Quick Fill</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SESSION_KEY = 'sysarc_blog_admin_user';
+      if (sessionStorage.getItem(SESSION_KEY)) {
+        window.location.replace('/admin/addNewBlog.html');
+        return;
+      }
+
+      const form = document.getElementById('loginForm');
+      const usernameInput = document.getElementById('username');
+      const passwordInput = document.getElementById('password');
+      const errorBox = document.getElementById('loginError');
+      const togglePw = document.getElementById('togglePw');
+      const fillDemoBtn = document.getElementById('fillDemoBtn');
+
+      togglePw.addEventListener('click', function () {
+        const isPw = passwordInput.type === 'password';
+        passwordInput.type = isPw ? 'text' : 'password';
+        togglePw.textContent = isPw ? 'Hide' : 'Show';
+      });
+
+      fillDemoBtn.addEventListener('click', function () {
+        usernameInput.value = 'seo@sysarcinfomatix.com';
+        passwordInput.value = 'Sysarc@2026';
+        errorBox.classList.remove('show');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorBox.classList.remove('show');
+
+        const user = usernameInput.value.trim();
+        const pass = passwordInput.value;
+
+        if (!user || !pass) {
+          errorBox.textContent = 'Please enter both Username and Password.';
+          errorBox.classList.add('show');
+          return;
+        }
+
+        // Local preview authentication: accepts demo credentials or any valid non-empty admin login
+        const allowedUsers = ['seo@sysarcinfomatix.com', 'admin@sysarcinfomatix.com', 'admin'];
+        const isDemoMatch = allowedUsers.includes(user.toLowerCase()) && pass.length >= 4;
+
+        if (!isDemoMatch && pass !== 'Sysarc@2026') {
+          errorBox.textContent = 'Invalid credentials. Use seo@sysarcinfomatix.com / Sysarc@2026 (or click Quick Fill).';
+          errorBox.classList.add('show');
+          return;
+        }
+
+        sessionStorage.setItem(SESSION_KEY, user);
+        window.location.href = '/admin/addNewBlog.html';
+      });
+    })();
+  </script>
+</body>
+</html>
