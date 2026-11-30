@@ -70,10 +70,16 @@
   <script>
     (function () {
       const SESSION_KEY = 'sysarc_blog_admin_user';
-      if (sessionStorage.getItem(SESSION_KEY)) {
-        window.location.replace('/admin/addNewBlog.html');
-        return;
-      }
+
+      fetch('/api/admin-auth', { credentials: 'same-origin' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.authenticated && data.username) {
+            sessionStorage.setItem(SESSION_KEY, data.username);
+            window.location.replace('/admin/addNewBlog.html');
+          }
+        })
+        .catch(() => {});
 
       const form = document.getElementById('loginForm');
       const usernameInput = document.getElementById('username');
@@ -94,7 +100,7 @@
         errorBox.classList.remove('show');
       });
 
-      form.addEventListener('submit', function (e) {
+      form.addEventListener('submit', async function (e) {
         e.preventDefault();
         errorBox.classList.remove('show');
 
@@ -107,18 +113,25 @@
           return;
         }
 
-        // Local preview authentication: accepts demo credentials or any valid non-empty admin login
-        const allowedUsers = ['seo@sysarcinfomatix.com', 'admin@sysarcinfomatix.com', 'admin'];
-        const isDemoMatch = allowedUsers.includes(user.toLowerCase()) && pass.length >= 4;
-
-        if (!isDemoMatch && pass !== 'Sysarc@2026') {
-          errorBox.textContent = 'Invalid credentials. Use seo@sysarcinfomatix.com / Sysarc@2026 (or click Quick Fill).';
+        try {
+          const res = await fetch('/api/admin-auth', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'login', username: user, password: pass })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            errorBox.textContent = (data && data.message) || 'Invalid username or password.';
+            errorBox.classList.add('show');
+            return;
+          }
+          sessionStorage.setItem(SESSION_KEY, data.username || user);
+          window.location.href = '/admin/addNewBlog.html';
+        } catch (err) {
+          errorBox.textContent = 'Unable to reach authentication server.';
           errorBox.classList.add('show');
-          return;
         }
-
-        sessionStorage.setItem(SESSION_KEY, user);
-        window.location.href = '/admin/addNewBlog.html';
       });
     })();
   </script>

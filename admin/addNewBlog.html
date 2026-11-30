@@ -107,7 +107,7 @@
       </div>
 
       <div class="section-meta-pill">
-        <span>Local Publisher Mode</span>
+        <span>Live Publisher Mode</span>
         <span class="count-badge" id="totalBlogsBadge">0 Posts</span>
       </div>
     </div>
@@ -484,10 +484,10 @@
       </div>
 
       <div style="background:var(--sysarc-surface); border:1px solid var(--sysarc-border); border-radius:10px; padding:22px;">
-        <h3 style="margin:0 0 8px; color:var(--sysarc-text);">SysArc Blog Publisher — Local Workspace</h3>
+        <h3 style="margin:0 0 8px; color:var(--sysarc-text);">SysArc Blog Publisher — Direct Live Publishing</h3>
         <p style="margin:0 0 14px; color:var(--sysarc-body);">
-          Create, edit, preview, and manage SysArc blog posts locally. Posts saved here are stored in
-          <code>data/admin-blogs.json</code> on your local preview server without modifying production WordPress.
+          Create, edit, preview, and publish SysArc blog posts directly to the live website. Published posts are
+          immediately available at their live article URLs.
         </p>
         <button type="button" class="btn btn-primary btn-pill" data-tab-target="add">Create New Blog Post</button>
       </div>
@@ -542,14 +542,29 @@
     (function () {
       const SESSION_KEY = 'sysarc_blog_admin_user';
       const LOCAL_STORE_KEY = 'sysarc_admin_blogs_cache';
-      const currentUser = sessionStorage.getItem(SESSION_KEY);
+      let currentUser = sessionStorage.getItem(SESSION_KEY) || '';
 
-      if (!currentUser) {
-        window.location.replace('/admin/index.html');
-        return;
+      fetch('/api/admin-auth', { credentials: 'same-origin' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.authenticated && data.username) {
+            currentUser = data.username;
+            sessionStorage.setItem(SESSION_KEY, currentUser);
+            document.getElementById('welcomeUser').textContent = currentUser;
+          } else {
+            sessionStorage.removeItem(SESSION_KEY);
+            window.location.replace('/admin/index.html');
+          }
+        })
+        .catch(() => {
+          if (!currentUser) {
+            window.location.replace('/admin/index.html');
+          }
+        });
+
+      if (currentUser) {
+        document.getElementById('welcomeUser').textContent = currentUser;
       }
-
-      document.getElementById('welcomeUser').textContent = currentUser;
 
       let blogs = [];
       let isSourceMode = false;
@@ -649,11 +664,11 @@
       // Copy URL
       document.getElementById('copySlugBtn').addEventListener('click', function () {
         const slug = slugify(headingEl.value) || 'new-post';
-        const url = window.location.origin + '/blog/' + slug + '/';
+        const url = window.location.origin + '/blog-post.php?slug=' + encodeURIComponent(slug);
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(() => showToast('Copied to clipboard.'));
+          navigator.clipboard.writeText(url).then(() => showToast('Live URL copied to clipboard.'));
         } else {
-          showToast('Copied to clipboard.');
+          showToast('Live URL copied to clipboard.');
         }
       });
 
@@ -754,10 +769,10 @@
       editorBody.addEventListener('input', updateWordCount);
       editorSource.addEventListener('input', updateWordCount);
 
-      // Data Persistence
+      // Data Persistence (Direct Live Publishing API)
       async function loadBlogs() {
         try {
-          const res = await fetch('/api/admin-blogs');
+          const res = await fetch('/api/admin-blogs', { credentials: 'same-origin' });
           if (res.ok) {
             const data = await res.json();
             blogs = Array.isArray(data.blogs) ? data.blogs : [];
@@ -777,34 +792,51 @@
       }
 
       async function persistBlog(blogObj) {
-        const idx = blogs.findIndex((b) => b.id === blogObj.id);
-        if (idx >= 0) {
-          blogs[idx] = blogObj;
+        const res = await fetch('/api/admin-blogs', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(blogObj)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          sessionStorage.removeItem(SESSION_KEY);
+          window.location.replace('/admin/index.html');
+          throw new Error('Session expired. Please log in again.');
+        }
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Failed to save blog post.');
+        }
+        if (Array.isArray(data.blogs)) {
+          blogs = data.blogs;
         } else {
-          blogs.unshift(blogObj);
+          const saved = data.blog || blogObj;
+          const idx = blogs.findIndex((b) => b.id === saved.id);
+          if (idx >= 0) blogs[idx] = saved;
+          else blogs.unshift(saved);
         }
         localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(blogs));
-
-        try {
-          const res = await fetch('/api/admin-blogs', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(blogObj)
-          });
-          if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data.blogs)) blogs = data.blogs;
-          }
-        } catch (_) {}
         updateStats();
+        return data.blog || blogObj;
       }
 
       async function deleteBlog(id) {
-        blogs = blogs.filter((b) => b.id !== id);
+        const res = await fetch('/api/admin-blogs?id=' + encodeURIComponent(id), {
+          method: 'DELETE',
+          credentials: 'same-origin'
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          sessionStorage.removeItem(SESSION_KEY);
+          window.location.replace('/admin/index.html');
+          return;
+        }
+        if (!res.ok || !data.success) {
+          showToast(data.message || 'Failed to delete blog post.');
+          return;
+        }
+        blogs = Array.isArray(data.blogs) ? data.blogs : blogs.filter((b) => b.id !== id);
         localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(blogs));
-        try {
-          await fetch('/api/admin-blogs?id=' + encodeURIComponent(id), { method: 'DELETE' });
-        } catch (_) {}
         updateStats();
         renderBlogsTable();
         showToast('Blog post deleted.');
@@ -884,16 +916,24 @@
         e.preventDefault();
         const data = collectFormData('published');
         if (!data) return;
-        await persistBlog(data);
-        showToast('Blog published locally!');
-        resetForm();
+        try {
+          await persistBlog(data);
+          showToast('Blog published live!');
+          resetForm();
+        } catch (err) {
+          showToast(err.message || 'Publish failed.');
+        }
       });
 
       document.getElementById('saveDraftBtn').addEventListener('click', async function () {
         const data = collectFormData('draft');
         if (!data) return;
-        await persistBlog(data);
-        showToast('Saved as draft.');
+        try {
+          await persistBlog(data);
+          showToast('Saved as draft.');
+        } catch (err) {
+          showToast(err.message || 'Save draft failed.');
+        }
       });
 
       document.getElementById('cancelBtn').addEventListener('click', function () {
@@ -994,6 +1034,7 @@
               <div class="row-actions">
                 <button type="button" class="btn btn-outline btn-sm" data-edit="${escapeHtml(b.id)}">Edit</button>
                 <button type="button" class="btn btn-secondary btn-sm" data-preview="${escapeHtml(b.id)}">Preview</button>
+                ${b.status === 'published' ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(b.liveUrl || ('/blog-post.php?slug=' + encodeURIComponent(b.slug || '')))}" target="_blank" rel="noopener" style="text-decoration:none;">View Live &#8599;</a>` : ''}
                 <button type="button" class="btn btn-danger-outline" data-delete="${escapeHtml(b.id)}">Delete</button>
               </div>
             </td>
@@ -1052,7 +1093,15 @@
         switchTab('add');
       });
 
-      document.getElementById('logoutBtn').addEventListener('click', function () {
+      document.getElementById('logoutBtn').addEventListener('click', async function () {
+        try {
+          await fetch('/api/admin-auth', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'logout' })
+          });
+        } catch (_) {}
         sessionStorage.removeItem(SESSION_KEY);
         window.location.href = '/admin/index.html';
       });
@@ -1065,17 +1114,33 @@
         document.getElementById('passwordModal').classList.remove('show');
       });
 
-      document.getElementById('changePwForm').addEventListener('submit', function (e) {
+      document.getElementById('changePwForm').addEventListener('submit', async function (e) {
         e.preventDefault();
+        const cpw = document.getElementById('currentPw').value;
         const np = document.getElementById('newPw').value;
         const cp = document.getElementById('confirmPw').value;
         if (np !== cp) {
           showToast('New passwords do not match.');
           return;
         }
-        document.getElementById('passwordModal').classList.remove('show');
-        this.reset();
-        showToast('Password updated for local session.');
+        try {
+          const res = await fetch('/api/admin-auth', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'change_password', current_password: cpw, new_password: np })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success) {
+            showToast(data.message || 'Unable to update password.');
+            return;
+          }
+          document.getElementById('passwordModal').classList.remove('show');
+          this.reset();
+          showToast('Password updated successfully.');
+        } catch (_) {
+          showToast('Unable to reach authentication server.');
+        }
       });
 
       document.getElementById('liveChatBtn').addEventListener('click', function () {

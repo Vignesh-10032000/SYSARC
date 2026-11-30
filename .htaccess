@@ -4,9 +4,20 @@
     Require all denied
 </Files>
 
+<Files "admin-users.json">
+    Require all denied
+</Files>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
+
+    # ===================================================================
+    # 0. Blog Admin Live Publishing & Auth APIs
+    # ===================================================================
+    RewriteRule ^api/admin-auth/?$ api/admin-auth.php [NC,L,QSA]
+    RewriteRule ^api/admin-blogs/?$ api/admin-blogs.php [NC,L,QSA]
+    RewriteRule ^blog-post/([a-zA-Z0-9_-]+)/?$ blog-post.php?slug=$1 [NC,L,QSA]
 
     # ===================================================================
     # 1. Trailing Slash Normalization for Non-Directories (301)
