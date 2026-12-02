@@ -2,6 +2,18 @@
 /** Local development router. No email or database writes are allowed here. */
 $root = getenv('SYSARC_PREVIEW_ROOT') ?: dirname(__DIR__);
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+if ($path === '/blog.php') {
+    require $root . '/blog.php';
+    return;
+}
+if ($path === '/blog-detail.php') {
+    require $root . '/blog-detail.php';
+    return;
+}
+if ($path === '/blog-post.php') {
+    require $root . '/blog-post.php';
+    return;
+}
 if ($path === '/api/admin-auth' || $path === '/api/admin-auth.php') {
     require $root . '/api/admin-auth.php';
     return;
