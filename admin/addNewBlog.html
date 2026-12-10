@@ -664,7 +664,7 @@
       // Copy URL
       document.getElementById('copySlugBtn').addEventListener('click', function () {
         const slug = slugify(headingEl.value) || 'new-post';
-        const url = window.location.origin + '/blog-post.php?slug=' + encodeURIComponent(slug);
+        const url = window.location.origin + '/blog-article.html?slug=' + encodeURIComponent(slug);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(() => showToast('Live URL copied to clipboard.'));
         } else {
@@ -1034,7 +1034,7 @@
               <div class="row-actions">
                 <button type="button" class="btn btn-outline btn-sm" data-edit="${escapeHtml(b.id)}">Edit</button>
                 <button type="button" class="btn btn-secondary btn-sm" data-preview="${escapeHtml(b.id)}">Preview</button>
-                ${b.status === 'published' ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(b.liveUrl || ('/blog-post.php?slug=' + encodeURIComponent(b.slug || '')))}" target="_blank" rel="noopener" style="text-decoration:none;">View Live &#8599;</a>` : ''}
+                ${b.status === 'published' ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(b.liveUrl || ('/blog-article.html?slug=' + encodeURIComponent(b.slug || '')))}" target="_blank" rel="noopener" style="text-decoration:none;">View Live &#8599;</a>` : ''}
                 <button type="button" class="btn btn-danger-outline" data-delete="${escapeHtml(b.id)}">Delete</button>
               </div>
             </td>

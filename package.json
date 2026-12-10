@@ -1,0 +1,17 @@
+{
+  "name": "sysarc-infomatix-website",
+  "version": "2.0.0",
+  "description": "SysArc Infomatix Website, Blog Admin CMS & Lead API in 100% HTML/CSS/JavaScript (Node.js + Express)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "preview": "node server.js --preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "mysql2": "^3.14.1",
+    "nodemailer": "^7.0.3"
+  }
+}

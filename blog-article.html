@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article | SysArc Infomatix Blog</title>
+  <meta name="description" content="SysArc Infomatix digital lending article." />
+  <meta name="keywords" content="" />
+  <link rel="stylesheet" href="/admin/css/blog-admin.css" />
+  <style>
+    .site-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e6ebf2;
+      padding: 12px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .site-header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .site-nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .site-nav a { color: #1a2540; font-size: 14px; font-weight: 500; }
+    .site-nav a:hover { color: #5e1d46; }
+    .article-wrap {
+      max-width: 880px;
+      margin: 34px auto 64px;
+      padding: 0 24px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0E456E;
+      margin-bottom: 18px;
+    }
+    .article-cat {
+      display: inline-block;
+      background: #fae1f1;
+      color: #5e1d46;
+      border: 1px solid #c47caa;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .article-h1 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      line-height: 1.28;
+      font-weight: 700;
+      color: #1a2540;
+    }
+    .article-meta {
+      font-size: 13px;
+      color: #6b7a99;
+      margin-bottom: 24px;
+    }
+    .article-cover {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 24px rgba(13, 27, 62, 0.08);
+    }
+    .article-body {
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: #2c384a;
+    }
+    .article-body h2, .article-body h3 {
+      color: #0E456E;
+      margin-top: 28px;
+      margin-bottom: 10px;
+    }
+    .article-body img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+    }
+    .article-body td, .article-body th {
+      border: 1px solid #d8dde8;
+      padding: 10px 12px;
+    }
+    .article-cta {
+      margin-top: 44px;
+      padding: 28px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgb(15, 61, 104) 0%, rgb(91, 38, 76) 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .site-footer {
+      background: #0d1b3e;
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/index.html"><img src="/images/sysarcnewlogo.jpg" alt="SysArc Infomatix" style="height:40px;" /></a>
+      <nav class="site-nav">
+        <a href="/index.html">Home</a>
+        <a href="/lendperfect-suite.html">Products</a>
+        <a href="/company.html">About Us</a>
+        <a href="/blogs.html">Blog</a>
+        <a href="/contact-us.html" class="btn btn-primary btn-pill" style="height:36px;padding:0 18px;font-size:13px;">Let's Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <a href="/blogs.html" class="back-link">&#8592; Back to All Blogs</a>
+    <div id="articleContainer">
+      <p style="color:#6b7a99;">Loading article...</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    &copy; <span id="footerYear">2026</span> SysArc Infomatix Pvt. Ltd. All rights reserved.
+  </footer>
+
+  <script>
+    (function () {
+      document.getElementById('footerYear').textContent = String(new Date().getFullYear());
+      const container = document.getElementById('articleContainer');
+      const params = new URLSearchParams(window.location.search);
+      const slug = (params.get('slug') || '').trim();
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderNotFound() {
+        document.title = 'Article Not Found | SysArc Infomatix';
+        container.innerHTML = `
+          <div style="padding:48px 24px;text-align:center;border:1px solid #e5e9f2;border-radius:12px;">
+            <h1 style="margin:0 0 10px;">Article Not Found</h1>
+            <p style="color:#6b7a99;margin:0 0 20px;">The requested blog post could not be found.</p>
+            <a href="/blogs.html" class="btn btn-primary btn-pill">Browse All Blogs</a>
+          </div>
+        `;
+      }
+
+      if (!slug) {
+        renderNotFound();
+        return;
+      }
+
+      fetch('/api/blogs?slug=' + encodeURIComponent(slug))
+        .then((res) => {
+          if (!res.ok) throw new Error('Not found');
+          return res.json();
+        })
+        .then((data) => {
+          const post = data.post;
+          if (!post) throw new Error('Missing post');
+
+          document.title = post.pageTitle || (post.title + ' | SysArc Infomatix');
+          const descMeta = document.querySelector('meta[name="description"]');
+          if (descMeta && post.metaDescription) descMeta.setAttribute('content', post.metaDescription);
+          const kwMeta = document.querySelector('meta[name="keywords"]');
+          if (kwMeta && post.metaKeyword) kwMeta.setAttribute('content', post.metaKeyword);
+
+          if (post.blogSchema) {
+            const ld = document.createElement('script');
+            ld.type = 'application/ld+json';
+            ld.textContent = post.blogSchema;
+            document.head.appendChild(ld);
+          }
+
+          const coverHtml = post.image
+            ? `<img class="article-cover" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt || post.title)}" title="${escapeHtml(post.imageTitle || post.title)}" />`
+            : '';
+
+          container.innerHTML = `
+            <span class="article-cat">${escapeHtml(post.category)}</span>
+            <h1 class="article-h1">${escapeHtml(post.title)}</h1>
+            <div class="article-meta">
+              Published on <strong>${escapeHtml(post.date)}</strong> &bull;
+              By <strong>${escapeHtml(post.author)}</strong>
+            </div>
+            ${coverHtml}
+            <div class="article-body">${post.content || ''}</div>
+            <div class="article-cta">
+              <div>
+                <h3 style="margin:0 0 6px;font-size:20px;">Ready to Transform Your Lending Operations?</h3>
+                <p style="margin:0;color:rgba(255,255,255,0.88);font-size:13.5px;">See how LENDperfect automates loan origination, underwriting, and monitoring.</p>
+              </div>
+              <a href="/contact-us.html" class="btn btn-pill" style="background:#ffffff;color:#5e1d46;">Request a Demo</a>
+            </div>
+          `;
+        })
+        .catch(renderNotFound);
+    })();
+  </script>
+</body>
+</html>

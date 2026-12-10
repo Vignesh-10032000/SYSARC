@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sysarc Infomatix — Contact Leads Live Viewer</title>
+  <link rel="stylesheet" href="/admin/css/blog-admin.css" />
+  <style>
+    body { background: #f8fafc; padding: 30px 15px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; padding: 28px; margin-bottom: 24px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; flex-wrap: wrap; gap: 15px; }
+    .header h1 { font-size: 22px; color: #1e293b; margin: 0; }
+    .header h1 span { color: #5e1d46; }
+    .login-box { max-width: 420px; margin: 80px auto; }
+    .status-banner { padding: 14px 18px; border-radius: 8px; font-size: 14px; margin-bottom: 20px; }
+    .status-banner.connected { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+    .status-banner.unconfigured { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .alert-danger { background: #fee2e2; color: #dc2626; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 13.5px; display: none; }
+    .alert-danger.show { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { text-align: left; padding: 12px 14px; background: #f8fafc; color: #64748b; font-weight: 600; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+    td { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; text-transform: uppercase; }
+    .badge-success { background: #dcfce7; color: #16a34a; }
+    .badge-danger { background: #fee2e2; color: #dc2626; }
+    .badge-warning { background: #fef3c7; color: #d97706; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="loginSection" class="card login-box" style="display:none;">
+      <h2 style="margin:0 0 8px;">Leads Viewer Login</h2>
+      <p style="color:#64748b;font-size:13.5px;margin:0 0 18px;">Enter the admin passcode to view SysArc contact leads.</p>
+      <div id="loginError" class="alert-danger"></div>
+      <form id="leadsLoginForm">
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label" for="passcodeInput">Passcode</label>
+          <input type="password" id="passcodeInput" class="form-control" placeholder="Enter passcode" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Leads</button>
+      </form>
+    </div>
+
+    <div id="leadsSection" style="display:none;">
+      <div class="card">
+        <div class="header">
+          <h1>SysArc Infomatix — <span>Contact Leads</span></h1>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" id="exportCsvBtn" class="btn btn-outline">Export CSV</button>
+            <button type="button" id="logoutBtn" class="btn btn-secondary">Logout</button>
+          </div>
+        </div>
+        <div id="dbBanner" class="status-banner"></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Message</th><th>Status</th><th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const loginSec = document.getElementById('loginSection');
+      const leadsSec = document.getElementById('leadsSection');
+      const errBox = document.getElementById('loginError');
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      async function loadState() {
+        const res = await fetch('/api/leads', { credentials: 'same-origin' });
+        const data = await res.json();
+        if (!data.authenticated) {
+          leadsSec.style.display = 'none';
+          loginSec.style.display = 'block';
+          return;
+        }
+        loginSec.style.display = 'none';
+        leadsSec.style.display = 'block';
+
+        const banner = document.getElementById('dbBanner');
+        if (data.dbConnected) {
+          banner.className = 'status-banner connected';
+          banner.textContent = 'Connected to MySQL database — showing up to 100 latest leads.';
+        } else {
+          banner.className = 'status-banner unconfigured';
+          banner.textContent = 'MySQL database is not configured or unavailable: ' + (data.dbError || 'Configure DB_NAME and DB_USER.');
+        }
+
+        const tbody = document.getElementById('leadsTableBody');
+        const rows = Array.isArray(data.leads) ? data.leads : [];
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#64748b;padding:28px;">No leads found.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = rows.map((r) => {
+          const st = r.mail_status || 'pending';
+          const cls = st === 'sent' ? 'badge-success' : (st === 'failed' ? 'badge-danger' : 'badge-warning');
+          return `<tr>
+            <td>#${escapeHtml(r.id)}</td>
+            <td>${escapeHtml((r.first_name || '') + ' ' + (r.last_name || ''))}</td>
+            <td>${escapeHtml(r.email)}</td>
+            <td>${escapeHtml(r.phone)}</td>
+            <td>${escapeHtml(r.company)}</td>
+            <td>${escapeHtml(r.message)}</td>
+            <td><span class="badge ${cls}">${escapeHtml(st)}</span></td>
+            <td>${escapeHtml(r.created_at)}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      document.getElementById('leadsLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errBox.classList.remove('show');
+        const passcode = document.getElementById('passcodeInput').value;
+        const res = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ passcode })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          errBox.textContent = data.message || 'Invalid passcode.';
+          errBox.classList.add('show');
+          return;
+        }
+        loadState();
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        window.location.href = '/api/leads/export.csv';
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ action: 'logout' })
+        });
+        loadState();
+      });
+
+      loadState();
+    })();
+  </script>
+</body>
+</html>

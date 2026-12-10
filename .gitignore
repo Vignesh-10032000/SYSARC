@@ -6,6 +6,8 @@
 # Local sensitive configuration & credentials
 db_config.php
 smtp_config.php
+config.local.js
+data/admin-users.json
 .env
 ~$*.xlsx
 
