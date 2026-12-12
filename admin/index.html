@@ -71,7 +71,7 @@
     (function () {
       const SESSION_KEY = 'sysarc_blog_admin_user';
 
-      fetch('/api/admin-auth', { credentials: 'same-origin' })
+      fetch('/api/admin-auth.php', { credentials: 'same-origin' })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (data && data.authenticated && data.username) {
@@ -114,7 +114,7 @@
         }
 
         try {
-          const res = await fetch('/api/admin-auth', {
+          const res = await fetch('/api/admin-auth.php', {
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },

@@ -544,7 +544,7 @@
       const LOCAL_STORE_KEY = 'sysarc_admin_blogs_cache';
       let currentUser = sessionStorage.getItem(SESSION_KEY) || '';
 
-      fetch('/api/admin-auth', { credentials: 'same-origin' })
+      fetch('/api/admin-auth.php', { credentials: 'same-origin' })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (data && data.authenticated && data.username) {
@@ -772,7 +772,7 @@
       // Data Persistence (Direct Live Publishing API)
       async function loadBlogs() {
         try {
-          const res = await fetch('/api/admin-blogs', { credentials: 'same-origin' });
+          const res = await fetch('/api/admin-blogs.php', { credentials: 'same-origin' });
           if (res.ok) {
             const data = await res.json();
             blogs = Array.isArray(data.blogs) ? data.blogs : [];
@@ -792,7 +792,7 @@
       }
 
       async function persistBlog(blogObj) {
-        const res = await fetch('/api/admin-blogs', {
+        const res = await fetch('/api/admin-blogs.php', {
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
@@ -821,7 +821,7 @@
       }
 
       async function deleteBlog(id) {
-        const res = await fetch('/api/admin-blogs?id=' + encodeURIComponent(id), {
+        const res = await fetch('/api/admin-blogs.php?id=' + encodeURIComponent(id), {
           method: 'DELETE',
           credentials: 'same-origin'
         });
@@ -1095,7 +1095,7 @@
 
       document.getElementById('logoutBtn').addEventListener('click', async function () {
         try {
-          await fetch('/api/admin-auth', {
+          await fetch('/api/admin-auth.php', {
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
@@ -1124,7 +1124,7 @@
           return;
         }
         try {
-          const res = await fetch('/api/admin-auth', {
+          const res = await fetch('/api/admin-auth.php', {
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },

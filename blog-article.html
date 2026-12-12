@@ -169,56 +169,131 @@
         `;
       }
 
-      if (!slug) {
-        renderNotFound();
-        return;
+      function decodeEntities(str) {
+        const ta = document.createElement('textarea');
+        ta.innerHTML = String(str || '');
+        return ta.value;
       }
 
-      fetch('/api/blogs?slug=' + encodeURIComponent(slug))
-        .then((res) => {
-          if (!res.ok) throw new Error('Not found');
-          return res.json();
-        })
-        .then((data) => {
-          const post = data.post;
-          if (!post) throw new Error('Missing post');
+      function stripHtml(html) {
+        const d = document.createElement('div');
+        d.innerHTML = String(html || '');
+        return (d.textContent || '').replace(/\s+/g, ' ').trim();
+      }
 
-          document.title = post.pageTitle || (post.title + ' | SysArc Infomatix');
-          const descMeta = document.querySelector('meta[name="description"]');
-          if (descMeta && post.metaDescription) descMeta.setAttribute('content', post.metaDescription);
-          const kwMeta = document.querySelector('meta[name="keywords"]');
-          if (kwMeta && post.metaKeyword) kwMeta.setAttribute('content', post.metaKeyword);
+      function renderPost(post) {
+        document.title = post.pageTitle || (post.title + ' | SysArc Infomatix');
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta && post.metaDescription) descMeta.setAttribute('content', post.metaDescription);
+        const kwMeta = document.querySelector('meta[name="keywords"]');
+        if (kwMeta && post.metaKeyword) kwMeta.setAttribute('content', post.metaKeyword);
 
-          if (post.blogSchema) {
-            const ld = document.createElement('script');
-            ld.type = 'application/ld+json';
-            ld.textContent = post.blogSchema;
-            document.head.appendChild(ld);
+        if (post.blogSchema) {
+          const ld = document.createElement('script');
+          ld.type = 'application/ld+json';
+          ld.textContent = post.blogSchema;
+          document.head.appendChild(ld);
+        }
+
+        const coverHtml = post.image
+          ? `<img class="article-cover" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt || post.title)}" title="${escapeHtml(post.imageTitle || post.title)}" />`
+          : '';
+
+        container.innerHTML = `
+          <span class="article-cat">${escapeHtml(post.category)}</span>
+          <h1 class="article-h1">${escapeHtml(post.title)}</h1>
+          <div class="article-meta">
+            Published on <strong>${escapeHtml(post.date)}</strong> &bull;
+            By <strong>${escapeHtml(post.author)}</strong>
+          </div>
+          ${coverHtml}
+          <div class="article-body">${post.content || ''}</div>
+          <div class="article-cta">
+            <div>
+              <h3 style="margin:0 0 6px;font-size:20px;">Ready to Transform Your Lending Operations?</h3>
+              <p style="margin:0;color:rgba(255,255,255,0.88);font-size:13.5px;">See how LENDperfect automates loan origination, underwriting, and monitoring.</p>
+            </div>
+            <a href="/contact-us.html" class="btn btn-pill" style="background:#ffffff;color:#5e1d46;">Request a Demo</a>
+          </div>
+        `;
+      }
+
+      async function loadArticle() {
+        if (!slug) {
+          renderNotFound();
+          return;
+        }
+
+        try {
+          const res = await fetch('/data/admin-blogs.json?v=' + Date.now());
+          if (res.ok) {
+            const items = await res.json();
+            if (Array.isArray(items)) {
+              const found = items.find((p) => p && p.status === 'published' && p.slug === slug);
+              if (found) {
+                renderPost({
+                  title: String(found.blogHeading || 'Untitled'),
+                  pageTitle: String(found.pageTitle || found.blogHeading || 'SysArc Blog'),
+                  metaDescription: String(found.metaDescription || found.blogSummary || ''),
+                  metaKeyword: String(found.metaKeyword || ''),
+                  blogSchema: String(found.blogSchema || ''),
+                  category: String(found.category || 'Banking Trends'),
+                  date: String(found.updatedAt || '').slice(0, 10),
+                  author: String(found.author || 'SysArc Infomatix'),
+                  image: String(found.coverImageUrl || found.coverImageData || ''),
+                  imageAlt: String(found.imageAltTag || found.blogHeading || ''),
+                  imageTitle: String(found.imageTitle || found.blogHeading || ''),
+                  content: String(found.contentHtml || ''),
+                });
+                return;
+              }
+            }
           }
+        } catch (_) {}
 
-          const coverHtml = post.image
-            ? `<img class="article-cover" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt || post.title)}" title="${escapeHtml(post.imageTitle || post.title)}" />`
-            : '';
+        try {
+          const wpRes = await fetch('/data/blog-posts.json');
+          if (wpRes.ok) {
+            const wpData = await wpRes.json();
+            const found = (wpData.posts || []).find((p) => p && p.status === 'publish' && p.slug === slug);
+            if (found) {
+              const title = decodeEntities((found.title && found.title.rendered) || 'Untitled');
+              const cat =
+                (found._embedded &&
+                  found._embedded['wp:term'] &&
+                  found._embedded['wp:term'][0] &&
+                  found._embedded['wp:term'][0][0] &&
+                  decodeEntities(found._embedded['wp:term'][0][0].name)) ||
+                'Banking Trends';
+              const img =
+                (found._embedded &&
+                  found._embedded['wp:featuredmedia'] &&
+                  found._embedded['wp:featuredmedia'][0] &&
+                  found._embedded['wp:featuredmedia'][0].source_url) ||
+                '';
+              renderPost({
+                title,
+                pageTitle: title + ' | SysArc Infomatix',
+                metaDescription: stripHtml(decodeEntities((found.excerpt && found.excerpt.rendered) || '')),
+                metaKeyword: '',
+                blogSchema: '',
+                category: cat,
+                date: String(found.date || '').slice(0, 10),
+                author: 'SysArc Infomatix',
+                image: String(img),
+                imageAlt: title,
+                imageTitle: title,
+                content: String((found.content && found.content.rendered) || ''),
+              });
+              return;
+            }
+          }
+        } catch (_) {}
 
-          container.innerHTML = `
-            <span class="article-cat">${escapeHtml(post.category)}</span>
-            <h1 class="article-h1">${escapeHtml(post.title)}</h1>
-            <div class="article-meta">
-              Published on <strong>${escapeHtml(post.date)}</strong> &bull;
-              By <strong>${escapeHtml(post.author)}</strong>
-            </div>
-            ${coverHtml}
-            <div class="article-body">${post.content || ''}</div>
-            <div class="article-cta">
-              <div>
-                <h3 style="margin:0 0 6px;font-size:20px;">Ready to Transform Your Lending Operations?</h3>
-                <p style="margin:0;color:rgba(255,255,255,0.88);font-size:13.5px;">See how LENDperfect automates loan origination, underwriting, and monitoring.</p>
-              </div>
-              <a href="/contact-us.html" class="btn btn-pill" style="background:#ffffff;color:#5e1d46;">Request a Demo</a>
-            </div>
-          `;
-        })
-        .catch(renderNotFound);
+        renderNotFound();
+      }
+
+      loadArticle();
     })();
   </script>
 </body>

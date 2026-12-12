@@ -286,18 +286,92 @@
         });
       }
 
+      function decodeEntities(str) {
+        const ta = document.createElement('textarea');
+        ta.innerHTML = String(str || '');
+        return ta.value;
+      }
+
+      function stripHtml(html) {
+        const d = document.createElement('div');
+        d.innerHTML = String(html || '');
+        return (d.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function normalizeAdminPost(p) {
+        return {
+          slug: String(p.slug || ''),
+          title: String(p.blogHeading || 'Untitled'),
+          summary: String(p.blogSummary || ''),
+          category: String(p.category || 'Banking Trends'),
+          date: String(p.updatedAt || '').slice(0, 10),
+          image: String(p.coverImageUrl || p.coverImageData || ''),
+          imageAlt: String(p.imageAltTag || p.blogHeading || ''),
+        };
+      }
+
+      function normalizeWpPost(p) {
+        const cat =
+          (p._embedded &&
+            p._embedded['wp:term'] &&
+            p._embedded['wp:term'][0] &&
+            p._embedded['wp:term'][0][0] &&
+            decodeEntities(p._embedded['wp:term'][0][0].name)) ||
+          'Banking Trends';
+        const img =
+          (p._embedded &&
+            p._embedded['wp:featuredmedia'] &&
+            p._embedded['wp:featuredmedia'][0] &&
+            p._embedded['wp:featuredmedia'][0].source_url) ||
+          '';
+        const title = decodeEntities((p.title && p.title.rendered) || 'Untitled');
+        let excerpt = stripHtml(decodeEntities((p.excerpt && p.excerpt.rendered) || ''));
+        if (excerpt.length > 155) excerpt = excerpt.slice(0, 152) + '...';
+        return {
+          slug: String(p.slug || ''),
+          title,
+          summary: excerpt,
+          category: cat,
+          date: String(p.date || '').slice(0, 10),
+          image: String(img),
+          imageAlt: title,
+        };
+      }
+
       searchEl.addEventListener('input', renderCards);
 
-      fetch('/api/blogs')
-        .then((res) => res.json())
-        .then((data) => {
-          allPosts = Array.isArray(data.posts) ? data.posts : [];
-          renderCategories();
-          renderCards();
-        })
-        .catch(() => {
-          grid.innerHTML = '<p style="color:#c8102e;">Unable to load blog posts right now.</p>';
-        });
+      async function loadAllBlogs() {
+        const [adminRes, wpRes] = await Promise.allSettled([
+          fetch('/data/admin-blogs.json?v=' + Date.now()),
+          fetch('/data/blog-posts.json'),
+        ]);
+
+        let adminPosts = [];
+        if (adminRes.status === 'fulfilled' && adminRes.value.ok) {
+          try {
+            const raw = await adminRes.value.json();
+            if (Array.isArray(raw)) {
+              adminPosts = raw.filter((p) => p && p.status === 'published').map(normalizeAdminPost);
+            }
+          } catch (_) {}
+        }
+
+        let wpPosts = [];
+        if (wpRes.status === 'fulfilled' && wpRes.value.ok) {
+          try {
+            const rawWp = await wpRes.value.json();
+            wpPosts = (rawWp.posts || []).filter((p) => p && p.status === 'publish').map(normalizeWpPost);
+          } catch (_) {}
+        }
+
+        allPosts = adminPosts.concat(wpPosts);
+        renderCategories();
+        renderCards();
+      }
+
+      loadAllBlogs().catch(() => {
+        grid.innerHTML = '<p style="color:#c8102e;">Unable to load blog posts right now.</p>';
+      });
     })();
   </script>
 </body>
