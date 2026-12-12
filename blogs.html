@@ -215,6 +215,8 @@
     &copy; <span id="footerYear">2026</span> SysArc Infomatix Pvt. Ltd. All rights reserved.
   </footer>
 
+  <script src="/js/firebase-config.js"></script>
+  <script src="/js/firebase-blog-client.js"></script>
   <script>
     (function () {
       document.getElementById('footerYear').textContent = String(new Date().getFullYear());
@@ -286,6 +288,8 @@
         });
       }
 
+      searchEl.addEventListener('input', renderCards);
+
       function decodeEntities(str) {
         const ta = document.createElement('textarea');
         ta.innerHTML = String(str || '');
@@ -296,18 +300,6 @@
         const d = document.createElement('div');
         d.innerHTML = String(html || '');
         return (d.textContent || '').replace(/\s+/g, ' ').trim();
-      }
-
-      function normalizeAdminPost(p) {
-        return {
-          slug: String(p.slug || ''),
-          title: String(p.blogHeading || 'Untitled'),
-          summary: String(p.blogSummary || ''),
-          category: String(p.category || 'Banking Trends'),
-          date: String(p.updatedAt || '').slice(0, 10),
-          image: String(p.coverImageUrl || p.coverImageData || ''),
-          imageAlt: String(p.imageAltTag || p.blogHeading || ''),
-        };
       }
 
       function normalizeWpPost(p) {
@@ -338,38 +330,44 @@
         };
       }
 
-      searchEl.addEventListener('input', renderCards);
+      function normalizeFsPost(p) {
+        return {
+          slug: String(p.slug || ''),
+          title: String(p.blogHeading || 'Untitled'),
+          summary: String(p.blogSummary || ''),
+          category: String(p.category || 'Banking Trends'),
+          date: String(p.updatedAt || '').slice(0, 10),
+          image: String(p.coverImageUrl || p.coverImageData || ''),
+          imageAlt: String(p.imageAltTag || p.blogHeading || ''),
+        };
+      }
 
-      async function loadAllBlogs() {
-        const [adminRes, wpRes] = await Promise.allSettled([
-          fetch('/data/admin-blogs.json?v=' + Date.now()),
-          fetch('/data/blog-posts.json'),
-        ]);
-
-        let adminPosts = [];
-        if (adminRes.status === 'fulfilled' && adminRes.value.ok) {
-          try {
-            const raw = await adminRes.value.json();
-            if (Array.isArray(raw)) {
-              adminPosts = raw.filter((p) => p && p.status === 'published').map(normalizeAdminPost);
-            }
-          } catch (_) {}
+      async function loadBlogs() {
+        if (window.SysarcBlogClient && SysarcBlogClient.isFirebaseEnabled()) {
+          const [fsPosts, wpData] = await Promise.all([
+            SysarcBlogClient.listPublishedFirestoreBlogs().catch(() => []),
+            fetch('/data/blog-posts.json').then((r) => (r.ok ? r.json() : { posts: [] })).catch(() => ({ posts: [] })),
+          ]);
+          const fsMapped = fsPosts.map(normalizeFsPost);
+          const wpMapped = (wpData.posts || []).filter((p) => p && p.status === 'publish').map(normalizeWpPost);
+          allPosts = fsMapped.concat(wpMapped);
+        } else {
+          const apiRes = await fetch('/api/blogs').catch(() => null);
+          if (apiRes && apiRes.ok) {
+            const data = await apiRes.json();
+            allPosts = Array.isArray(data.posts) ? data.posts : [];
+          } else {
+            const wpRes = await fetch('/data/blog-posts.json');
+            if (!wpRes.ok) throw new Error('Unable to load');
+            const wpData = await wpRes.json();
+            allPosts = (wpData.posts || []).filter((p) => p && p.status === 'publish').map(normalizeWpPost);
+          }
         }
-
-        let wpPosts = [];
-        if (wpRes.status === 'fulfilled' && wpRes.value.ok) {
-          try {
-            const rawWp = await wpRes.value.json();
-            wpPosts = (rawWp.posts || []).filter((p) => p && p.status === 'publish').map(normalizeWpPost);
-          } catch (_) {}
-        }
-
-        allPosts = adminPosts.concat(wpPosts);
         renderCategories();
         renderCards();
       }
 
-      loadAllBlogs().catch(() => {
+      loadBlogs().catch(() => {
         grid.innerHTML = '<p style="color:#c8102e;">Unable to load blog posts right now.</p>';
       });
     })();

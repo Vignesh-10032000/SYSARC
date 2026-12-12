@@ -1,0 +1,165 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: blogs/{blogId}
+    // Document ID: string (e.g. "blog_<timestamp>" or custom slug/id)
+    // Fields:
+    //   - blogHeading: string (required, 1..300 chars) - Post headline
+    //   - slug: string (required, 1..300 chars) - URL slug
+    //   - status: string (required, 'published' | 'draft') - Publication state
+    //   - authorUid: string (required, 1..128 chars) - Creator UID (matches request.auth.uid on create; immutable or matches request.auth.uid on update)
+    //   - id: string (optional, 0..200 chars) - Client-mirrored document ID
+    //   - category: string (optional, 0..150 chars) - Blog category
+    //   - blogSummary: string (optional, 0..2000 chars) - Short summary/excerpt
+    //   - blogDisplayName: string (optional, 0..300 chars) - Display title
+    //   - pageTitle: string (optional, 0..300 chars) - HTML <title> tag
+    //   - metaKeyword: string (optional, 0..1000 chars) - SEO meta keywords
+    //   - metaDescription: string (optional, 0..1000 chars) - SEO meta description
+    //   - blogSchema: string (optional, 0..20000 chars) - JSON-LD schema markup
+    //   - imageAltTag: string (optional, 0..300 chars) - Cover image alt text
+    //   - imageTitle: string (optional, 0..300 chars) - Cover image title attribute
+    //   - coverImageData: string (optional, 0..500000 chars) - Compressed cover image data URL
+    //   - coverImageName: string (optional, 0..300 chars) - Cover image filename
+    //   - coverImageUrl: string (optional, 0..500000 chars) - Cover image URL or data URL
+    //   - contentHtml: string (optional, 0..500000 chars) - Rich HTML body
+    //   - author: string (optional, 0..320 chars) - Author identifier/email
+    //   - updatedAt: string (0..64 chars) | timestamp (optional) - Last update timestamp
+    //   - liveUrl: string (optional, 0..500 chars) - Relative live article URL
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        'email' in request.auth.token &&
+        request.auth.token.email is string &&
+        request.auth.token.email.size() > 0;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+        (request.resource.data[field] is string &&
+         request.resource.data[field].size() >= minLen &&
+         request.resource.data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalUpdatedAt() {
+      return !('updatedAt' in request.resource.data) ||
+        (request.resource.data.updatedAt is string &&
+         request.resource.data.updatedAt.size() <= 64) ||
+        request.resource.data.updatedAt is timestamp;
+    }
+
+    function uidUnchanged() {
+      return request.resource.data.authorUid == request.auth.uid;
+    }
+
+    function uidNotModifiedOrSelf() {
+      return request.resource.data.authorUid == resource.data.authorUid ||
+        request.resource.data.authorUid == request.auth.uid;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidBlog(data) {
+      return hasRequiredFields(['blogHeading', 'slug', 'status', 'authorUid']) &&
+        hasOnlyAllowedFields([
+          'id',
+          'category',
+          'blogSummary',
+          'blogHeading',
+          'blogDisplayName',
+          'pageTitle',
+          'metaKeyword',
+          'metaDescription',
+          'blogSchema',
+          'imageAltTag',
+          'imageTitle',
+          'coverImageData',
+          'coverImageName',
+          'coverImageUrl',
+          'slug',
+          'contentHtml',
+          'status',
+          'author',
+          'authorUid',
+          'updatedAt',
+          'liveUrl'
+        ]) &&
+        validStringLength('blogHeading', 1, 300) &&
+        validStringLength('slug', 1, 300) &&
+        data.status in ['published', 'draft'] &&
+        validStringLength('authorUid', 1, 128) &&
+        isValidOptionalString('id', 0, 200) &&
+        isValidOptionalString('category', 0, 150) &&
+        isValidOptionalString('blogSummary', 0, 2000) &&
+        isValidOptionalString('blogDisplayName', 0, 300) &&
+        isValidOptionalString('pageTitle', 0, 300) &&
+        isValidOptionalString('metaKeyword', 0, 1000) &&
+        isValidOptionalString('metaDescription', 0, 1000) &&
+        isValidOptionalString('blogSchema', 0, 20000) &&
+        isValidOptionalString('imageAltTag', 0, 300) &&
+        isValidOptionalString('imageTitle', 0, 300) &&
+        isValidOptionalString('coverImageData', 0, 500000) &&
+        isValidOptionalString('coverImageName', 0, 300) &&
+        isValidOptionalString('coverImageUrl', 0, 500000) &&
+        isValidOptionalString('contentHtml', 0, 500000) &&
+        isValidOptionalString('author', 0, 320) &&
+        isValidOptionalString('liveUrl', 0, 500) &&
+        isValidOptionalUpdatedAt();
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /blogs/{blogId} {
+      // Public visitors may read only published blogs; authenticated admins may read all (including drafts).
+      allow read: if resource.data.status == 'published' || isAdmin();
+
+      // Authenticated admins may create, update, and delete blogs with strict schema & authorUid checks.
+      allow create: if isAdmin() &&
+        isValidBlog(request.resource.data) &&
+        uidUnchanged();
+
+      allow update: if isAdmin() &&
+        isValidBlog(request.resource.data) &&
+        uidNotModifiedOrSelf();
+
+      allow delete: if isAdmin();
+    }
+
+    // Default deny all other collections and documents.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

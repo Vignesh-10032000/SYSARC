@@ -143,6 +143,8 @@
     &copy; <span id="footerYear">2026</span> SysArc Infomatix Pvt. Ltd. All rights reserved.
   </footer>
 
+  <script src="/js/firebase-config.js"></script>
+  <script src="/js/firebase-blog-client.js"></script>
   <script>
     (function () {
       document.getElementById('footerYear').textContent = String(new Date().getFullYear());
@@ -167,6 +169,11 @@
             <a href="/blogs.html" class="btn btn-primary btn-pill">Browse All Blogs</a>
           </div>
         `;
+      }
+
+      if (!slug) {
+        renderNotFound();
+        return;
       }
 
       function decodeEntities(str) {
@@ -219,81 +226,72 @@
       }
 
       async function loadArticle() {
-        if (!slug) {
-          renderNotFound();
-          return;
-        }
-
-        try {
-          const res = await fetch('/data/admin-blogs.json?v=' + Date.now());
-          if (res.ok) {
-            const items = await res.json();
-            if (Array.isArray(items)) {
-              const found = items.find((p) => p && p.status === 'published' && p.slug === slug);
-              if (found) {
-                renderPost({
-                  title: String(found.blogHeading || 'Untitled'),
-                  pageTitle: String(found.pageTitle || found.blogHeading || 'SysArc Blog'),
-                  metaDescription: String(found.metaDescription || found.blogSummary || ''),
-                  metaKeyword: String(found.metaKeyword || ''),
-                  blogSchema: String(found.blogSchema || ''),
-                  category: String(found.category || 'Banking Trends'),
-                  date: String(found.updatedAt || '').slice(0, 10),
-                  author: String(found.author || 'SysArc Infomatix'),
-                  image: String(found.coverImageUrl || found.coverImageData || ''),
-                  imageAlt: String(found.imageAltTag || found.blogHeading || ''),
-                  imageTitle: String(found.imageTitle || found.blogHeading || ''),
-                  content: String(found.contentHtml || ''),
-                });
-                return;
-              }
-            }
+        if (window.SysarcBlogClient && SysarcBlogClient.isFirebaseEnabled()) {
+          const fsPost = await SysarcBlogClient.getPublishedFirestoreBlogBySlug(slug).catch(() => null);
+          if (fsPost) {
+            renderPost({
+              title: String(fsPost.blogHeading || 'Untitled'),
+              pageTitle: String(fsPost.pageTitle || fsPost.blogHeading || 'SysArc Blog'),
+              metaDescription: String(fsPost.metaDescription || fsPost.blogSummary || ''),
+              metaKeyword: String(fsPost.metaKeyword || ''),
+              blogSchema: String(fsPost.blogSchema || ''),
+              category: String(fsPost.category || 'Banking Trends'),
+              date: String(fsPost.updatedAt || '').slice(0, 10),
+              author: String(fsPost.author || 'SysArc Infomatix'),
+              image: String(fsPost.coverImageUrl || fsPost.coverImageData || ''),
+              imageAlt: String(fsPost.imageAltTag || fsPost.blogHeading || ''),
+              imageTitle: String(fsPost.imageTitle || fsPost.blogHeading || ''),
+              content: String(fsPost.contentHtml || ''),
+            });
+            return;
           }
-        } catch (_) {}
-
-        try {
-          const wpRes = await fetch('/data/blog-posts.json');
-          if (wpRes.ok) {
-            const wpData = await wpRes.json();
-            const found = (wpData.posts || []).find((p) => p && p.status === 'publish' && p.slug === slug);
-            if (found) {
-              const title = decodeEntities((found.title && found.title.rendered) || 'Untitled');
-              const cat =
-                (found._embedded &&
-                  found._embedded['wp:term'] &&
-                  found._embedded['wp:term'][0] &&
-                  found._embedded['wp:term'][0][0] &&
-                  decodeEntities(found._embedded['wp:term'][0][0].name)) ||
-                'Banking Trends';
-              const img =
-                (found._embedded &&
-                  found._embedded['wp:featuredmedia'] &&
-                  found._embedded['wp:featuredmedia'][0] &&
-                  found._embedded['wp:featuredmedia'][0].source_url) ||
-                '';
-              renderPost({
-                title,
-                pageTitle: title + ' | SysArc Infomatix',
-                metaDescription: stripHtml(decodeEntities((found.excerpt && found.excerpt.rendered) || '')),
-                metaKeyword: '',
-                blogSchema: '',
-                category: cat,
-                date: String(found.date || '').slice(0, 10),
-                author: 'SysArc Infomatix',
-                image: String(img),
-                imageAlt: title,
-                imageTitle: title,
-                content: String((found.content && found.content.rendered) || ''),
-              });
+        } else {
+          const apiRes = await fetch('/api/blogs?slug=' + encodeURIComponent(slug)).catch(() => null);
+          if (apiRes && apiRes.ok) {
+            const data = await apiRes.json();
+            if (data && data.post) {
+              renderPost(data.post);
               return;
             }
           }
-        } catch (_) {}
+        }
 
-        renderNotFound();
+        const wpRes = await fetch('/data/blog-posts.json');
+        if (!wpRes.ok) throw new Error('Not found');
+        const wpData = await wpRes.json();
+        const found = (wpData.posts || []).find((p) => p && p.status === 'publish' && p.slug === slug);
+        if (!found) throw new Error('Missing post');
+        const title = decodeEntities((found.title && found.title.rendered) || 'Untitled');
+        const cat =
+          (found._embedded &&
+            found._embedded['wp:term'] &&
+            found._embedded['wp:term'][0] &&
+            found._embedded['wp:term'][0][0] &&
+            decodeEntities(found._embedded['wp:term'][0][0].name)) ||
+          'Banking Trends';
+        const img =
+          (found._embedded &&
+            found._embedded['wp:featuredmedia'] &&
+            found._embedded['wp:featuredmedia'][0] &&
+            found._embedded['wp:featuredmedia'][0].source_url) ||
+          '';
+        renderPost({
+          title,
+          pageTitle: title + ' | SysArc Infomatix',
+          metaDescription: stripHtml(decodeEntities((found.excerpt && found.excerpt.rendered) || '')),
+          metaKeyword: '',
+          blogSchema: '',
+          category: cat,
+          date: String(found.date || '').slice(0, 10),
+          author: 'SysArc Infomatix',
+          image: String(img),
+          imageAlt: title,
+          imageTitle: title,
+          content: String((found.content && found.content.rendered) || ''),
+        });
       }
 
-      loadArticle();
+      loadArticle().catch(renderNotFound);
     })();
   </script>
 </body>

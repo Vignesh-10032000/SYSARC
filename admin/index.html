@@ -67,12 +67,13 @@
     </div>
   </div>
 
+  <script src="/js/firebase-config.js"></script>
+  <script src="/js/firebase-blog-client.js"></script>
   <script>
     (function () {
       const SESSION_KEY = 'sysarc_blog_admin_user';
 
-      fetch('/api/admin-auth.php', { credentials: 'same-origin' })
-        .then((res) => (res.ok ? res.json() : null))
+      SysarcBlogClient.getAuthState()
         .then((data) => {
           if (data && data.authenticated && data.username) {
             sessionStorage.setItem(SESSION_KEY, data.username);
@@ -114,22 +115,11 @@
         }
 
         try {
-          const res = await fetch('/api/admin-auth.php', {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'login', username: user, password: pass })
-          });
-          const data = await res.json();
-          if (!res.ok || !data.success) {
-            errorBox.textContent = (data && data.message) || 'Invalid username or password.';
-            errorBox.classList.add('show');
-            return;
-          }
+          const data = await SysarcBlogClient.login(user, pass);
           sessionStorage.setItem(SESSION_KEY, data.username || user);
           window.location.href = '/admin/addNewBlog.html';
         } catch (err) {
-          errorBox.textContent = 'Unable to reach authentication server.';
+          errorBox.textContent = (err && err.message) || 'Unable to reach authentication server.';
           errorBox.classList.add('show');
         }
       });

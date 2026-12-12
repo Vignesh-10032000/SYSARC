@@ -538,14 +538,15 @@
     </div>
   </div>
 
+  <script src="/js/firebase-config.js"></script>
+  <script src="/js/firebase-blog-client.js"></script>
   <script>
     (function () {
       const SESSION_KEY = 'sysarc_blog_admin_user';
       const LOCAL_STORE_KEY = 'sysarc_admin_blogs_cache';
       let currentUser = sessionStorage.getItem(SESSION_KEY) || '';
 
-      fetch('/api/admin-auth.php', { credentials: 'same-origin' })
-        .then((res) => (res.ok ? res.json() : null))
+      SysarcBlogClient.getAuthState()
         .then((data) => {
           if (data && data.authenticated && data.username) {
             currentUser = data.username;
@@ -769,17 +770,11 @@
       editorBody.addEventListener('input', updateWordCount);
       editorSource.addEventListener('input', updateWordCount);
 
-      // Data Persistence (Direct Live Publishing API)
+      // Data Persistence (Firebase Firestore or Local Node.js API)
       async function loadBlogs() {
         try {
-          const res = await fetch('/api/admin-blogs.php', { credentials: 'same-origin' });
-          if (res.ok) {
-            const data = await res.json();
-            blogs = Array.isArray(data.blogs) ? data.blogs : [];
-            localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(blogs));
-          } else {
-            throw new Error('API unavailable');
-          }
+          blogs = await SysarcBlogClient.listAdminBlogs();
+          localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(blogs));
         } catch (err) {
           try {
             blogs = JSON.parse(localStorage.getItem(LOCAL_STORE_KEY) || '[]');
@@ -792,21 +787,7 @@
       }
 
       async function persistBlog(blogObj) {
-        const res = await fetch('/api/admin-blogs.php', {
-          method: 'POST',
-          credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(blogObj)
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.status === 401) {
-          sessionStorage.removeItem(SESSION_KEY);
-          window.location.replace('/admin/index.html');
-          throw new Error('Session expired. Please log in again.');
-        }
-        if (!res.ok || !data.success) {
-          throw new Error(data.message || 'Failed to save blog post.');
-        }
+        const data = await SysarcBlogClient.saveAdminBlog(blogObj);
         if (Array.isArray(data.blogs)) {
           blogs = data.blogs;
         } else {
@@ -821,25 +802,15 @@
       }
 
       async function deleteBlog(id) {
-        const res = await fetch('/api/admin-blogs.php?id=' + encodeURIComponent(id), {
-          method: 'DELETE',
-          credentials: 'same-origin'
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.status === 401) {
-          sessionStorage.removeItem(SESSION_KEY);
-          window.location.replace('/admin/index.html');
-          return;
+        try {
+          blogs = await SysarcBlogClient.deleteAdminBlog(id);
+          localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(blogs));
+          updateStats();
+          renderBlogsTable();
+          showToast('Blog post deleted.');
+        } catch (err) {
+          showToast((err && err.message) || 'Failed to delete blog post.');
         }
-        if (!res.ok || !data.success) {
-          showToast(data.message || 'Failed to delete blog post.');
-          return;
-        }
-        blogs = Array.isArray(data.blogs) ? data.blogs : blogs.filter((b) => b.id !== id);
-        localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(blogs));
-        updateStats();
-        renderBlogsTable();
-        showToast('Blog post deleted.');
       }
 
       function updateStats() {
@@ -1095,12 +1066,7 @@
 
       document.getElementById('logoutBtn').addEventListener('click', async function () {
         try {
-          await fetch('/api/admin-auth.php', {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'logout' })
-          });
+          await SysarcBlogClient.logout();
         } catch (_) {}
         sessionStorage.removeItem(SESSION_KEY);
         window.location.href = '/admin/index.html';
@@ -1124,22 +1090,12 @@
           return;
         }
         try {
-          const res = await fetch('/api/admin-auth.php', {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'change_password', current_password: cpw, new_password: np })
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok || !data.success) {
-            showToast(data.message || 'Unable to update password.');
-            return;
-          }
+          await SysarcBlogClient.changePassword(cpw, np);
           document.getElementById('passwordModal').classList.remove('show');
           this.reset();
           showToast('Password updated successfully.');
-        } catch (_) {
-          showToast('Unable to reach authentication server.');
+        } catch (err) {
+          showToast((err && err.message) || 'Unable to update password.');
         }
       });
 
