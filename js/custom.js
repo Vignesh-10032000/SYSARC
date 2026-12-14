@@ -121,24 +121,22 @@ document.addEventListener("DOMContentLoaded", () => {
         submitBtn.innerText = "Submitting...";
       }
 
-      fetch("mailer.php", {
-        method: "POST",
-        body: formData,
-        headers: { "X-Requested-With": "XMLHttpRequest" }
-      })
-        .then((res) => res.json().catch(() => { throw new Error("Unexpected response from server."); }))
-        .then((data) => {
-          if (data.success) {
-            window.location.href = "form-submission-success-page.html";
-          } else {
-            if (statusBox) {
-              statusBox.innerHTML = `<div class="alert alert-danger py-2 px-3 small">${data.message || "Something went wrong. Please try again."}</div>`;
-            }
-          }
+      const sendRequest = window.SysarcFormSubmit
+        ? window.SysarcFormSubmit(quoteForm, formData)
+        : fetch("mailer.php", {
+            method: "POST",
+            body: formData,
+            headers: { "X-Requested-With": "XMLHttpRequest" }
+          }).then((res) => res.json().catch(() => { throw new Error("Unexpected response from server."); }))
+            .then((data) => { if (!data.success) throw new Error(data.message || "Something went wrong. Please try again."); return data; });
+
+      sendRequest
+        .then(() => {
+          window.location.href = "form-submission-success-page.html";
         })
         .catch((err) => {
           if (statusBox) {
-            statusBox.innerHTML = '<div class="alert alert-danger py-2 px-3 small">Could not connect to server. Please try again later.</div>';
+            statusBox.innerHTML = `<div class="alert alert-danger py-2 px-3 small">${(err && err.message) || "Could not connect to server. Please try again later."}</div>`;
           }
         })
         .finally(() => {
@@ -254,23 +252,23 @@ document.addEventListener("DOMContentLoaded", () => {
         contactSubmitBtn.innerText = "SENDING...";
       }
 
-      fetch("mailer.php", {
-        method: "POST",
-        body: formData,
-        headers: { "X-Requested-With": "XMLHttpRequest" }
-      })
-        .then((res) => res.json().catch(() => ({ success: true })))
-        .then((data) => {
-          if (data.success) {
-            window.location.href = "form-submission-success-page.html";
-          } else {
-            if (contactStatusBox) {
-              contactStatusBox.innerHTML = `<div class="alert alert-danger py-2 px-3 small mt-2">${data.message || "Something went wrong. Please try again."}</div>`;
-            }
-          }
+      const sendContact = window.SysarcFormSubmit
+        ? window.SysarcFormSubmit(contactForm, formData)
+        : fetch("mailer.php", {
+            method: "POST",
+            body: formData,
+            headers: { "X-Requested-With": "XMLHttpRequest" }
+          }).then((res) => res.json().catch(() => ({ success: true })))
+            .then((data) => { if (!data.success) throw new Error(data.message || "Something went wrong. Please try again."); return data; });
+
+      sendContact
+        .then(() => {
+          window.location.href = "form-submission-success-page.html";
         })
         .catch((err) => {
-          window.location.href = "form-submission-success-page.html";
+          if (contactStatusBox) {
+            contactStatusBox.innerHTML = `<div class="alert alert-danger py-2 px-3 small mt-2">${(err && err.message) || "Something went wrong. Please try again."}</div>`;
+          }
         })
         .finally(() => {
           if (contactSubmitBtn) {

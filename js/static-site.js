@@ -1,7 +1,108 @@
-/* Standalone form behavior for the statically rendered site. No WordPress API. */
+/* Standalone form behavior for the statically rendered site. Supports /mailer.php and Web3Forms (GitHub Pages). */
 (() => {
   'use strict';
   const successPage = '/form-submission-success-page.html';
+  const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+
+  let formConfigPromise = null;
+  function loadFormConfig() {
+    if (window.SYSARC_FORM_CONFIG) {
+      return Promise.resolve(window.SYSARC_FORM_CONFIG);
+    }
+    if (formConfigPromise) return formConfigPromise;
+    formConfigPromise = new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = '/js/form-config.js';
+      s.async = true;
+      s.onload = () => resolve(window.SYSARC_FORM_CONFIG || {});
+      s.onerror = () => resolve({});
+      document.head.appendChild(s);
+    });
+    return formConfigPromise;
+  }
+
+  async function submitViaWeb3Forms(form, data, cfg) {
+    const accessKey = String(cfg.web3formsAccessKey || '').trim();
+    if (!accessKey) {
+      throw new Error('Form endpoint unavailable. Add your Web3Forms access key in /js/form-config.js.');
+    }
+
+    const payload = {};
+    const multi = {};
+    for (const [k, v] of data.entries()) {
+      if (k === 'website') continue; // Honeypot handled separately
+      if (v instanceof File) {
+        if (v.name) payload.resume_filename = `${v.name} (${v.size} bytes)`;
+        continue;
+      }
+      if (Object.prototype.hasOwnProperty.call(payload, k)) {
+        if (!multi[k]) multi[k] = [payload[k]];
+        multi[k].push(v);
+        payload[k] = multi[k].join(', ');
+      } else {
+        payload[k] = v;
+      }
+    }
+
+    const formType = String(payload.form_type || form.dataset.formType || 'contact').toUpperCase();
+    const senderName = `${payload.first_name || ''} ${payload.last_name || ''}`.trim() || 'Website Visitor';
+    payload.access_key = accessKey;
+    payload.from_name = cfg.fromName || 'SysArc Infomatix Website';
+    payload.subject = `${cfg.subjectPrefix || 'SysArc Inquiry'} [${formType}] from ${senderName}`;
+    payload.botcheck = '';
+
+    const response = await fetch(WEB3FORMS_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(12000),
+    });
+    const result = await response.json().catch(() => {
+      throw new Error('The form service returned an unexpected response.');
+    });
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'Your message could not be sent. Please try again.');
+    }
+    return result;
+  }
+
+  async function submitStaticForm(form, data) {
+    const cfg = await loadFormConfig();
+    const provider = String(cfg.provider || 'auto').toLowerCase();
+    const hasW3Key = Boolean(String(cfg.web3formsAccessKey || '').trim());
+    const isGitHubPages = /\.github\.io$/i.test(window.location.hostname || '');
+
+    if (provider === 'web3forms' || (provider === 'auto' && isGitHubPages && hasW3Key)) {
+      return submitViaWeb3Forms(form, data, cfg);
+    }
+
+    const actionUrl = form.getAttribute('action') || '/mailer.php';
+    const response = await fetch(actionUrl, {
+      method: 'POST',
+      body: data,
+      headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+      signal: AbortSignal.timeout(12000),
+    });
+
+    if (provider === 'auto' && (response.status === 404 || response.status === 405) && hasW3Key) {
+      return submitViaWeb3Forms(form, data, cfg);
+    }
+
+    let result;
+    try { result = await response.json(); }
+    catch {
+      if (provider === 'auto' && hasW3Key) {
+        return submitViaWeb3Forms(form, data, cfg);
+      }
+      throw new Error('The server returned an unexpected response. Please try again.');
+    }
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'Your message could not be sent. Please try again.');
+    }
+    return result;
+  }
+
+  window.SysarcFormSubmit = submitStaticForm;
 
   function setFieldError(input, invalid) {
     input.setAttribute('aria-invalid', String(invalid));
@@ -86,16 +187,7 @@
       if (submit) submit.disabled = true;
       if (status) status.textContent = 'Submitting…';
       try {
-        // The server now returns as soon as the lead is stored; SMTP runs after the response.
-        const response = await fetch(form.action, {
-          method: 'POST', body: data,
-          headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json'},
-          signal: AbortSignal.timeout(12000),
-        });
-        let result;
-        try { result = await response.json(); }
-        catch { throw new Error('The server returned an unexpected response. Please try again.'); }
-        if (!response.ok || !result.success) throw new Error(result.message || 'Your message could not be sent. Please try again.');
+        await submitStaticForm(form, data);
         if (form.dataset.successAction === 'message') {
           const success = form.querySelector('.fl-form-success-message');
           const careerSuccess = form.querySelector('.wpcf7-response-output');
