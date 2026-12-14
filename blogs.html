@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog | SysArc Infomatix - Digital Lending Insights</title>
   <meta name="description" content="Explore insights on digital lending, loan origination, NPA management, gold loans, and fintech APIs from SysArc Infomatix." />
-  <link rel="stylesheet" href="/admin/css/blog-admin.css" />
+  <link rel="stylesheet" href="/SYSARC/admin/css/blog-admin.css" />
   <style>
     .site-header {
       background: #ffffff;
@@ -181,14 +181,14 @@
 <body>
   <header class="site-header">
     <div class="site-header-inner">
-      <a href="/index.html"><img src="/images/sysarcnewlogo.jpg" alt="SysArc Infomatix" style="height:40px;" /></a>
+      <a href="/SYSARC/index.html"><img src="/SYSARC/images/sysarcnewlogo.jpg" alt="SysArc Infomatix" style="height:40px;" /></a>
       <nav class="site-nav">
-        <a href="/index.html">Home</a>
-        <a href="/lendperfect-suite.html">Products</a>
-        <a href="/company.html">About Us</a>
-        <a href="/case-studies.html">Case Studies</a>
-        <a href="/blogs.html" class="active">Blog</a>
-        <a href="/contact-us.html" class="btn btn-primary btn-pill" style="height:36px;padding:0 18px;font-size:13px;">Let's Connect</a>
+        <a href="/SYSARC/index.html">Home</a>
+        <a href="/SYSARC/lendperfect-suite.html">Products</a>
+        <a href="/SYSARC/company.html">About Us</a>
+        <a href="/SYSARC/case-studies.html">Case Studies</a>
+        <a href="/SYSARC/blogs.html" class="active">Blog</a>
+        <a href="/SYSARC/contact-us.html" class="btn btn-primary btn-pill" style="height:36px;padding:0 18px;font-size:13px;">Let's Connect</a>
       </nav>
     </div>
   </header>
@@ -215,8 +215,8 @@
     &copy; <span id="footerYear">2026</span> SysArc Infomatix Pvt. Ltd. All rights reserved.
   </footer>
 
-  <script src="/js/firebase-config.js"></script>
-  <script src="/js/firebase-blog-client.js"></script>
+  <script src="/SYSARC/js/firebase-config.js"></script>
+  <script src="/SYSARC/js/firebase-blog-client.js"></script>
   <script>
     (function () {
       document.getElementById('footerYear').textContent = String(new Date().getFullYear());
@@ -249,7 +249,7 @@
         }
 
         grid.innerHTML = filtered.map((post) => {
-          const href = '/blog-article.html?slug=' + encodeURIComponent(post.slug);
+          const href = '/SYSARC/blog-article.html?slug=' + encodeURIComponent(post.slug);
           const thumbHtml = post.image
             ? `<a href="${href}"><img class="blog-card-thumb" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt || post.title)}" loading="lazy" /></a>`
             : `<a href="${href}" class="blog-card-thumb"></a>`;
@@ -346,18 +346,18 @@
         if (window.SysarcBlogClient && SysarcBlogClient.isFirebaseEnabled()) {
           const [fsPosts, wpData] = await Promise.all([
             SysarcBlogClient.listPublishedFirestoreBlogs().catch(() => []),
-            fetch('/data/blog-posts.json').then((r) => (r.ok ? r.json() : { posts: [] })).catch(() => ({ posts: [] })),
+            fetch('/SYSARC/data/blog-posts.json').then((r) => (r.ok ? r.json() : { posts: [] })).catch(() => ({ posts: [] })),
           ]);
           const fsMapped = fsPosts.map(normalizeFsPost);
           const wpMapped = (wpData.posts || []).filter((p) => p && p.status === 'publish').map(normalizeWpPost);
           allPosts = fsMapped.concat(wpMapped);
         } else {
-          const apiRes = await fetch('/api/blogs').catch(() => null);
+          const apiRes = await fetch('/SYSARC/api/blogs').catch(() => null);
           if (apiRes && apiRes.ok) {
             const data = await apiRes.json();
             allPosts = Array.isArray(data.posts) ? data.posts : [];
           } else {
-            const wpRes = await fetch('/data/blog-posts.json');
+            const wpRes = await fetch('/SYSARC/data/blog-posts.json');
             if (!wpRes.ok) throw new Error('Unable to load');
             const wpData = await wpRes.json();
             allPosts = (wpData.posts || []).filter((p) => p && p.status === 'publish').map(normalizeWpPost);

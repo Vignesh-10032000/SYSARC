@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sysarc Infomatix — Contact Leads Live Viewer</title>
-  <link rel="stylesheet" href="/admin/css/blog-admin.css" />
+  <link rel="stylesheet" href="/SYSARC/admin/css/blog-admin.css" />
   <style>
     body { background: #f8fafc; padding: 30px 15px; }
     .container { max-width: 1200px; margin: 0 auto; }
@@ -77,7 +77,7 @@
       }
 
       async function loadState() {
-        const res = await fetch('/api/leads', { credentials: 'same-origin' });
+        const res = await fetch('/SYSARC/api/leads', { credentials: 'same-origin' });
         const data = await res.json();
         if (!data.authenticated) {
           leadsSec.style.display = 'none';
@@ -122,7 +122,7 @@
         e.preventDefault();
         errBox.classList.remove('show');
         const passcode = document.getElementById('passcodeInput').value;
-        const res = await fetch('/api/leads', {
+        const res = await fetch('/SYSARC/api/leads', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'same-origin',
@@ -138,11 +138,11 @@
       });
 
       document.getElementById('exportCsvBtn').addEventListener('click', () => {
-        window.location.href = '/api/leads/export.csv';
+        window.location.href = '/SYSARC/api/leads/export.csv';
       });
 
       document.getElementById('logoutBtn').addEventListener('click', async () => {
-        await fetch('/api/leads', {
+        await fetch('/SYSARC/api/leads', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'same-origin',

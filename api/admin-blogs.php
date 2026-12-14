@@ -119,7 +119,7 @@ if ($method === 'POST') {
         $payload['coverImageUrl'] = $coverData;
     }
 
-    $payload['liveUrl'] = '/blog-article.html?slug=' . rawurlencode($payload['slug']);
+    $payload['liveUrl'] = '/blog-post.php?slug=' . rawurlencode($payload['slug']);
 
     $updated = false;
     foreach ($items as $idx => $item) {

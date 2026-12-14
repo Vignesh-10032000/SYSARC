@@ -82,7 +82,7 @@ template: bb-theme
 	width: 16px; height: 16px;
 	background-size: contain;
 	margin-right: 5px;
-	background: url("/assets/reference/wp-content/themes/bb-theme-child/img/phone.svg") no-repeat top left;
+	background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/phone.svg") no-repeat top left;
 }
 .hdrSocial{
 	float: right;
@@ -97,17 +97,17 @@ template: bb-theme
 	margin-right: 10px;
 }
 .hdrsocial1::before{
-	background: url("/assets/reference/wp-content/themes/bb-theme-child/img/s1.svg") no-repeat top left;
+	background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/s1.svg") no-repeat top left;
 }
 .hdrsocial2::before{
-	background: url("/assets/reference/wp-content/themes/bb-theme-child/img/s2.svg") no-repeat top left;
+	background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/s2.svg") no-repeat top left;
 	background-position:center;
 }
 .hdrsocial3::before{
-	background: url("/assets/reference/wp-content/themes/bb-theme-child/img/s3.svg") no-repeat top left;
+	background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/s3.svg") no-repeat top left;
 }
 a.hdrsocial4::before {
-    background: url("/assets/reference/wp-content/themes/bb-theme-child/img/instagram-white-icon.svg") no-repeat top left;
+    background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/instagram-white-icon.svg") no-repeat top left;
 }
 a.hdrsocial5::before {
     background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTzrmPOfNjGMMqdxp_PXT9F2eKz9pwAdC7F8BbiBJfRQTWF19FpQ") no-repeat top left;
@@ -332,7 +332,7 @@ a.hdrsocial5::before {
 .widget_nav_menu a::before{
 	content:""; display: inline-block;
 	width: 12px; height: 12px;
- 	background: url("/assets/reference/wp-content/themes/bb-theme-child/img/farrow.svg") no-repeat top left;
+ 	background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/farrow.svg") no-repeat top left;
 	background-size: contain;
 	margin-right: 10px;
 }
@@ -382,19 +382,19 @@ a.hdrsocial5::before {
 .fpointcir i::after{content:"";display:inline-block;width:30px;height:30px;background-size:contain!important;position:absolute;top:0;bottom:0;left:0;right:0;margin:auto}
 .fpointcir i{ position: relative; width: 100%; height: 55px; display: block;}
 .fpointcir i::after{ color: #fff; }
-.fpointcir1 i::after{background: url("/assets/reference/wp-content/themes/bb-theme-child/img/cr1.svg") no-repeat top left;}
-.fpointcir2 i::after{background: url("/assets/reference/wp-content/themes/bb-theme-child/img/cr2.svg") no-repeat top left;}
-.fpointcir3 i::after{background: url("/assets/reference/wp-content/themes/bb-theme-child/img/cr3.svg") no-repeat top left;}
-.fpointcir4 i::after{background: url("/assets/reference/wp-content/themes/bb-theme-child/img/cr4.svg") no-repeat top left;}
-.fpointcir5 i::after{background: url("/assets/reference/wp-content/themes/bb-theme-child/img/cr5.svg") no-repeat top left;}
+.fpointcir1 i::after{background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/cr1.svg") no-repeat top left;}
+.fpointcir2 i::after{background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/cr2.svg") no-repeat top left;}
+.fpointcir3 i::after{background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/cr3.svg") no-repeat top left;}
+.fpointcir4 i::after{background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/cr4.svg") no-repeat top left;}
+.fpointcir5 i::after{background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/cr5.svg") no-repeat top left;}
 
 .fpcir i{display: block;clear: both;position: relative;height: 60px;width: 60px;margin: 0 auto;}
 .fpcir i::after{content:"";display:inline-block;width:60px;height:60px;background-size:contain!important;position:absolute;top:0;bottom:0;left:0;right:0;margin:auto}
-.fpcir1 i::after{ background: url("/assets/reference/wp-content/themes/bb-theme-child/img/ci1.svg") no-repeat top left;}
-.fpcir2 i::after{ background: url("/assets/reference/wp-content/themes/bb-theme-child/img/ci2.svg") no-repeat top left;}
-.fpcir3 i::after{ background: url("/assets/reference/wp-content/themes/bb-theme-child/img/ci3.svg") no-repeat top left;}
-.fpcir4 i::after{ background: url("/assets/reference/wp-content/themes/bb-theme-child/img/ci4.svg") no-repeat top left;}
-.fpcir5 i::after{ background: url("/assets/reference/wp-content/themes/bb-theme-child/img/ci5.svg") no-repeat top left;}
+.fpcir1 i::after{ background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/ci1.svg") no-repeat top left;}
+.fpcir2 i::after{ background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/ci2.svg") no-repeat top left;}
+.fpcir3 i::after{ background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/ci3.svg") no-repeat top left;}
+.fpcir4 i::after{ background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/ci4.svg") no-repeat top left;}
+.fpcir5 i::after{ background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/ci5.svg") no-repeat top left;}
 .currfpc{
 	background: #06416B;
 }
@@ -2227,7 +2227,7 @@ float: left;
 .fl-page-nav-right .menu-item-has-children::before {
    content:""; display: inline-block;
 	background-size: contain;
-    background: url("/assets/reference/wp-content/themes/bb-theme-child/img/darrow.svg") no-repeat top left;
+    background: url("/SYSARC/assets/reference/wp-content/themes/bb-theme-child/img/darrow.svg") no-repeat top left;
     width: 8px; height: 8px;
     position: absolute;
     right: 0; top: 8px;

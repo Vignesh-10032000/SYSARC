@@ -1,7 +1,7 @@
 /* Standalone form behavior for the statically rendered site. Supports /mailer.php and Web3Forms (GitHub Pages). */
 (() => {
   'use strict';
-  const successPage = '/form-submission-success-page.html';
+  const successPage = '/SYSARC/form-submission-success-page.html';
   const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
   let formConfigPromise = null;
@@ -12,7 +12,7 @@
     if (formConfigPromise) return formConfigPromise;
     formConfigPromise = new Promise((resolve) => {
       const s = document.createElement('script');
-      s.src = '/js/form-config.js';
+      s.src = '/SYSARC/js/form-config.js';
       s.async = true;
       s.onload = () => resolve(window.SYSARC_FORM_CONFIG || {});
       s.onerror = () => resolve({});
@@ -76,7 +76,7 @@
       return submitViaWeb3Forms(form, data, cfg);
     }
 
-    const actionUrl = form.getAttribute('action') || '/mailer.php';
+    const actionUrl = form.getAttribute('action') || '/SYSARC/mailer.php';
     const response = await fetch(actionUrl, {
       method: 'POST',
       body: data,

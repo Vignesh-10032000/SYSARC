@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Login | SysArc Infomatix Blog Admin</title>
-  <link rel="stylesheet" href="/admin/css/blog-admin.css" />
+  <link rel="stylesheet" href="/SYSARC/admin/css/blog-admin.css" />
 </head>
 <body class="login-page">
 
   <div class="login-card" role="main" aria-labelledby="login-heading">
     <div class="login-card-header">
-      <img src="/images/sysarcnewlogo.jpg" alt="SysArc Infomatix" />
+      <img src="/SYSARC/images/sysarcnewlogo.jpg" alt="SysArc Infomatix" />
     </div>
 
     <div class="login-card-body">
@@ -67,8 +67,8 @@
     </div>
   </div>
 
-  <script src="/js/firebase-config.js"></script>
-  <script src="/js/firebase-blog-client.js"></script>
+  <script src="/SYSARC/js/firebase-config.js"></script>
+  <script src="/SYSARC/js/firebase-blog-client.js"></script>
   <script>
     (function () {
       const SESSION_KEY = 'sysarc_blog_admin_user';
@@ -77,7 +77,7 @@
         .then((data) => {
           if (data && data.authenticated && data.username) {
             sessionStorage.setItem(SESSION_KEY, data.username);
-            window.location.replace('/admin/addNewBlog.html');
+            window.location.replace('/SYSARC/admin/addNewBlog.html');
           }
         })
         .catch(() => {});
@@ -117,7 +117,7 @@
         try {
           const data = await SysarcBlogClient.login(user, pass);
           sessionStorage.setItem(SESSION_KEY, data.username || user);
-          window.location.href = '/admin/addNewBlog.html';
+          window.location.href = '/SYSARC/admin/addNewBlog.html';
         } catch (err) {
           errorBox.textContent = (err && err.message) || 'Unable to reach authentication server.';
           errorBox.classList.add('show');

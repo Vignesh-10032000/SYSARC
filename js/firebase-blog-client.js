@@ -81,7 +81,7 @@
     async getAuthState() {
       const fb = await ensureFirebase();
       if (!fb) {
-        const res = await fetch('/api/admin-auth', { credentials: 'same-origin' });
+        const res = await fetch('/SYSARC/api/admin-auth', { credentials: 'same-origin' });
         if (!res.ok) throw new Error('Auth server unavailable');
         return res.json();
       }
@@ -95,7 +95,7 @@
     async login(username, password) {
       const fb = await ensureFirebase();
       if (!fb) {
-        const res = await fetch('/api/admin-auth', {
+        const res = await fetch('/SYSARC/api/admin-auth', {
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
@@ -114,7 +114,7 @@
     async logout() {
       const fb = await ensureFirebase();
       if (!fb) {
-        await fetch('/api/admin-auth', {
+        await fetch('/SYSARC/api/admin-auth', {
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
@@ -128,7 +128,7 @@
     async changePassword(currentPassword, newPassword) {
       const fb = await ensureFirebase();
       if (!fb) {
-        const res = await fetch('/api/admin-auth', {
+        const res = await fetch('/SYSARC/api/admin-auth', {
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
@@ -155,7 +155,7 @@
     async listAdminBlogs() {
       const fb = await ensureFirebase();
       if (!fb) {
-        const res = await fetch('/api/admin-blogs', { credentials: 'same-origin' });
+        const res = await fetch('/SYSARC/api/admin-blogs', { credentials: 'same-origin' });
         if (!res.ok) throw new Error('Blog API unavailable');
         const data = await res.json();
         return Array.isArray(data.blogs) ? data.blogs : [];
@@ -169,7 +169,7 @@
     async saveAdminBlog(blogObj) {
       const fb = await ensureFirebase();
       if (!fb) {
-        const res = await fetch('/api/admin-blogs', {
+        const res = await fetch('/SYSARC/api/admin-blogs', {
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
@@ -202,7 +202,7 @@
         author: 'SysArc Infomatix',
         authorUid: user.uid,
         updatedAt: new Date().toISOString(),
-        liveUrl: `/blog-article.html?slug=${encodeURIComponent(slug)}`,
+        liveUrl: `/SYSARC/blog-article.html?slug=${encodeURIComponent(slug)}`,
       };
 
       await setDoc(doc(fb.db, 'blogs', payload.id), payload, { merge: true });
@@ -213,7 +213,7 @@
     async deleteAdminBlog(id) {
       const fb = await ensureFirebase();
       if (!fb) {
-        const res = await fetch('/api/admin-blogs?id=' + encodeURIComponent(id), {
+        const res = await fetch('/SYSARC/api/admin-blogs?id=' + encodeURIComponent(id), {
           method: 'DELETE',
           credentials: 'same-origin',
         });

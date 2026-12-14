@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Add New Blog | SysArc Infomatix Blog Admin</title>
-  <link rel="stylesheet" href="/admin/css/blog-admin.css" />
+  <link rel="stylesheet" href="/SYSARC/admin/css/blog-admin.css" />
 </head>
 <body>
 
   <!-- Top Utility Header -->
   <header class="admin-header-top">
     <div class="admin-brand">
-      <a href="/admin/addNewBlog.html" title="SysArc Blog Admin">
-        <img src="/images/sysarcnewlogo.jpg" alt="SysArc Infomatix" />
+      <a href="/SYSARC/admin/addNewBlog.html" title="SysArc Blog Admin">
+        <img src="/SYSARC/images/sysarcnewlogo.jpg" alt="SysArc Infomatix" />
       </a>
       <span class="admin-brand-badge">Blog Admin</span>
     </div>
@@ -85,7 +85,7 @@
     </ul>
 
     <div class="admin-nav-right">
-      <a href="/index.html" target="_blank" rel="noopener" class="nav-site-link">View SysArc Site &#8599;</a>
+      <a href="/SYSARC/index.html" target="_blank" rel="noopener" class="nav-site-link">View SysArc Site &#8599;</a>
     </div>
   </nav>
 
@@ -538,8 +538,8 @@
     </div>
   </div>
 
-  <script src="/js/firebase-config.js"></script>
-  <script src="/js/firebase-blog-client.js"></script>
+  <script src="/SYSARC/js/firebase-config.js"></script>
+  <script src="/SYSARC/js/firebase-blog-client.js"></script>
   <script>
     (function () {
       const SESSION_KEY = 'sysarc_blog_admin_user';
@@ -554,12 +554,12 @@
             document.getElementById('welcomeUser').textContent = currentUser;
           } else {
             sessionStorage.removeItem(SESSION_KEY);
-            window.location.replace('/admin/index.html');
+            window.location.replace('/SYSARC/admin/index.html');
           }
         })
         .catch(() => {
           if (!currentUser) {
-            window.location.replace('/admin/index.html');
+            window.location.replace('/SYSARC/admin/index.html');
           }
         });
 
@@ -665,7 +665,7 @@
       // Copy URL
       document.getElementById('copySlugBtn').addEventListener('click', function () {
         const slug = slugify(headingEl.value) || 'new-post';
-        const url = window.location.origin + '/blog-article.html?slug=' + encodeURIComponent(slug);
+        const url = window.location.origin + '/SYSARC/blog-article.html?slug=' + encodeURIComponent(slug);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(() => showToast('Live URL copied to clipboard.'));
         } else {
@@ -733,7 +733,7 @@
 
       document.getElementById('insertImageBtn').addEventListener('click', function () {
         if (isSourceMode) return;
-        const url = prompt('Enter Image URL (e.g. /images/...):', '/images/');
+        const url = prompt('Enter Image URL (e.g. /images/...):', '/SYSARC/images/');
         if (url) {
           editorBody.focus();
           document.execCommand('insertImage', false, url);
@@ -1005,7 +1005,7 @@
               <div class="row-actions">
                 <button type="button" class="btn btn-outline btn-sm" data-edit="${escapeHtml(b.id)}">Edit</button>
                 <button type="button" class="btn btn-secondary btn-sm" data-preview="${escapeHtml(b.id)}">Preview</button>
-                ${b.status === 'published' ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(b.liveUrl || ('/blog-article.html?slug=' + encodeURIComponent(b.slug || '')))}" target="_blank" rel="noopener" style="text-decoration:none;">View Live &#8599;</a>` : ''}
+                ${b.status === 'published' ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(b.liveUrl || ('/SYSARC/blog-article.html?slug=' + encodeURIComponent(b.slug || '')))}" target="_blank" rel="noopener" style="text-decoration:none;">View Live &#8599;</a>` : ''}
                 <button type="button" class="btn btn-danger-outline" data-delete="${escapeHtml(b.id)}">Delete</button>
               </div>
             </td>
@@ -1069,7 +1069,7 @@
           await SysarcBlogClient.logout();
         } catch (_) {}
         sessionStorage.removeItem(SESSION_KEY);
-        window.location.href = '/admin/index.html';
+        window.location.href = '/SYSARC/admin/index.html';
       });
 
       document.getElementById('changePwBtn').addEventListener('click', function () {
